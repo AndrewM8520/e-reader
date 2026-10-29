@@ -1,0 +1,21 @@
+# Paste into TrueNAS: Apps -> Discover Apps -> (three dots) -> Install via YAML
+# Replace POOL with your pool name and fill in the values marked CHANGE.
+services:
+  shelf:
+    image: shelf:latest          # built on the NAS first, see README step 3
+    pull_policy: never           # it's a local image, never look for it on Docker Hub
+    container_name: shelf
+    restart: unless-stopped
+    ports:
+      - "8420:8420"
+    volumes:
+      - /mnt/POOL/apps/shelf/data:/data
+    environment:
+      SHELF_DEVICE_TOKEN: "CHANGE-to-a-long-random-string"
+      SHELF_TIMEZONE: "Australia/Sydney"
+      SHELF_LATITUDE: "-33.87"     # CHANGE to your suburb for accurate weather
+      SHELF_LONGITUDE: "151.21"
+      SHELF_ICAL_URL: ""           # Google Calendar secret iCal address (optional)
+      SHELF_TRUENAS_HOST: ""       # NAS LAN IP, e.g. 192.168.1.50 (optional)
+      SHELF_TRUENAS_API_KEY: ""    # API key for a read-only user (optional)
+      SHELF_MAX_UPLOAD_MB: "200"

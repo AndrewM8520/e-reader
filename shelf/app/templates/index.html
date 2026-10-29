@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shelf</title>
+{% if pending %}<meta http-equiv="refresh" content="4">{% endif %}
+<style>
+  :root {
+    --bg: #f6f5f1; --card: #ffffff; --ink: #1f2423; --quiet: #5f6866; --line: #dcdcd6;
+    --accent: #0f7f7a; --accent-ink: #ffffff; --bad: #b3261e; --tint: #e6f2f1;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #151918; --card: #1e2423; --ink: #ecefee; --quiet: #a2adab; --line: #323a39;
+            --accent: #4cbab3; --accent-ink: #0b1514; --bad: #f2b8b5; --tint: #1f3331; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 26px; margin: 4px 0 2px; letter-spacing: -0.01em; }
+  .sub { color: var(--quiet); font-size: 14px; margin: 0 0 18px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+          padding: 16px; margin-bottom: 14px; }
+  h2 { font-size: 15px; margin: 0 0 10px; text-transform: uppercase; letter-spacing: .06em;
+       color: var(--quiet); }
+  .msg { background: var(--tint); border-color: transparent; }
+  .warn { color: var(--bad); font-size: 14px; margin: 0; }
+  label.drop { display: block; border: 2px dashed var(--line); border-radius: 12px; padding: 18px;
+               text-align: center; cursor: pointer; color: var(--quiet); }
+  label.drop strong { display: block; color: var(--ink); font-size: 17px; margin-bottom: 2px; }
+  input[type=file] { display: none; }
+  #chosen { font-size: 14px; color: var(--ink); margin-top: 8px; word-break: break-word; }
+  .row { display: flex; gap: 8px; margin-top: 12px; }
+  input[type=url] { flex: 1; min-width: 0; font: inherit; padding: 11px 12px; border-radius: 10px;
+                    border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+  button { font: inherit; font-weight: 600; border: 0; border-radius: 10px; padding: 11px 16px;
+           background: var(--accent); color: var(--accent-ink); cursor: pointer; }
+  button.full { width: 100%; margin-top: 12px; }
+  .hint { font-size: 13px; color: var(--quiet); margin: 10px 0 0; }
+  .book { display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .book:first-of-type { border-top: 0; padding-top: 0; }
+  .cover { width: 52px; height: 78px; flex: none; border-radius: 4px; background: var(--tint);
+           object-fit: cover; border: 1px solid var(--line); }
+  .info { flex: 1; min-width: 0; }
+  .title { font-weight: 600; overflow-wrap: anywhere; }
+  .author, .meta { color: var(--quiet); font-size: 14px; }
+  .bar { height: 5px; background: var(--line); border-radius: 3px; margin: 8px 0 4px; overflow: hidden; }
+  .bar span { display: block; height: 100%; background: var(--accent); }
+  .failed { color: var(--bad); font-size: 14px; }
+  .actions { display: flex; gap: 14px; margin-top: 6px; font-size: 14px; }
+  .actions a, .linkbtn { color: var(--accent); text-decoration: none; background: none; padding: 0;
+                         font-weight: 500; }
+  .empty { color: var(--quiet); margin: 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Shelf</h1>
+  <p class="sub">
+    {% if last_seen %}Reader last checked in {{ last_seen }}{% else %}The reader hasn't checked in yet{% endif %}
+  </p>
+
+  {% if msg %}<div class="card msg">{{ msg }}</div>{% endif %}
+  {% if not token_set %}<div class="card"><p class="warn">No device token set (SHELF_DEVICE_TOKEN). The reader API is open to anything on your home network.</p></div>{% endif %}
+
+  <div class="card">
+    <h2>Add books</h2>
+    <form action="/upload" method="post" enctype="multipart/form-data">
+      <label class="drop">
+        <strong>Choose files</strong>
+        EPUB, MOBI, AZW3, PDF, DOCX, TXT and more
+        <input type="file" name="files" multiple accept="{{ accepted }}" onchange="showChosen(this)">
+        <div id="chosen"></div>
+      </label>
+      <button class="full" type="submit">Upload</button>
+    </form>
+    <form action="/add-url" method="post" class="row">
+      <input type="url" name="url" placeholder="Or paste a link to an article" required>
+      <button type="submit">Add</button>
+    </form>
+    <p class="hint">DRM-free books only. Up to {{ max_mb }} MB each.</p>
+  </div>
+
+  <div class="card">
+    <h2>Library ({{ books|length }})</h2>
+    {% if not books %}<p class="empty">Nothing here yet. Upload a book above.</p>{% endif %}
+    {% for b in books %}
+    <div class="book">
+      {% if b.status == 'ready' and b.has_cover %}
+        <img class="cover" src="/covers/{{ b.id }}.jpg" alt="">
+      {% else %}
+        <div class="cover"></div>
+      {% endif %}
+      <div class="info">
+        <div class="title">{{ b.title or b.source_name }}</div>
+        {% if b.status == 'ready' %}
+          <div class="author">{{ b.author }}</div>
+          {% if b.percent is not none %}
+            <div class="bar"><span style="width: {{ b.percent|round(0)|int }}%"></span></div>
+            <div class="meta">{{ b.percent|round(0)|int }}% read</div>
+          {% else %}
+            <div class="meta">Not started &middot; {{ (b.size / 1024)|round(0)|int }} KB</div>
+          {% endif %}
+        {% elif b.status == 'pending' %}
+          <div class="meta">Converting&hellip;</div>
+        {% else %}
+          <div class="failed">{{ b.error }}</div>
+        {% endif %}
+        <div class="actions">
+          {% if b.status == 'ready' %}<a href="/download/{{ b.id }}.epub">Download</a>{% endif %}
+          <form action="/books/{{ b.id }}/delete" method="post"
+                onsubmit="return confirm('Remove this book from the library?')">
+            <button class="linkbtn" type="submit">Remove</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</main>
+<script>
+  function showChosen(input) {
+    const names = Array.from(input.files).map(f => f.name);
+    document.getElementById('chosen').textContent = names.join(', ');
+  }
+</script>
+</body>
+</html>

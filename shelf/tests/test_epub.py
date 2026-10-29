@@ -1,0 +1,162 @@
+import io
+import zipfile
+
+import pytest
+from lxml import etree
+from PIL import Image
+
+from app import epub
+from tests.conftest import make_messy_epub
+
+
+def _members(path):
+    with zipfile.ZipFile(path) as zf:
+        return {i.filename: i for i in zf.infolist()}, {n: zf.read(n) for n in zf.namelist()}
+
+
+def test_output_is_a_valid_epub_container(messy_epub, tmp_path):
+    out = tmp_path / "out.epub"
+    epub.simplify_epub(messy_epub, str(out))
+    infos, _ = _members(out)
+    first = next(iter(infos.values()))
+    assert first.filename == "mimetype"
+    assert first.compress_type == zipfile.ZIP_STORED
+    assert "META-INF/container.xml" in infos
+
+
+def test_metadata_and_counts(messy_epub, tmp_path):
+    res = epub.simplify_epub(messy_epub, str(tmp_path / "out.epub"))
+    assert res.title == "The Test Book"
+    assert res.author == "A. Writer"
+    assert res.chapters == 2
+    assert res.images == 2
+
+
+def test_css_fonts_and_scripts_are_gone(messy_epub, tmp_path):
+    out = tmp_path / "out.epub"
+    epub.simplify_epub(messy_epub, str(out))
+    infos, data = _members(out)
+    assert not any(n.endswith((".css", ".otf", ".png")) for n in infos)
+    ch1 = data["OEBPS/text/ch1.xhtml"].decode()
+    for banned in ("<style", "<script", "<link", "class=", "style=", "<span", "<a ", "<div",
+                   "evil()", "alert("):
+        assert banned not in ch1, banned
+
+
+def test_text_and_structure_survive(messy_epub, tmp_path):
+    out = tmp_path / "out.epub"
+    epub.simplify_epub(messy_epub, str(out))
+    _, data = _members(out)
+    root = etree.fromstring(data["OEBPS/text/ch1.xhtml"])
+    ns = {"x": "http://www.w3.org/1999/xhtml"}
+    assert root.find(".//x:h1", ns) is not None
+    assert "".join(root.find(".//x:h1", ns).itertext()) == "Chapter One"
+    paras = ["".join(p.itertext()) for p in root.findall(".//x:p", ns)]
+    assert "It was a dark night." in paras
+    assert "Second paragraph here." in paras
+    assert root.find(".//x:em", ns).text == "dark"
+    # the whitespace-only paragraph is dropped
+    assert all(p.strip() for p in paras if not p.startswith("Missing"))
+
+
+def test_images_become_small_grey_jpegs_with_fixed_links(messy_epub, tmp_path):
+    out = tmp_path / "out.epub"
+    epub.simplify_epub(messy_epub, str(out), max_w=540, max_h=960)
+    _, data = _members(out)
+    img = Image.open(io.BytesIO(data["OEBPS/images/fig1.jpg"]))
+    assert img.format == "JPEG"
+    assert img.mode == "L"
+    assert img.width <= 540 and img.height <= 960
+    assert "progressive" not in img.info
+    ch1 = data["OEBPS/text/ch1.xhtml"].decode()
+    assert 'src="../images/fig1.jpg"' in ch1
+    assert 'alt="A figure"' in ch1
+    assert "nope.png" not in ch1  # missing image removed
+
+
+@pytest.mark.filterwarnings("ignore:Duplicate name")
+def test_no_namespace_declarations_left_on_chapter_tags(tmp_path):
+    # Gutenberg EPUB3s declare xmlns:epub on <html>; it used to leak onto every <p>
+    src = make_messy_epub(tmp_path / "ns.epub")
+    import zipfile as zf_mod
+    with zf_mod.ZipFile(src, "a") as zf:
+        zf.writestr("OEBPS/text/ch1.xhtml", (
+            '<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops">'
+            '<body><section epub:type="chapter"><p>One</p><p>Two</p></section></body></html>'))
+    out = tmp_path / "out.epub"
+    epub.simplify_epub(src, str(out))
+    _, data = _members(out)
+    body = data["OEBPS/text/ch1.xhtml"].decode().split("<body>", 1)[1]
+    assert "xmlns" not in body
+    assert "<p>One</p><p>Two</p>" in body
+
+
+def test_svg_wrapped_cover_page_becomes_plain_img(messy_epub, tmp_path):
+    out = tmp_path / "out.epub"
+    epub.simplify_epub(messy_epub, str(out))
+    _, data = _members(out)
+    cover = data["OEBPS/text/cover.xhtml"].decode()
+    assert "<svg" not in cover
+    assert 'src="../images/cover.jpg"' in cover
+
+
+def test_cover_thumbnail_returned(messy_epub, tmp_path):
+    res = epub.simplify_epub(messy_epub, str(tmp_path / "out.epub"))
+    thumb = Image.open(io.BytesIO(res.cover_jpeg))
+    assert thumb.mode == "L"
+    assert thumb.width <= 120 and thumb.height <= 180
+
+
+def test_opf_lists_only_what_exists(messy_epub, tmp_path):
+    out = tmp_path / "out.epub"
+    epub.simplify_epub(messy_epub, str(out))
+    infos, data = _members(out)
+    opf = etree.fromstring(data["OEBPS/content.opf"])
+    ns = {"o": "http://www.idpf.org/2007/opf"}
+    for item in opf.findall(".//o:item", ns):
+        assert "OEBPS/" + item.get("href") in infos
+    assert [r.get("idref") for r in opf.findall(".//o:itemref", ns)] == ["coverpage", "ch1"]
+    assert opf.find(".//o:spine", ns).get("toc") == "ncx"
+
+
+def test_simplified_book_can_be_simplified_again(messy_epub, tmp_path):
+    once = tmp_path / "once.epub"
+    twice = tmp_path / "twice.epub"
+    epub.simplify_epub(messy_epub, str(once))
+    res = epub.simplify_epub(str(once), str(twice))
+    assert res.chapters == 2
+
+
+def test_path_traversal_members_are_ignored(tmp_path):
+    src = make_messy_epub(tmp_path / "evil.epub",
+                          extra_members={"../../etc/evil.txt": b"x"})
+    out = tmp_path / "out.epub"
+    epub.simplify_epub(src, str(out))
+    infos, _ = _members(out)
+    assert not any(".." in n for n in infos)
+
+
+def test_not_a_zip_raises_epub_error(tmp_path):
+    bad = tmp_path / "bad.epub"
+    bad.write_bytes(b"this is not a zip")
+    with pytest.raises(epub.EpubError):
+        epub.simplify_epub(str(bad), str(tmp_path / "o.epub"))
+
+
+def test_zip_without_container_raises(tmp_path):
+    bad = tmp_path / "bad.epub"
+    with zipfile.ZipFile(bad, "w") as zf:
+        zf.writestr("hello.txt", "hi")
+    with pytest.raises(epub.EpubError):
+        epub.simplify_epub(str(bad), str(tmp_path / "o.epub"))
+
+
+def test_text_to_epub_round_trips(tmp_path):
+    out = tmp_path / "article.epub"
+    epub.text_to_epub(str(out), "An <Article>", "Someone", ["First para.", "", "Second & last."])
+    res = epub.simplify_epub(str(out), str(tmp_path / "again.epub"))
+    assert res.title == "An <Article>"
+    _, data = _members(out)
+    ch = data["OEBPS/chapter1.xhtml"].decode()
+    assert "Second &amp; last." in ch
+    assert ch.count("<p>") == 2

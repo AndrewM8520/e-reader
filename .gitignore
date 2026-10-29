@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+shelf/data/
+*.epub
+*.mobi
+*.azw3
+.pio/
+.vscode/
+*.f3d.bak
