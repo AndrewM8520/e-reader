@@ -36,10 +36,12 @@ def _finish(settings: Settings, db: Database, book_id: str, source_epub: Path) -
     dest = book_dir(settings, book_id)
     dest.mkdir(parents=True, exist_ok=True)
     out = dest / "book.epub"
-    result = epub.simplify_epub(str(source_epub), str(out),
-                                settings.image_max_w, settings.image_max_h)
+    result = epub.simplify_epub(str(source_epub), str(out), settings.image_max_w,
+                                settings.image_max_h, settings.image_mode)
     if result.cover_jpeg:
         (dest / "cover.jpg").write_bytes(result.cover_jpeg)
+    if result.cover_bw:
+        (dest / "cover.png").write_bytes(result.cover_bw)
     db.set_ready(book_id, result.title, result.author, sha256_of(out), out.stat().st_size,
                  bool(result.cover_jpeg))
     log.info("ready: %s (%s) %d chapters, %d images", result.title, book_id,

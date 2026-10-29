@@ -49,8 +49,9 @@ def test_upload_epub_then_reader_sees_it(client, tmp_path):
     assert epub.status_code == 200
     assert epub.content[:2] == b"PK"
     assert len(epub.content) == book["size"]
-    cover = client.get(f"/api/books/{book['id']}/cover.jpg", headers=AUTH)
-    assert cover.headers["content-type"] == "image/jpeg"
+    cover = client.get(f"/api/books/{book['id']}/cover.png", headers=AUTH)
+    assert cover.headers["content-type"] == "image/png"
+    assert client.get(f"/covers/{book['id']}.jpg").headers["content-type"] == "image/jpeg"
 
 
 def test_api_needs_token(client):

@@ -81,9 +81,10 @@ class BookInfo:
 class SimplifyResult:
     title: str
     author: str
-    cover_jpeg: bytes | None
+    cover_jpeg: bytes | None   # greyscale, for the web page
     chapters: int
     images: int
+    cover_bw: bytes | None = None  # 1-bit dithered PNG, for the reader's library screen
 
 
 # ---------------------------------------------------------------- reading
@@ -339,8 +340,7 @@ def chapter_xhtml(title: str, body: etree._Element, lang: str = "en") -> bytes:
 
 # ---------------------------------------------------------------- images
 
-def to_reader_jpeg(data: bytes, max_w: int, max_h: int, quality: int = 80) -> bytes:
-    """Greyscale, fit inside max_w x max_h, baseline JPEG (ESP32 decoders dislike progressive)."""
+def _load_grey(data: bytes, max_w: int, max_h: int) -> Image.Image:
     with Image.open(io.BytesIO(data)) as im:
         im.load()
         if im.mode in ("RGBA", "LA", "P"):
@@ -350,9 +350,30 @@ def to_reader_jpeg(data: bytes, max_w: int, max_h: int, quality: int = 80) -> by
             im = bg
         im = im.convert("L")
         im.thumbnail((max_w, max_h), Image.Resampling.LANCZOS)
-        out = io.BytesIO()
-        im.save(out, "JPEG", quality=quality, progressive=False, optimize=True)
-        return out.getvalue()
+        return im
+
+
+def to_reader_jpeg(data: bytes, max_w: int, max_h: int, quality: int = 80) -> bytes:
+    """Greyscale, fit inside max_w x max_h, baseline JPEG (ESP32 decoders dislike progressive)."""
+    out = io.BytesIO()
+    _load_grey(data, max_w, max_h).save(out, "JPEG", quality=quality, progressive=False,
+                                         optimize=True)
+    return out.getvalue()
+
+
+def to_reader_bw_png(data: bytes, max_w: int, max_h: int) -> bytes:
+    """1-bit Floyd-Steinberg dithered PNG for black-and-white panels. Dithering on the NAS
+    means the ESP32 only copies bits to the screen."""
+    out = io.BytesIO()
+    _load_grey(data, max_w, max_h).convert("1").save(out, "PNG", optimize=True)
+    return out.getvalue()
+
+
+IMAGE_MODES = {
+    # mode: (converter, extension, media type)
+    "bw": (to_reader_bw_png, ".png", "image/png"),
+    "gray": (to_reader_jpeg, ".jpg", "image/jpeg"),
+}
 
 
 # ---------------------------------------------------------------- writing
@@ -405,7 +426,9 @@ def write_epub(dst: str, files: dict[str, bytes], opf_path: str) -> None:
 
 # ---------------------------------------------------------------- the pipeline
 
-def simplify_epub(src: str, dst: str, max_w: int = 540, max_h: int = 960) -> SimplifyResult:
+def simplify_epub(src: str, dst: str, max_w: int = 680, max_h: int = 920,
+                  image_mode: str = "bw") -> SimplifyResult:
+    convert_image, image_ext, image_type = IMAGE_MODES[image_mode]
     with open_zip(src) as zf:
         info = read_info(zf)
         names = {n for n in (_safe_name(i) for i in zf.namelist()) if n}
@@ -425,13 +448,15 @@ def simplify_epub(src: str, dst: str, max_w: int = 540, max_h: int = 960) -> Sim
             if data is None:
                 continue
             try:
-                jpeg = to_reader_jpeg(data, max_w, max_h)
+                converted = convert_image(data, max_w, max_h)
             except Exception:  # unreadable image: leave it out, keep the book
                 continue
-            new_href = posixpath.splitext(item.href)[0] + ".jpg"
+            new_href = posixpath.splitext(item.href)[0] + image_ext
+            if new_href in files:  # e.g. both fig.png and fig.gif in the source
+                new_href = posixpath.splitext(item.href)[0] + f"-{item.id}{image_ext}"
             image_map[item.href] = new_href
-            files[new_href] = jpeg
-            new_items.append(ManifestItem(item.id, new_href, "image/jpeg",
+            files[new_href] = converted
+            new_items.append(ManifestItem(item.id, new_href, image_type,
                                           "cover-image" if item.id == info.cover_id else ""))
             if item.id == info.cover_id:
                 cover_jpeg = data
@@ -489,25 +514,48 @@ def simplify_epub(src: str, dst: str, max_w: int = 540, max_h: int = 960) -> Sim
         write_epub(dst, files, info.opf_path)
 
     cover = to_reader_jpeg(cover_jpeg, *COVER_SIZE) if cover_jpeg else None
-    return SimplifyResult(info.title, info.author, cover, chapters, len(image_map))
+    cover_bw = to_reader_bw_png(cover_jpeg, *COVER_SIZE) if cover_jpeg else None
+    return SimplifyResult(info.title, info.author, cover, chapters, len(image_map), cover_bw)
+
+
+BLOCK_KINDS = {"h1", "h2", "h3", "p", "em_p", "small"}
+
+
+def blocks_to_epub(dst: str, title: str, author: str,
+                   chapters: list[tuple[str, list[tuple[str, str]]]], lang: str = "en",
+                   identifier: str = "") -> None:
+    """Build an EPUB from (chapter title, [(kind, text), ...]) lists.
+
+    kinds: h1, h2, h3, p, em_p (an italic paragraph), small (a paragraph in <small>).
+    Text is always escaped, so it's safe for anything fetched from the web.
+    """
+    opf_path = "OEBPS/content.opf"
+    info = BookInfo(title=title, author=author or "Unknown", language=lang,
+                    identifier=identifier, opf_path=opf_path)
+    items, spine, files = [], [], {}
+    for n, (chapter_title, blocks) in enumerate(chapters, start=1):
+        body = etree.Element("body")
+        for kind, text in blocks:
+            text = (text or "").strip()
+            if not text or kind not in BLOCK_KINDS:
+                continue
+            if kind == "em_p":
+                el = etree.SubElement(etree.SubElement(body, "p"), "em")
+            elif kind == "small":
+                el = etree.SubElement(etree.SubElement(body, "p"), "small")
+            else:
+                el = etree.SubElement(body, kind)
+            el.text = text
+        item = ManifestItem(f"ch{n}", f"OEBPS/chapter{n}.xhtml", "application/xhtml+xml")
+        files[item.href] = chapter_xhtml(chapter_title, body, lang)
+        items.append(item)
+        spine.append(item.id)
+    files[opf_path] = build_opf(info, items, spine, None, None)
+    write_epub(dst, files, opf_path)
 
 
 def text_to_epub(dst: str, title: str, author: str, paragraphs: list[str],
                  lang: str = "en") -> None:
     """Build a one-chapter EPUB from plain paragraphs (used for web articles)."""
-    body = etree.Element("body")
-    h = etree.SubElement(body, "h1")
-    h.text = title
-    for para in paragraphs:
-        para = para.strip()
-        if para:
-            p = etree.SubElement(body, "p")
-            p.text = para
-    opf_path = "OEBPS/content.opf"
-    info = BookInfo(title=title, author=author or "Unknown", language=lang, opf_path=opf_path)
-    chapter = ManifestItem("ch1", "OEBPS/chapter1.xhtml", "application/xhtml+xml")
-    files = {
-        chapter.href: chapter_xhtml(title, body, lang),
-        opf_path: build_opf(info, [chapter], ["ch1"], None, None),
-    }
-    write_epub(dst, files, opf_path)
+    blocks = [("h1", title)] + [("p", p) for p in paragraphs]
+    blocks_to_epub(dst, title, author, [(title, blocks)], lang)

@@ -18,4 +18,6 @@ services:
       SHELF_ICAL_URL: ""           # Google Calendar secret iCal address (optional)
       SHELF_TRUENAS_HOST: ""       # NAS LAN IP, e.g. 192.168.1.50 (optional)
       SHELF_TRUENAS_API_KEY: ""    # API key for a read-only user (optional)
+      SHELF_NEWS_REPO: "AndrewM8520/e-reader"
+      SHELF_GITHUB_TOKEN: ""       # fine-grained token, Contents read-only (optional)
       SHELF_MAX_UPLOAD_MB: "200"

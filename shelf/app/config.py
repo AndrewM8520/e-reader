@@ -27,8 +27,20 @@ class Settings:
     # Token the reader sends as "Authorization: Bearer <token>". Empty = API open on the LAN.
     device_token: str = field(default_factory=lambda: os.environ.get("SHELF_DEVICE_TOKEN", ""))
     max_upload_mb: int = field(default_factory=lambda: _int("SHELF_MAX_UPLOAD_MB", 200))
-    image_max_w: int = 540
-    image_max_h: int = 960
+    # Reader screen in portrait. The Good Display 5.76" panel is 920x680 and black-and-white,
+    # so images are dithered to 1-bit PNGs ("bw"). Use "gray" for a greyscale panel.
+    image_max_w: int = field(default_factory=lambda: _int("SHELF_IMAGE_MAX_W", 680))
+    image_max_h: int = field(default_factory=lambda: _int("SHELF_IMAGE_MAX_H", 920))
+    image_mode: str = field(default_factory=lambda: os.environ.get("SHELF_IMAGE_MODE", "bw"))
+
+    # news brief: daily JSON files written by a scheduled Claude task to a GitHub branch
+    news_repo: str = field(default_factory=lambda: os.environ.get("SHELF_NEWS_REPO", ""))
+    news_branch: str = field(default_factory=lambda: os.environ.get("SHELF_NEWS_BRANCH", "news"))
+    github_token: str = field(default_factory=lambda: os.environ.get("SHELF_GITHUB_TOKEN", ""))
+    news_sync_minutes: int = field(default_factory=lambda: _int("SHELF_NEWS_SYNC_MINUTES", 30))
+    news_catchup_min_importance: int = field(
+        default_factory=lambda: _int("SHELF_NEWS_CATCHUP_MIN_IMPORTANCE", 4))
+    news_catchup_max: int = field(default_factory=lambda: _int("SHELF_NEWS_CATCHUP_MAX", 12))
 
     # dashboard
     timezone: str = field(default_factory=lambda: os.environ.get("SHELF_TIMEZONE", "Australia/Sydney"))
@@ -54,9 +66,14 @@ class Settings:
         return self.data_dir / "firmware"
 
     @property
+    def news_dir(self) -> Path:
+        return self.data_dir / "news"
+
+    @property
     def db_path(self) -> Path:
         return self.data_dir / "shelf.db"
 
     def ensure_dirs(self) -> None:
-        for d in (self.data_dir, self.books_dir, self.incoming_dir, self.firmware_dir):
+        for d in (self.data_dir, self.books_dir, self.incoming_dir, self.firmware_dir,
+                  self.news_dir):
             d.mkdir(parents=True, exist_ok=True)

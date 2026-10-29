@@ -36,7 +36,7 @@ def test_css_fonts_and_scripts_are_gone(messy_epub, tmp_path):
     out = tmp_path / "out.epub"
     epub.simplify_epub(messy_epub, str(out))
     infos, data = _members(out)
-    assert not any(n.endswith((".css", ".otf", ".png")) for n in infos)
+    assert not any(n.endswith((".css", ".otf")) for n in infos)
     ch1 = data["OEBPS/text/ch1.xhtml"].decode()
     for banned in ("<style", "<script", "<link", "class=", "style=", "<span", "<a ", "<div",
                    "evil()", "alert("):
@@ -59,19 +59,56 @@ def test_text_and_structure_survive(messy_epub, tmp_path):
     assert all(p.strip() for p in paras if not p.startswith("Missing"))
 
 
-def test_images_become_small_grey_jpegs_with_fixed_links(messy_epub, tmp_path):
+def test_images_become_dithered_1bit_pngs_by_default(messy_epub, tmp_path):
     out = tmp_path / "out.epub"
-    epub.simplify_epub(messy_epub, str(out), max_w=540, max_h=960)
+    epub.simplify_epub(messy_epub, str(out), max_w=680, max_h=920)
+    _, data = _members(out)
+    img = Image.open(io.BytesIO(data["OEBPS/images/fig1.png"]))
+    assert img.format == "PNG"
+    assert img.mode == "1"
+    assert img.width <= 680 and img.height <= 920
+    ch1 = data["OEBPS/text/ch1.xhtml"].decode()
+    assert 'src="../images/fig1.png"' in ch1
+    assert 'alt="A figure"' in ch1
+    assert "nope.png" not in ch1  # missing image removed
+    opf = data["OEBPS/content.opf"].decode()
+    assert 'href="images/fig1.png" media-type="image/png"' in opf
+
+
+def test_gray_mode_gives_small_baseline_jpegs(messy_epub, tmp_path):
+    out = tmp_path / "out.epub"
+    epub.simplify_epub(messy_epub, str(out), max_w=540, max_h=960, image_mode="gray")
     _, data = _members(out)
     img = Image.open(io.BytesIO(data["OEBPS/images/fig1.jpg"]))
     assert img.format == "JPEG"
     assert img.mode == "L"
     assert img.width <= 540 and img.height <= 960
     assert "progressive" not in img.info
-    ch1 = data["OEBPS/text/ch1.xhtml"].decode()
-    assert 'src="../images/fig1.jpg"' in ch1
-    assert 'alt="A figure"' in ch1
-    assert "nope.png" not in ch1  # missing image removed
+    assert 'src="../images/fig1.jpg"' in data["OEBPS/text/ch1.xhtml"].decode()
+
+
+def test_bw_cover_thumbnail_returned(messy_epub, tmp_path):
+    res = epub.simplify_epub(messy_epub, str(tmp_path / "out.epub"))
+    thumb = Image.open(io.BytesIO(res.cover_bw))
+    assert thumb.mode == "1"
+    assert thumb.width <= 120 and thumb.height <= 180
+
+
+def test_blocks_to_epub_escapes_and_structures(tmp_path):
+    out = tmp_path / "b.epub"
+    epub.blocks_to_epub(str(out), "T", "A", [
+        ("One", [("h1", "Big <news>"), ("p", "A & B"), ("em_p", "why"), ("small", "src"),
+                 ("script", "alert(1)"), ("p", "   ")]),
+        ("Two", [("h2", "Second")]),
+    ])
+    _, data = _members(out)
+    ch1 = data["OEBPS/chapter1.xhtml"].decode()
+    assert "<h1>Big &lt;news&gt;</h1>" in ch1
+    assert "<p>A &amp; B</p>" in ch1
+    assert "<p><em>why</em></p>" in ch1 and "<p><small>src</small></p>" in ch1
+    assert "alert" not in ch1 and ch1.count("<p>") == 3
+    res = epub.simplify_epub(str(out), str(tmp_path / "again.epub"))
+    assert res.chapters == 2
 
 
 @pytest.mark.filterwarnings("ignore:Duplicate name")
@@ -97,7 +134,7 @@ def test_svg_wrapped_cover_page_becomes_plain_img(messy_epub, tmp_path):
     _, data = _members(out)
     cover = data["OEBPS/text/cover.xhtml"].decode()
     assert "<svg" not in cover
-    assert 'src="../images/cover.jpg"' in cover
+    assert 'src="../images/cover.png"' in cover
 
 
 def test_cover_thumbnail_returned(messy_epub, tmp_path):

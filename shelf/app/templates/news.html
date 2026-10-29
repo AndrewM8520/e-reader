@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}{{ comp.title if comp else 'News' }}{% endblock %}
+{% macro story(it, show_day) %}
+  <div class="story">
+    <h3>{{ it.headline }}</h3>
+    <div class="meta">
+      {% if show_day and it.day %}{{ fmt_day(it.day) }} &middot; {% endif %}{{ topics.get(it.topic, it.topic) }}
+      {% if it.importance >= 5 %}<span class="tag">Major</span>{% endif %}
+    </div>
+    {% if it.summary %}<p>{{ it.summary }}</p>{% endif %}
+    {% if it.why %}<p class="why">Why it matters: {{ it.why }}</p>{% endif %}
+    {% if it.sources %}
+      <div class="src">Sources:
+        {% for s in it.sources %}{% if s.url and s.url.startswith('http') %}<a href="{{ s.url }}" rel="noopener noreferrer">{{ s.name or s.url }}</a>{% else %}{{ s.name }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}
+      </div>
+    {% endif %}
+  </div>
+{% endmacro %}
+{% block content %}
+  <a class="back" href="/">&larr; Shelf</a>
+  {% if not comp %}
+    <h1>News</h1>
+    <p class="sub">No briefs yet.</p>
+  {% else %}
+    <h1>{{ comp.latest_day.strftime('%A %-d %B') }}</h1>
+    <p class="sub">The same brief the reader gets. Reading it here doesn't mark it as read.</p>
+
+    {% if comp.catchup %}
+    <div class="card">
+      <h2>Since you last read ({{ fmt_day(comp.catchup_since) }})</h2>
+      <p class="hint" style="margin:0 0 10px">Only the big stories: {{ comp.catchup|length }} of {{ comp.missed_total }} from the briefs you missed.</p>
+      {% for it in comp.catchup %}{{ story(it, true) }}{% endfor %}
+    </div>
+    {% endif %}
+
+    {% for key, heading in topics.items() %}
+      {% set items = comp.latest | selectattr('topic', 'equalto', key) | list %}
+      {% if items %}
+      <div class="card">
+        <h2 class="topic">{{ heading }}</h2>
+        {% for it in items %}{{ story(it, false) }}{% endfor %}
+      </div>
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+{% endblock %}
