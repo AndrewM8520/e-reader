@@ -34,7 +34,7 @@
       {% if news.catchup %}
         <p class="newsline">The reader will open with {{ news.catchup }} big
           stor{{ 'y' if news.catchup == 1 else 'ies' }} from the {{ news.missed_days }}
-          day{{ '' if news.missed_days == 1 else 's' }} you missed.</p>
+          brief{{ '' if news.missed_days == 1 else 's' }} you missed.</p>
       {% endif %}
       <div class="actions">
         <a href="/news">Read it here</a>

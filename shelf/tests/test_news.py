@@ -120,6 +120,9 @@ def test_chapters_put_catchup_first_and_group_topics():
     assert ("small", "Tue 27 Oct · Engineering, tech & AI · major story") in catch
     headings = [t for k, t in chapters[1][1] if k == "h2"]
     assert headings == ["Engineering, tech & AI", "JDM & cars", "Australia & world"]
+    # under topic headings, stories don't repeat their topic; a 5 is still flagged
+    smalls = [t for k, t in chapters[1][1] if k == "small" and not t.startswith("Sources")]
+    assert smalls == ["major story"]
 
 
 # ---------------------------------------------------------------- the book file

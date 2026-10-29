@@ -161,12 +161,16 @@ def compose(briefs: dict[date, list[Item]], last_read: date | None, today: date,
 
 def _item_blocks(it: Item, show_day: bool, heading: str = "h2") -> list[tuple[str, str]]:
     meta = []
-    if show_day and it.day:
-        meta.append(fmt_day(it.day))
-    meta.append(TOPICS.get(it.topic, it.topic))
+    if show_day:  # in the catch-up; the latest brief is already grouped under topic headings
+        if it.day:
+            meta.append(fmt_day(it.day))
+        meta.append(TOPICS.get(it.topic, it.topic))
     if it.importance >= 5:
         meta.append("major story")
-    blocks = [(heading, it.headline), ("small", " · ".join(meta)), ("p", it.summary)]
+    blocks = [(heading, it.headline)]
+    if meta:
+        blocks.append(("small", " · ".join(meta)))
+    blocks.append(("p", it.summary))
     if it.why:
         blocks.append(("em_p", f"Why it matters: {it.why}"))
     names = [s.get("name") or s.get("url") for s in it.sources]

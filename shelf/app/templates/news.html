@@ -4,7 +4,7 @@
   <div class="story">
     <h3>{{ it.headline }}</h3>
     <div class="meta">
-      {% if show_day and it.day %}{{ fmt_day(it.day) }} &middot; {% endif %}{{ topics.get(it.topic, it.topic) }}
+      {% if show_day %}{% if it.day %}{{ fmt_day(it.day) }} &middot; {% endif %}{{ topics.get(it.topic, it.topic) }}{% endif %}
       {% if it.importance >= 5 %}<span class="tag">Major</span>{% endif %}
     </div>
     {% if it.summary %}<p>{{ it.summary }}</p>{% endif %}
