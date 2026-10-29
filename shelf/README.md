@@ -7,6 +7,7 @@ builds the dashboard data (clock, weather, calendar, NAS status) and the daily n
 ```
 phone ──upload──> Shelf (Docker on TrueNAS) ──books / news / dashboard──> e-reader
 GitHub news branch ──briefs──┘
+ESPN ──Villa result + table──┘
                    │  Calibre converts MOBI, AZW3, PDF, DOCX, TXT...
                    │  simplifier strips CSS/fonts, dithers images to 1-bit 680x920
                    └─ SQLite library + progress
@@ -38,6 +39,18 @@ the id `news`, always first in the library:
 
 Nothing on your home network is exposed: the cloud task only writes to GitHub, and Shelf only reads
 from it.
+
+## Football (Aston Villa)
+
+Shelf fetches the team's last competitive result (score, opponent, competition and round, home or
+away, scorers) and league position from ESPN's public JSON, no key needed. It checks once an hour,
+plus once about two hours after each kick-off so the score appears soon after full time. Friendlies
+are skipped. The result shows on the dashboard (`football` in `GET /api/dashboard`), at the top of
+the News book, and on the web page. The morning brief only covers club news (signings, manager,
+injuries); scores always come from here.
+
+Set `SHELF_FOOTBALL_TEAM_ID` to another ESPN team id to follow a different club, or to empty to
+turn it off.
 
 ## Setting it up on TrueNAS
 
@@ -135,10 +148,10 @@ pip install -r requirements.txt pytest
 python -m pytest
 ```
 
-64 tests: the EPUB simplifier against a deliberately messy publisher-style book, the upload → convert
+82 tests: the EPUB simplifier against a deliberately messy publisher-style book, the upload → convert
 → library → download flow, token checks, size limits, path tricks in filenames, the dashboard
-parsers (weather, recurring calendar events, a fake TrueNAS WebSocket), and the news catch-up
-logic and GitHub sync. Calibre is stubbed in the
+parsers (weather, recurring calendar events, a fake TrueNAS WebSocket), the news catch-up logic
+and GitHub sync, and the football parsing against real ESPN responses. Calibre is stubbed in the
 tests; the real conversion was checked inside the Docker image.
 
 ## Settings
@@ -162,5 +175,8 @@ tests; the real conversion was checked inside the Docker image.
 | `SHELF_NEWS_SYNC_MINUTES` | 30 | how often to check GitHub |
 | `SHELF_NEWS_CATCHUP_MIN_IMPORTANCE` | 4 | lowest importance shown in the catch-up |
 | `SHELF_NEWS_CATCHUP_MAX` | 12 | most stories in the catch-up |
+| `SHELF_FOOTBALL_TEAM_ID` | `362` | ESPN team id (Aston Villa); empty turns football off |
+| `SHELF_FOOTBALL_LEAGUE` | `eng.1` | league for the table |
+| `SHELF_FOOTBALL_POLL_MINUTES` | 60 | regular check; minimum 15 |
 
 Keep it on the home network: there's no login on the web page.

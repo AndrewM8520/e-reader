@@ -1,0 +1,155 @@
+{
+ "team": {
+  "id": "362",
+  "displayName": "Aston Villa"
+ },
+ "events": [
+  {
+   "id": "401879250",
+   "date": "2026-10-31T20:00Z",
+   "name": "Fulham at Aston Villa",
+   "season": {
+    "displayName": "2026-27 English Premier League"
+   },
+   "seasonType": {
+    "name": "2026-27 English Premier League"
+   },
+   "competitions": [
+    {
+     "venue": {
+      "fullName": "Villa Park"
+     },
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "completed": false,
+       "state": "pre"
+      }
+     },
+     "competitors": [
+      {
+       "id": "362",
+       "homeAway": "home",
+       "winner": false,
+       "score": null,
+       "team": {
+        "id": "362",
+        "displayName": "Aston Villa",
+        "shortDisplayName": "Aston Villa"
+       }
+      },
+      {
+       "id": "370",
+       "homeAway": "away",
+       "winner": false,
+       "score": null,
+       "team": {
+        "id": "370",
+        "displayName": "Fulham",
+        "shortDisplayName": "Fulham"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401915387",
+   "date": "2026-11-03T20:00Z",
+   "name": "Aston Villa at Barcelona",
+   "season": {
+    "displayName": "2026-27 UEFA Champions League"
+   },
+   "seasonType": {
+    "name": "League Phase"
+   },
+   "competitions": [
+    {
+     "venue": {
+      "fullName": "Spotify Camp Nou"
+     },
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "completed": false,
+       "state": "pre"
+      }
+     },
+     "competitors": [
+      {
+       "id": "83",
+       "homeAway": "home",
+       "winner": false,
+       "score": null,
+       "team": {
+        "id": "83",
+        "displayName": "Barcelona",
+        "shortDisplayName": "Barcelona"
+       }
+      },
+      {
+       "id": "362",
+       "homeAway": "away",
+       "winner": false,
+       "score": null,
+       "team": {
+        "id": "362",
+        "displayName": "Aston Villa",
+        "shortDisplayName": "Aston Villa"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401879240",
+   "date": "2026-11-08T16:30Z",
+   "name": "Aston Villa at Manchester United",
+   "season": {
+    "displayName": "2026-27 English Premier League"
+   },
+   "seasonType": {
+    "name": "2026-27 English Premier League"
+   },
+   "competitions": [
+    {
+     "venue": {
+      "fullName": "Old Trafford"
+     },
+     "status": {
+      "type": {
+       "name": "STATUS_SCHEDULED",
+       "completed": false,
+       "state": "pre"
+      }
+     },
+     "competitors": [
+      {
+       "id": "360",
+       "homeAway": "home",
+       "winner": false,
+       "score": null,
+       "team": {
+        "id": "360",
+        "displayName": "Manchester United",
+        "shortDisplayName": "Man Utd"
+       }
+      },
+      {
+       "id": "362",
+       "homeAway": "away",
+       "winner": false,
+       "score": null,
+       "team": {
+        "id": "362",
+        "displayName": "Aston Villa",
+        "shortDisplayName": "Aston Villa"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

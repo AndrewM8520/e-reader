@@ -1,0 +1,871 @@
+{
+ "children": [
+  {
+   "name": "2026-27 English Premier League",
+   "standings": {
+    "entries": [
+     {
+      "team": {
+       "id": "382",
+       "displayName": "Manchester City"
+      },
+      "stats": [
+       {
+        "name": "gamesPlayed",
+        "value": 8.0,
+        "displayValue": "8"
+       },
+       {
+        "name": "losses",
+        "value": 1.0,
+        "displayValue": "1"
+       },
+       {
+        "name": "pointDifferential",
+        "value": 11.0,
+        "displayValue": "+11"
+       },
+       {
+        "name": "points",
+        "value": 21.0,
+        "displayValue": "21"
+       },
+       {
+        "name": "ties",
+        "value": 0.0,
+        "displayValue": "0"
+       },
+       {
+        "name": "wins",
+        "value": 7.0,
+        "displayValue": "7"
+       },
+       {
+        "name": "rank",
+        "value": 1.0,
+        "displayValue": "1"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "359",
+       "displayName": "Arsenal"
+      },
+      "stats": [
+       {
+        "name": "gamesPlayed",
+        "value": 8.0,
+        "displayValue": "8"
+       },
+       {
+        "name": "losses",
+        "value": 1.0,
+        "displayValue": "1"
+       },
+       {
+        "name": "pointDifferential",
+        "value": 8.0,
+        "displayValue": "+8"
+       },
+       {
+        "name": "points",
+        "value": 21.0,
+        "displayValue": "21"
+       },
+       {
+        "name": "ties",
+        "value": 0.0,
+        "displayValue": "0"
+       },
+       {
+        "name": "wins",
+        "value": 7.0,
+        "displayValue": "7"
+       },
+       {
+        "name": "rank",
+        "value": 2.0,
+        "displayValue": "2"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "331",
+       "displayName": "Brighton & Hove Albion"
+      },
+      "stats": [
+       {
+        "name": "gamesPlayed",
+        "value": 8.0,
+        "displayValue": "8"
+       },
+       {
+        "name": "losses",
+        "value": 2.0,
+        "displayValue": "2"
+       },
+       {
+        "name": "pointDifferential",
+        "value": 16.0,
+        "displayValue": "+16"
+       },
+       {
+        "name": "points",
+        "value": 16.0,
+        "displayValue": "16"
+       },
+       {
+        "name": "ties",
+        "value": 1.0,
+        "displayValue": "1"
+       },
+       {
+        "name": "wins",
+        "value": 5.0,
+        "displayValue": "5"
+       },
+       {
+        "name": "rank",
+        "value": 3.0,
+        "displayValue": "3"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "364",
+       "displayName": "Liverpool"
+      },
+      "stats": [
+       {
+        "name": "gamesPlayed",
+        "value": 8.0,
+        "displayValue": "8"
+       },
+       {
+        "name": "losses",
+        "value": 1.0,
+        "displayValue": "1"
+       },
+       {
+        "name": "pointDifferential",
+        "value": 3.0,
+        "displayValue": "+3"
+       },
+       {
+        "name": "points",
+        "value": 15.0,
+        "displayValue": "15"
+       },
+       {
+        "name": "ties",
+        "value": 3.0,
+        "displayValue": "3"
+       },
+       {
+        "name": "wins",
+        "value": 4.0,
+        "displayValue": "4"
+       },
+       {
+        "name": "rank",
+        "value": 4.0,
+        "displayValue": "4"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "363",
+       "displayName": "Chelsea"
+      },
+      "stats": [
+       {
+        "name": "gamesPlayed",
+        "value": 8.0,
+        "displayValue": "8"
+       },
+       {
+        "name": "losses",
+        "value": 3.0,
+        "displayValue": "3"
+       },
+       {
+        "name": "pointDifferential",
+        "value": 2.0,
+        "displayValue": "+2"
+       },
+       {
+        "name": "points",
+        "value": 13.0,
+        "displayValue": "13"
+       },
+       {
+        "name": "ties",
+        "value": 1.0,
+        "displayValue": "1"
+       },
+       {
+        "name": "wins",
+        "value": 4.0,
+        "displayValue": "4"
+       },
+       {
+        "name": "rank",
+        "value": 5.0,
+        "displayValue": "5"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "337",
+       "displayName": "Brentford"
+      },
+      "stats": [
+       {
+        "name": "gamesPlayed",
+        "value": 8.0,
+        "displayValue": "8"
+       },
+       {
+        "name": "losses",
+        "value": 1.0,
+        "displayValue": "1"
+       },
+       {
+        "name": "pointDifferential",
+        "value": 5.0,
+        "displayValue": "+5"
+       },
+       {
+        "name": "points",
+        "value": 11.0,
+        "displayValue": "11"
+       },
+       {
+        "name": "ties",
+        "value": 5.0,
+        "displayValue": "5"
+       },
+       {
+        "name": "wins",
+        "value": 2.0,
+        "displayValue": "2"
+       },
+       {
+        "name": "rank",
+        "value": 6.0,
+        "displayValue": "6"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "357",
+       "displayName": "Leeds United"
+      },
+      "stats": [
+       {
+        "name": "gamesPlayed",
+        "value": 8.0,
+        "displayValue": "8"
+       },
+       {
+        "name": "losses",
+        "value": 1.0,
+        "displayValue": "1"
+       },
+       {
+        "name": "pointDifferential",
+        "value": 3.0,
+        "displayValue": "+3"
+       },
+       {
+        "name": "points",
+        "value": 11.0,
+        "displayValue": "11"
+       },
+       {
+        "name": "ties",
+        "value": 5.0,
+        "displayValue": "5"
+       },
+       {
+        "name": "wins",
+        "value": 2.0,
+        "displayValue": "2"
+       },
+       {
+        "name": "rank",
+        "value": 7.0,
+        "displayValue": "7"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "361",
+       "displayName": "Newcastle United"
+      },
+      "stats": [
+       {
+        "name": "gamesPlayed",
+        "value": 8.0,
+        "displayValue": "8"
+       },
+       {
+        "name": "losses",
+        "value": 3.0,
+        "displayValue": "3"
+       },
+       {
+        "name": "pointDifferential",
+        "value": -2.0,
+        "displayValue": "-2"
+       },
+       {
+        "name": "points",
+        "value": 11.0,
+        "displayValue": "11"
+       },
+       {
+        "name": "ties",
+        "value": 2.0,
+        "displayValue": "2"
+       },
+       {
+        "name": "wins",
+        "value": 3.0,
+        "displayValue": "3"
+       },
+       {
+        "name": "rank",
+        "value": 8.0,
+        "displayValue": "8"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "362",
+       "displayName": "Aston Villa"
+      },
+      "stats": [
+       {
+        "name": "gamesPlayed",
+        "value": 8.0,
+        "displayValue": "8"
+       },
+       {
+        "name": "losses",
+        "value": 3.0,
+        "displayValue": "3"
+       },
+       {
+        "name": "pointDifferential",
+        "value": -3.0,
+        "displayValue": "-3"
+       },
+       {
+        "name": "points",
+        "value": 11.0,
+        "displayValue": "11"
+       },
+       {
+        "name": "ties",
+        "value": 2.0,
+        "displayValue": "2"
+       },
+       {
+        "name": "wins",
+        "value": 3.0,
+        "displayValue": "3"
+       },
+       {
+        "name": "rank",
+        "value": 9.0,
+        "displayValue": "9"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "306",
+       "displayName": "Hull City"
+      },
+      "stats": [
+       {
+        "name": "gamesPlayed",
+        "value": 8.0,
+        "displayValue": "8"
+       },
+       {
+        "name": "losses",
+        "value": 2.0,
+        "displayValue": "2"
+       },
+       {
+        "name": "pointDifferential",
+        "value": 1.0,
+        "displayValue": "+1"
+       },
+       {
+        "name": "points",
+        "value": 10.0,
+        "displayValue": "10"
+       },
+       {
+        "name": "ties",
+        "value": 4.0,
+        "displayValue": "4"
+       },
+       {
+        "name": "wins",
+        "value": 2.0,
+        "displayValue": "2"
+       },
+       {
+        "name": "rank",
+        "value": 10.0,
+        "displayValue": "10"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "368",
+       "displayName": "Everton"
+      },
+      "stats": [
+       {
+        "name": "gamesPlayed",
+        "value": 8.0,
+        "displayValue": "8"
+       },
+       {
+        "name": "losses",
+        "value": 2.0,
+        "displayValue": "2"
+       },
+       {
+        "name": "pointDifferential",
+        "value": -1.0,
+        "displayValue": "-1"
+       },
+       {
+        "name": "points",
+        "value": 10.0,
+        "displayValue": "10"
+       },
+       {
+        "name": "ties",
+        "value": 4.0,
+        "displayValue": "4"
+       },
+       {
+        "name": "wins",
+        "value": 2.0,
+        "displayValue": "2"
+       },
+       {
+        "name": "rank",
+        "value": 11.0,
+        "displayValue": "11"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "373",
+       "displayName": "Ipswich Town"
+      },
+      "stats": [
+       {
+        "name": "gamesPlayed",
+        "value": 8.0,
+        "displayValue": "8"
+       },
+       {
+        "name": "losses",
+        "value": 4.0,
+        "displayValue": "4"
+       },
+       {
+        "name": "pointDifferential",
+        "value": -4.0,
+        "displayValue": "-4"
+       },
+       {
+        "name": "points",
+        "value": 10.0,
+        "displayValue": "10"
+       },
+       {
+        "name": "ties",
+        "value": 1.0,
+        "displayValue": "1"
+       },
+       {
+        "name": "wins",
+        "value": 3.0,
+        "displayValue": "3"
+       },
+       {
+        "name": "rank",
+        "value": 12.0,
+        "displayValue": "12"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "349",
+       "displayName": "AFC Bournemouth"
+      },
+      "stats": [
+       {
+        "name": "gamesPlayed",
+        "value": 8.0,
+        "displayValue": "8"
+       },
+       {
+        "name": "losses",
+        "value": 3.0,
+        "displayValue": "3"
+       },
+       {
+        "name": "pointDifferential",
+        "value": -1.0,
+        "displayValue": "-1"
+       },
+       {
+        "name": "points",
+        "value": 9.0,
+        "displayValue": "9"
+       },
+       {
+        "name": "ties",
+        "value": 3.0,
+        "displayValue": "3"
+       },
+       {
+        "name": "wins",
+        "value": 2.0,
+        "displayValue": "2"
+       },
+       {
+        "name": "rank",
+        "value": 13.0,
+        "displayValue": "13"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "367",
+       "displayName": "Tottenham Hotspur"
+      },
+      "stats": [
+       {
+        "name": "gamesPlayed",
+        "value": 8.0,
+        "displayValue": "8"
+       },
+       {
+        "name": "losses",
+        "value": 3.0,
+        "displayValue": "3"
+       },
+       {
+        "name": "pointDifferential",
+        "value": -2.0,
+        "displayValue": "-2"
+       },
+       {
+        "name": "points",
+        "value": 9.0,
+        "displayValue": "9"
+       },
+       {
+        "name": "ties",
+        "value": 3.0,
+        "displayValue": "3"
+       },
+       {
+        "name": "wins",
+        "value": 2.0,
+        "displayValue": "2"
+       },
+       {
+        "name": "rank",
+        "value": 14.0,
+        "displayValue": "14"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "370",
+       "displayName": "Fulham"
+      },
+      "stats": [
+       {
+        "name": "gamesPlayed",
+        "value": 8.0,
+        "displayValue": "8"
+       },
+       {
+        "name": "losses",
+        "value": 4.0,
+        "displayValue": "4"
+       },
+       {
+        "name": "pointDifferential",
+        "value": -2.0,
+        "displayValue": "-2"
+       },
+       {
+        "name": "points",
+        "value": 8.0,
+        "displayValue": "8"
+       },
+       {
+        "name": "ties",
+        "value": 2.0,
+        "displayValue": "2"
+       },
+       {
+        "name": "wins",
+        "value": 2.0,
+        "displayValue": "2"
+       },
+       {
+        "name": "rank",
+        "value": 15.0,
+        "displayValue": "15"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "360",
+       "displayName": "Manchester United"
+      },
+      "stats": [
+       {
+        "name": "gamesPlayed",
+        "value": 8.0,
+        "displayValue": "8"
+       },
+       {
+        "name": "losses",
+        "value": 3.0,
+        "displayValue": "3"
+       },
+       {
+        "name": "pointDifferential",
+        "value": -3.0,
+        "displayValue": "-3"
+       },
+       {
+        "name": "points",
+        "value": 7.0,
+        "displayValue": "7"
+       },
+       {
+        "name": "ties",
+        "value": 4.0,
+        "displayValue": "4"
+       },
+       {
+        "name": "wins",
+        "value": 1.0,
+        "displayValue": "1"
+       },
+       {
+        "name": "rank",
+        "value": 16.0,
+        "displayValue": "16"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "384",
+       "displayName": "Crystal Palace"
+      },
+      "stats": [
+       {
+        "name": "gamesPlayed",
+        "value": 8.0,
+        "displayValue": "8"
+       },
+       {
+        "name": "losses",
+        "value": 5.0,
+        "displayValue": "5"
+       },
+       {
+        "name": "pointDifferential",
+        "value": -10.0,
+        "displayValue": "-10"
+       },
+       {
+        "name": "points",
+        "value": 7.0,
+        "displayValue": "7"
+       },
+       {
+        "name": "ties",
+        "value": 1.0,
+        "displayValue": "1"
+       },
+       {
+        "name": "wins",
+        "value": 2.0,
+        "displayValue": "2"
+       },
+       {
+        "name": "rank",
+        "value": 17.0,
+        "displayValue": "17"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "393",
+       "displayName": "Nottingham Forest"
+      },
+      "stats": [
+       {
+        "name": "gamesPlayed",
+        "value": 8.0,
+        "displayValue": "8"
+       },
+       {
+        "name": "losses",
+        "value": 4.0,
+        "displayValue": "4"
+       },
+       {
+        "name": "pointDifferential",
+        "value": -4.0,
+        "displayValue": "-4"
+       },
+       {
+        "name": "points",
+        "value": 6.0,
+        "displayValue": "6"
+       },
+       {
+        "name": "ties",
+        "value": 3.0,
+        "displayValue": "3"
+       },
+       {
+        "name": "wins",
+        "value": 1.0,
+        "displayValue": "1"
+       },
+       {
+        "name": "rank",
+        "value": 18.0,
+        "displayValue": "18"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "388",
+       "displayName": "Coventry City"
+      },
+      "stats": [
+       {
+        "name": "gamesPlayed",
+        "value": 8.0,
+        "displayValue": "8"
+       },
+       {
+        "name": "losses",
+        "value": 6.0,
+        "displayValue": "6"
+       },
+       {
+        "name": "pointDifferential",
+        "value": -9.0,
+        "displayValue": "-9"
+       },
+       {
+        "name": "points",
+        "value": 6.0,
+        "displayValue": "6"
+       },
+       {
+        "name": "ties",
+        "value": 0.0,
+        "displayValue": "0"
+       },
+       {
+        "name": "wins",
+        "value": 2.0,
+        "displayValue": "2"
+       },
+       {
+        "name": "rank",
+        "value": 19.0,
+        "displayValue": "19"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "366",
+       "displayName": "Sunderland"
+      },
+      "stats": [
+       {
+        "name": "gamesPlayed",
+        "value": 8.0,
+        "displayValue": "8"
+       },
+       {
+        "name": "losses",
+        "value": 5.0,
+        "displayValue": "5"
+       },
+       {
+        "name": "pointDifferential",
+        "value": -8.0,
+        "displayValue": "-8"
+       },
+       {
+        "name": "points",
+        "value": 5.0,
+        "displayValue": "5"
+       },
+       {
+        "name": "ties",
+        "value": 2.0,
+        "displayValue": "2"
+       },
+       {
+        "name": "wins",
+        "value": 1.0,
+        "displayValue": "1"
+       },
+       {
+        "name": "rank",
+        "value": 20.0,
+        "displayValue": "20"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

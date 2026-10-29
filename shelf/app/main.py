@@ -25,7 +25,7 @@ from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Redirect
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel, Field
 
-from . import convert, library, news
+from . import convert, football, library, news
 from .config import Settings
 from .dashboard import Dashboard
 from .db import Database, now
@@ -60,13 +60,27 @@ def create_app(settings: Settings | None = None, dashboard: Dashboard | None = N
             await run_in_threadpool(run_news_sync)
             await asyncio.sleep(max(5, settings.news_sync_minutes) * 60)
 
+    async def football_loop():
+        while True:
+            try:
+                state = await run_in_threadpool(football.refresh, settings)
+            except Exception:  # never let a bad response kill the loop
+                logging.getLogger("shelf.football").exception("football refresh failed")
+                state = football.load_state(settings) or {}
+            delay = football.next_check_in(datetime.now(ZoneInfo("UTC")),
+                                           state.get("next_kickoff"),
+                                           settings.football_poll_minutes)
+            await asyncio.sleep(delay)
+
     @contextlib.asynccontextmanager
     async def lifespan(app: FastAPI):
-        task = None
+        tasks = []
         if background_sync and settings.news_repo and settings.github_token:
-            task = asyncio.create_task(news_loop())
+            tasks.append(asyncio.create_task(news_loop()))
+        if background_sync and settings.football_team_id:
+            tasks.append(asyncio.create_task(football_loop()))
         yield
-        if task:
+        for task in tasks:
             task.cancel()
 
     app = FastAPI(title="Shelf", docs_url=None, redoc_url=None, lifespan=lifespan)
@@ -76,9 +90,13 @@ def create_app(settings: Settings | None = None, dashboard: Dashboard | None = N
         value = db.get_device("news_last_read")
         return date.fromisoformat(value) if value else None
 
+    def football_state() -> dict | None:
+        return football.load_state(settings) if settings.football_team_id else None
+
     def news_book():
         """(composition, path) for the News book, or None when there are no briefs yet."""
-        return news.build_book(settings, news_last_read(), news.today_in(settings.timezone))
+        return news.build_book(settings, news_last_read(), news.today_in(settings.timezone),
+                               football.news_blocks(football_state()))
 
     def require_token(request: Request) -> None:
         if not settings.device_token:
@@ -121,6 +139,7 @@ def create_app(settings: Settings | None = None, dashboard: Dashboard | None = N
                                         news.today_in(settings.timezone)),
             "news_error": db.get_device("news_sync_error"),
             "news_synced": local_time(db.get_device("news_last_sync")),
+            "football": football.for_dashboard(football_state()),
         })
 
     @app.get("/news", response_class=HTMLResponse)
@@ -130,6 +149,8 @@ def create_app(settings: Settings | None = None, dashboard: Dashboard | None = N
             "comp": built[0] if built else None,
             "topics": news.TOPICS,
             "fmt_day": news.fmt_day,
+            "football": football.for_dashboard(football_state()),
+            "scorers": ((football_state() or {}).get("last") or {}).get("scorers"),
         })
 
     @app.post("/news/sync")
@@ -272,7 +293,9 @@ def create_app(settings: Settings | None = None, dashboard: Dashboard | None = N
     @app.get("/api/dashboard", dependencies=[Depends(require_token)])
     async def api_dashboard():
         db.set_device("last_seen", now())
-        return await dash.get()
+        result = dict(await dash.get())
+        result["football"] = football.for_dashboard(football_state())
+        return result
 
     @app.get("/api/firmware", dependencies=[Depends(require_token)])
     def api_firmware():

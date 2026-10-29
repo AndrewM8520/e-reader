@@ -1,0 +1,505 @@
+{
+ "keyEvents": [
+  {
+   "type": {
+    "text": "Kickoff"
+   },
+   "clock": {
+    "displayValue": ""
+   },
+   "team": {
+    "id": null,
+    "displayName": null
+   },
+   "scoringPlay": false,
+   "participants": []
+  },
+  {
+   "type": {
+    "text": "Goal"
+   },
+   "clock": {
+    "displayValue": "7'"
+   },
+   "team": {
+    "id": "349",
+    "displayName": "AFC Bournemouth"
+   },
+   "scoringPlay": true,
+   "participants": [
+    {
+     "athlete": {
+      "displayName": "Amine Adli"
+     }
+    },
+    {
+     "athlete": {
+      "displayName": "Julio Soler"
+     }
+    }
+   ]
+  },
+  {
+   "type": {
+    "text": "Yellow Card"
+   },
+   "clock": {
+    "displayValue": "12'"
+   },
+   "team": {
+    "id": "362",
+    "displayName": "Aston Villa"
+   },
+   "scoringPlay": false,
+   "participants": [
+    {
+     "athlete": {
+      "displayName": "Emiliano Buend\u00eda"
+     }
+    }
+   ]
+  },
+  {
+   "type": {
+    "text": "Yellow Card"
+   },
+   "clock": {
+    "displayValue": "16'"
+   },
+   "team": {
+    "id": "349",
+    "displayName": "AFC Bournemouth"
+   },
+   "scoringPlay": false,
+   "participants": [
+    {
+     "athlete": {
+      "displayName": "Juanlu Sanchez"
+     }
+    }
+   ]
+  },
+  {
+   "type": {
+    "text": "Yellow Card"
+   },
+   "clock": {
+    "displayValue": "25'"
+   },
+   "team": {
+    "id": "349",
+    "displayName": "AFC Bournemouth"
+   },
+   "scoringPlay": false,
+   "participants": [
+    {
+     "athlete": {
+      "displayName": "Ben Gannon-Doak"
+     }
+    }
+   ]
+  },
+  {
+   "type": {
+    "text": "Yellow Card"
+   },
+   "clock": {
+    "displayValue": "33'"
+   },
+   "team": {
+    "id": "362",
+    "displayName": "Aston Villa"
+   },
+   "scoringPlay": false,
+   "participants": [
+    {
+     "athlete": {
+      "displayName": "Brian Madjo"
+     }
+    }
+   ]
+  },
+  {
+   "type": {
+    "text": "Halftime"
+   },
+   "clock": {
+    "displayValue": "45'+2'"
+   },
+   "team": {
+    "id": null,
+    "displayName": null
+   },
+   "scoringPlay": false,
+   "participants": []
+  },
+  {
+   "type": {
+    "text": "Substitution"
+   },
+   "clock": {
+    "displayValue": "45'"
+   },
+   "team": {
+    "id": "349",
+    "displayName": "AFC Bournemouth"
+   },
+   "scoringPlay": false,
+   "participants": [
+    {
+     "athlete": {
+      "displayName": "Justin Kluivert"
+     }
+    },
+    {
+     "athlete": {
+      "displayName": "Marcus Tavernier"
+     }
+    }
+   ]
+  },
+  {
+   "type": {
+    "text": "Substitution"
+   },
+   "clock": {
+    "displayValue": "45'"
+   },
+   "team": {
+    "id": "349",
+    "displayName": "AFC Bournemouth"
+   },
+   "scoringPlay": false,
+   "participants": [
+    {
+     "athlete": {
+      "displayName": "Rayan"
+     }
+    },
+    {
+     "athlete": {
+      "displayName": "Amine Adli"
+     }
+    }
+   ]
+  },
+  {
+   "type": {
+    "text": "Start 2nd Half"
+   },
+   "clock": {
+    "displayValue": "45'"
+   },
+   "team": {
+    "id": null,
+    "displayName": null
+   },
+   "scoringPlay": false,
+   "participants": []
+  },
+  {
+   "type": {
+    "text": "Goal"
+   },
+   "clock": {
+    "displayValue": "51'"
+   },
+   "team": {
+    "id": "349",
+    "displayName": "AFC Bournemouth"
+   },
+   "scoringPlay": true,
+   "participants": [
+    {
+     "athlete": {
+      "displayName": "Lewis Cook"
+     }
+    },
+    {
+     "athlete": {
+      "displayName": "Ben Gannon-Doak"
+     }
+    }
+   ]
+  },
+  {
+   "type": {
+    "text": "Yellow Card"
+   },
+   "clock": {
+    "displayValue": "54'"
+   },
+   "team": {
+    "id": "362",
+    "displayName": "Aston Villa"
+   },
+   "scoringPlay": false,
+   "participants": [
+    {
+     "athlete": {
+      "displayName": "Jo\u00e3o Gomes"
+     }
+    }
+   ]
+  },
+  {
+   "type": {
+    "text": "Substitution"
+   },
+   "clock": {
+    "displayValue": "58'"
+   },
+   "team": {
+    "id": "362",
+    "displayName": "Aston Villa"
+   },
+   "scoringPlay": false,
+   "participants": [
+    {
+     "athlete": {
+      "displayName": "Alejandro Garnacho"
+     }
+    },
+    {
+     "athlete": {
+      "displayName": "George Hemmings"
+     }
+    }
+   ]
+  },
+  {
+   "type": {
+    "text": "Substitution"
+   },
+   "clock": {
+    "displayValue": "58'"
+   },
+   "team": {
+    "id": "362",
+    "displayName": "Aston Villa"
+   },
+   "scoringPlay": false,
+   "participants": [
+    {
+     "athlete": {
+      "displayName": "Alysson"
+     }
+    },
+    {
+     "athlete": {
+      "displayName": "Ibrahim Mbaye"
+     }
+    }
+   ]
+  },
+  {
+   "type": {
+    "text": "Substitution"
+   },
+   "clock": {
+    "displayValue": "63'"
+   },
+   "team": {
+    "id": "349",
+    "displayName": "AFC Bournemouth"
+   },
+   "scoringPlay": false,
+   "participants": [
+    {
+     "athlete": {
+      "displayName": "David Brooks"
+     }
+    },
+    {
+     "athlete": {
+      "displayName": "Ben Gannon-Doak"
+     }
+    }
+   ]
+  },
+  {
+   "type": {
+    "text": "Substitution"
+   },
+   "clock": {
+    "displayValue": "63'"
+   },
+   "team": {
+    "id": "349",
+    "displayName": "AFC Bournemouth"
+   },
+   "scoringPlay": false,
+   "participants": [
+    {
+     "athlete": {
+      "displayName": "Tyler Adams"
+     }
+    },
+    {
+     "athlete": {
+      "displayName": "Ryan Christie"
+     }
+    }
+   ]
+  },
+  {
+   "type": {
+    "text": "Yellow Card"
+   },
+   "clock": {
+    "displayValue": "67'"
+   },
+   "team": {
+    "id": "349",
+    "displayName": "AFC Bournemouth"
+   },
+   "scoringPlay": false,
+   "participants": [
+    {
+     "athlete": {
+      "displayName": "Lewis Cook"
+     }
+    }
+   ]
+  },
+  {
+   "type": {
+    "text": "Goal"
+   },
+   "clock": {
+    "displayValue": "69'"
+   },
+   "team": {
+    "id": "349",
+    "displayName": "AFC Bournemouth"
+   },
+   "scoringPlay": true,
+   "participants": [
+    {
+     "athlete": {
+      "displayName": "\u00c1lvaro Rodr\u00edguez"
+     }
+    },
+    {
+     "athlete": {
+      "displayName": "Tyler Adams"
+     }
+    }
+   ]
+  },
+  {
+   "type": {
+    "text": "Substitution"
+   },
+   "clock": {
+    "displayValue": "70'"
+   },
+   "team": {
+    "id": "362",
+    "displayName": "Aston Villa"
+   },
+   "scoringPlay": false,
+   "participants": [
+    {
+     "athlete": {
+      "displayName": "Ross Barkley"
+     }
+    },
+    {
+     "athlete": {
+      "displayName": "Emiliano Buend\u00eda"
+     }
+    }
+   ]
+  },
+  {
+   "type": {
+    "text": "Substitution"
+   },
+   "clock": {
+    "displayValue": "70'"
+   },
+   "team": {
+    "id": "362",
+    "displayName": "Aston Villa"
+   },
+   "scoringPlay": false,
+   "participants": [
+    {
+     "athlete": {
+      "displayName": "John McGinn"
+     }
+    },
+    {
+     "athlete": {
+      "displayName": "Leon Goretzka"
+     }
+    }
+   ]
+  },
+  {
+   "type": {
+    "text": "Substitution"
+   },
+   "clock": {
+    "displayValue": "75'"
+   },
+   "team": {
+    "id": "362",
+    "displayName": "Aston Villa"
+   },
+   "scoringPlay": false,
+   "participants": [
+    {
+     "athlete": {
+      "displayName": "Tammy Abraham"
+     }
+    },
+    {
+     "athlete": {
+      "displayName": "Brian Madjo"
+     }
+    }
+   ]
+  },
+  {
+   "type": {
+    "text": "Substitution"
+   },
+   "clock": {
+    "displayValue": "80'"
+   },
+   "team": {
+    "id": "349",
+    "displayName": "AFC Bournemouth"
+   },
+   "scoringPlay": false,
+   "participants": [
+    {
+     "athlete": {
+      "displayName": "Junior Kroupi"
+     }
+    },
+    {
+     "athlete": {
+      "displayName": "\u00c1lvaro Rodr\u00edguez"
+     }
+    }
+   ]
+  },
+  {
+   "type": {
+    "text": "End Regular Time"
+   },
+   "clock": {
+    "displayValue": "90'+3'"
+   },
+   "team": {
+    "id": null,
+    "displayName": null
+   },
+   "scoringPlay": false,
+   "participants": []
+  }
+ ]
+}

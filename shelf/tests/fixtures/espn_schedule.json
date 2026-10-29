@@ -1,0 +1,326 @@
+{
+ "team": {
+  "id": "362",
+  "displayName": "Aston Villa"
+ },
+ "events": [
+  {
+   "id": "401878776",
+   "date": "2026-10-10T14:00Z",
+   "name": "Brentford at Aston Villa",
+   "season": {
+    "displayName": "2026-27 English Premier League"
+   },
+   "seasonType": {
+    "name": "2026-27 English Premier League"
+   },
+   "competitions": [
+    {
+     "venue": {
+      "fullName": "Villa Park"
+     },
+     "status": {
+      "type": {
+       "name": "STATUS_FULL_TIME",
+       "completed": true,
+       "state": "post"
+      }
+     },
+     "competitors": [
+      {
+       "id": "362",
+       "homeAway": "home",
+       "winner": false,
+       "score": {
+        "displayValue": "2"
+       },
+       "team": {
+        "id": "362",
+        "displayName": "Aston Villa",
+        "shortDisplayName": "Aston Villa"
+       }
+      },
+      {
+       "id": "337",
+       "homeAway": "away",
+       "winner": false,
+       "score": {
+        "displayValue": "2"
+       },
+       "team": {
+        "id": "337",
+        "displayName": "Brentford",
+        "shortDisplayName": "Brentford"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401915409",
+   "date": "2026-10-14T19:00Z",
+   "name": "Fenerbahce at Aston Villa",
+   "season": {
+    "displayName": "2026-27 UEFA Champions League"
+   },
+   "seasonType": {
+    "name": "League Phase"
+   },
+   "competitions": [
+    {
+     "venue": {
+      "fullName": "Villa Park"
+     },
+     "status": {
+      "type": {
+       "name": "STATUS_FULL_TIME",
+       "completed": true,
+       "state": "post"
+      }
+     },
+     "competitors": [
+      {
+       "id": "362",
+       "homeAway": "home",
+       "winner": true,
+       "score": {
+        "displayValue": "6"
+       },
+       "team": {
+        "id": "362",
+        "displayName": "Aston Villa",
+        "shortDisplayName": "Aston Villa"
+       }
+      },
+      {
+       "id": "436",
+       "homeAway": "away",
+       "winner": false,
+       "score": {
+        "displayValue": "0"
+       },
+       "team": {
+        "id": "436",
+        "displayName": "Fenerbahce",
+        "shortDisplayName": "Fenerbahce"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401879258",
+   "date": "2026-10-17T16:30Z",
+   "name": "Aston Villa at Newcastle United",
+   "season": {
+    "displayName": "2026-27 English Premier League"
+   },
+   "seasonType": {
+    "name": "2026-27 English Premier League"
+   },
+   "competitions": [
+    {
+     "venue": {
+      "fullName": "St. James' Park"
+     },
+     "status": {
+      "type": {
+       "name": "STATUS_FULL_TIME",
+       "completed": true,
+       "state": "post"
+      }
+     },
+     "competitors": [
+      {
+       "id": "361",
+       "homeAway": "home",
+       "winner": false,
+       "score": {
+        "displayValue": "0"
+       },
+       "team": {
+        "id": "361",
+        "displayName": "Newcastle United",
+        "shortDisplayName": "Newcastle"
+       }
+      },
+      {
+       "id": "362",
+       "homeAway": "away",
+       "winner": true,
+       "score": {
+        "displayValue": "1"
+       },
+       "team": {
+        "id": "362",
+        "displayName": "Aston Villa",
+        "shortDisplayName": "Aston Villa"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401915394",
+   "date": "2026-10-21T19:00Z",
+   "name": "Viking FK at Aston Villa",
+   "season": {
+    "displayName": "2026-27 UEFA Champions League"
+   },
+   "seasonType": {
+    "name": "League Phase"
+   },
+   "competitions": [
+    {
+     "venue": {
+      "fullName": "Villa Park"
+     },
+     "status": {
+      "type": {
+       "name": "STATUS_FULL_TIME",
+       "completed": true,
+       "state": "post"
+      }
+     },
+     "competitors": [
+      {
+       "id": "362",
+       "homeAway": "home",
+       "winner": true,
+       "score": {
+        "displayValue": "3"
+       },
+       "team": {
+        "id": "362",
+        "displayName": "Aston Villa",
+        "shortDisplayName": "Aston Villa"
+       }
+      },
+      {
+       "id": "510",
+       "homeAway": "away",
+       "winner": false,
+       "score": {
+        "displayValue": "1"
+       },
+       "team": {
+        "id": "510",
+        "displayName": "Viking FK",
+        "shortDisplayName": "Viking FK"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401879256",
+   "date": "2026-10-24T11:30Z",
+   "name": "Manchester City at Aston Villa",
+   "season": {
+    "displayName": "2026-27 English Premier League"
+   },
+   "seasonType": {
+    "name": "2026-27 English Premier League"
+   },
+   "competitions": [
+    {
+     "venue": {
+      "fullName": "Villa Park"
+     },
+     "status": {
+      "type": {
+       "name": "STATUS_FULL_TIME",
+       "completed": true,
+       "state": "post"
+      }
+     },
+     "competitors": [
+      {
+       "id": "362",
+       "homeAway": "home",
+       "winner": true,
+       "score": {
+        "displayValue": "2"
+       },
+       "team": {
+        "id": "362",
+        "displayName": "Aston Villa",
+        "shortDisplayName": "Aston Villa"
+       }
+      },
+      {
+       "id": "382",
+       "homeAway": "away",
+       "winner": false,
+       "score": {
+        "displayValue": "1"
+       },
+       "team": {
+        "id": "382",
+        "displayName": "Manchester City",
+        "shortDisplayName": "Man City"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401921840",
+   "date": "2026-10-28T19:45Z",
+   "name": "Aston Villa at AFC Bournemouth",
+   "season": {
+    "displayName": "2026-27 English Carabao Cup"
+   },
+   "seasonType": {
+    "name": "Fourth Round"
+   },
+   "competitions": [
+    {
+     "venue": {
+      "fullName": "Vitality Stadium"
+     },
+     "status": {
+      "type": {
+       "name": "STATUS_FULL_TIME",
+       "completed": true,
+       "state": "post"
+      }
+     },
+     "competitors": [
+      {
+       "id": "349",
+       "homeAway": "home",
+       "winner": true,
+       "score": {
+        "displayValue": "3"
+       },
+       "team": {
+        "id": "349",
+        "displayName": "AFC Bournemouth",
+        "shortDisplayName": "Bournemouth"
+       }
+      },
+      {
+       "id": "362",
+       "homeAway": "away",
+       "winner": false,
+       "score": {
+        "displayValue": "0"
+       },
+       "team": {
+        "id": "362",
+        "displayName": "Aston Villa",
+        "shortDisplayName": "Aston Villa"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

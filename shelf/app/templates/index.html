@@ -46,6 +46,7 @@
     {% else %}
       <p class="empty">Off. Set SHELF_NEWS_REPO and SHELF_GITHUB_TOKEN to turn it on.</p>
     {% endif %}
+    {% if football and football.result %}<p class="newsline">{{ football.team }}: {{ football.result }} <span class="meta">({{ football.context }})</span></p>{% endif %}
     {% if news_enabled and news_error %}<p class="warn">{{ news_error }}</p>{% endif %}
     {% if news_enabled and news_synced %}<p class="hint">Last checked {{ news_synced }}</p>{% endif %}
   </div>

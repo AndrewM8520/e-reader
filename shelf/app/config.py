@@ -42,6 +42,11 @@ class Settings:
         default_factory=lambda: _int("SHELF_NEWS_CATCHUP_MIN_IMPORTANCE", 4))
     news_catchup_max: int = field(default_factory=lambda: _int("SHELF_NEWS_CATCHUP_MAX", 12))
 
+    # football: ESPN team id (Aston Villa = 362) and league for the table. Empty id = off.
+    football_team_id: str = field(default_factory=lambda: os.environ.get("SHELF_FOOTBALL_TEAM_ID", "362"))
+    football_league: str = field(default_factory=lambda: os.environ.get("SHELF_FOOTBALL_LEAGUE", "eng.1"))
+    football_poll_minutes: int = field(default_factory=lambda: _int("SHELF_FOOTBALL_POLL_MINUTES", 60))
+
     # dashboard
     timezone: str = field(default_factory=lambda: os.environ.get("SHELF_TIMEZONE", "Australia/Sydney"))
     latitude: float = field(default_factory=lambda: _float("SHELF_LATITUDE", -33.87))

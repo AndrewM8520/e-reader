@@ -31,6 +31,9 @@ TOPICS = {  # key -> heading, in the order they appear in the brief
     "tech": "Engineering, tech & AI",
     "cars": "JDM & cars",
     "world": "Australia & world",
+    "sydney": "Sydney",
+    "fight": "UFC & Muay Thai",
+    "villa": "Aston Villa news",
 }
 BRIEF_NAME = re.compile(r"^(\d{4}-\d{2}-\d{2})\.json$")
 KEEP_DAYS = 60
@@ -179,8 +182,12 @@ def _item_blocks(it: Item, show_day: bool, heading: str = "h2") -> list[tuple[st
     return blocks
 
 
-def to_chapters(comp: Composition) -> list[tuple[str, list[tuple[str, str]]]]:
+def to_chapters(comp: Composition, top_blocks: list[tuple[str, str]] | None = None
+                ) -> list[tuple[str, list[tuple[str, str]]]]:
+    """top_blocks (e.g. the football result) become the first chapter when given."""
     chapters = []
+    if top_blocks:
+        chapters.append((top_blocks[0][1], top_blocks))
     if comp.catchup:
         blocks = [("h1", f"Since you last read ({fmt_day(comp.catchup_since)})"),
                   ("small", f"Only the big stories: {len(comp.catchup)} of {comp.missed_total} "
@@ -207,7 +214,8 @@ def book_paths(settings: Settings) -> tuple[Path, Path]:
     return settings.news_dir / "brief.epub", settings.news_dir / "brief.key"
 
 
-def build_book(settings: Settings, last_read: date | None, today: date) -> tuple[Composition, Path] | None:
+def build_book(settings: Settings, last_read: date | None, today: date,
+               top_blocks: list[tuple[str, str]] | None = None) -> tuple[Composition, Path] | None:
     """(Re)build the News EPUB only when its inputs changed."""
     briefs = load_briefs(settings.news_dir)
     comp = compose(briefs, last_read, today, settings.news_catchup_min_importance,
@@ -215,7 +223,7 @@ def build_book(settings: Settings, last_read: date | None, today: date) -> tuple
     if comp is None:
         return None
     path, key_path = book_paths(settings)
-    chapters = to_chapters(comp)
+    chapters = to_chapters(comp, top_blocks)
     key = hashlib.sha256(json.dumps([comp.title, chapters], default=str).encode()).hexdigest()
     if not path.exists() or not key_path.exists() or key_path.read_text() != key:
         tmp = path.with_suffix(".tmp")

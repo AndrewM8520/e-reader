@@ -25,6 +25,21 @@
     <h1>{{ comp.latest_day.strftime('%A %-d %B') }}</h1>
     <p class="sub">The same brief the reader gets. Reading it here doesn't mark it as read.</p>
 
+    {% if football %}
+    <div class="card">
+      <h2>{{ football.team or 'Football' }}</h2>
+      {% if football.result %}
+      <div class="story">
+        <h3>{{ football.result }}</h3>
+        <div class="meta">{{ football.context }}</div>
+        {% if scorers and scorers['for'] %}<p>{{ football.team }}: {{ scorers['for']|join(', ') }}</p>{% endif %}
+        {% if scorers and scorers['against'] %}<p class="why">Them: {{ scorers['against']|join(', ') }}</p>{% endif %}
+      </div>
+      {% endif %}
+      {% if football.table %}<p class="hint" style="margin:6px 0 0">{{ football.table }}</p>{% endif %}
+    </div>
+    {% endif %}
+
     {% if comp.catchup %}
     <div class="card">
       <h2>Since you last read ({{ fmt_day(comp.catchup_since) }})</h2>
