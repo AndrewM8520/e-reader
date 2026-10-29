@@ -135,7 +135,7 @@ pip install -r requirements.txt pytest
 python -m pytest
 ```
 
-65 tests: the EPUB simplifier against a deliberately messy publisher-style book, the upload → convert
+64 tests: the EPUB simplifier against a deliberately messy publisher-style book, the upload → convert
 → library → download flow, token checks, size limits, path tricks in filenames, the dashboard
 parsers (weather, recurring calendar events, a fake TrueNAS WebSocket), and the news catch-up
 logic and GitHub sync. Calibre is stubbed in the
