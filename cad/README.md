@@ -56,7 +56,8 @@ opposite.
 | Steel plates, 4 × 97 × 20 × 2 mm | 121.5 |
 | **Total** | **~283** (3 plates: ~253) |
 
-The target was 220–280 g, so 3 plates is the place to start.
+The target was 220–280 g, so start with one 97 × 80 mm plate of 1.5 mm steel (~91 g, ~253 g
+total) or three of the 2 mm strips. The pocket is 2 mm deep; pack a thinner plate with foam tape.
 
 ## Measure before printing
 
