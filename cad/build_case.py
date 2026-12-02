@@ -37,15 +37,20 @@ LAYOUT = dict(
     clear=0.3,               # print clearance round bought parts
     # buttons (centres, mm from the bottom / left of the case)
     btn_next_y_from_top=59.0, btn_prev_y_from_top=76.0, btn_menu_x=82.0,
-    sw=6.0, sw_depth=3.2,    # Jaycar SP0603 tactile switch: 6 x 6, 3.2 high
+    sw=6.0, sw_depth=5.0,    # Adafruit 367 tactile switch: 6 x 6 body, 5.0 high to the top of the plunger
     tab_len=13.0, slot=0.6, tab_t=1.4,
-    # XIAO ESP32S3 Plus: 21 x 17.8 PCB, USB-C on the short edge
-    xiao_w=17.8, xiao_l=21.0, xiao_pcb=1.0, usb_w=8.94, usb_h=3.2, usb_l=7.35,
+    # XIAO ESP32S3 Plus: 21 x 17.8 PCB, USB-C on the short edge. Mounted shield-side towards the
+    # screen so its back (battery pads, extra pads, B2B connector) faces the back plate.
+    xiao_w=17.8, xiao_l=21.0, xiao_pcb=1.0, usb_w=8.94, usb_h=3.2, usb_l=7.35, xiao_shield=2.2,
+    xiao_foam=0.5,           # foam tape between the back plate's post and the XIAO
     # bought parts' footprints (x0, y0) in case coordinates
-    batt=(51.0, 34.0, 6.0), batt_xy=(40.0, 79.5),       # 1100 mAh LiPo, standing tall
-    sd=(20.3, 17.8, 3.0), sd_xy=(70.0, 30.0),            # Pololu microSD breakout
-    adapter=(41.0, 22.0, 1.6), adapter_xy=(19.0, 55.0),  # DESPI-C02
-    steel=(97.0, 20.0, 2.0), steel_n=4, steel_y0=14.0,   # Carinya mending plates, side by side
+    batt=(51.0, 34.0, 6.0), batt_xy=(40.0, 79.5),       # Core CE04377 1100 mAh LiPo, leads at the bottom
+    sd=(20.3, 17.8, 3.0), sd_xy=(70.0, 30.0),            # Pololu 2597 microSD breakout, card end down
+    adapter=(41.0, 22.0, 1.6), adapter_xy=(19.0, 55.0),  # DESPI-C02 (header pins trimmed short)
+    steel=(97.0, 20.0, 2.0), steel_n=4, steel_y0=14.0,   # Carinya 97x20x2 mending plates, side by side
+    # 470 uF electrolytic (Jaycar RE6194) lying on its side in a pocket in the back plate, beside the XIAO
+    cap_d=8.5, cap_l=13.0, cap_xy=(70.0, 8.4),           # x0 of the body, y of its axis
+    cap_floor=1.0,           # back plate skin left under the capacitor
 )
 
 APPEAR_CASE = (0, 128, 128)      # teal PETG
@@ -95,9 +100,12 @@ def derive(L):
     L["bosses"] = [(b, b), (L["W"] - b, b), (b, L["H"] - b), (L["W"] - b, L["H"] - b)]
     L["xiao_x0"] = L["W"] / 2 - L["xiao_w"] / 2                 # USB-C centred on the bottom edge
     L["xiao_y0"] = L["in_y0"] + 0.1
-    L["usb_zc"] = L["z_ch0"] - L["xiao_pcb"] - L["usb_h"] / 2
+    # flipped XIAO: the USB-C shell touches the chassis, the PCB hangs below it
+    L["xiao_top"] = L["z_ch0"] - L["usb_h"]                     # PCB component-side face
+    L["xiao_back"] = L["xiao_top"] - L["xiao_pcb"]               # PCB back face (battery pads)
+    L["usb_zc"] = L["z_ch0"] - L["usb_h"] / 2
     L["ch_x0"], L["ch_y0"] = L["in_x0"] + L["clear"], L["in_y0"] + L["clear"]
-    L["ch_x1"] = L["pan_x1"] + 1.7                              # stops short of the right button holders
+    L["ch_x1"] = L["pan_x1"] + 0.2                              # stops short of the right button holders
     L["ch_y1"] = L["pan_y1"] + 0.3                              # stops short of the menu holder
     return L
 
@@ -279,8 +287,12 @@ def build_front(L):
     # ---- menu button on the top edge
     xc = L["btn_menu_x"]
     act_y = L["in_y1"] - 0.2
+    # full-depth back wall below the chassis; above it only the strip beyond the panel's top edge
+    # (top part first: it hangs from the face, so the lower part joins onto it)
+    box(c, "HolderMenuTop", xc - sw / 2 - 1.2, L["pan_y1"] + 0.35, L["z_ch0"] - 0.4, xc + sw / 2 + 1.2,
+        L["in_y1"] - 0.4, zfi, JOIN, B)
     box(c, "HolderMenu", xc - sw / 2 - 1.2, act_y - sd - 2.4, z_hold0, xc + sw / 2 + 1.2, L["in_y1"] - 0.4,
-        zfi, JOIN, B)
+        L["z_ch0"] - 0.2, JOIN, B)
     box(c, "PocketMenu", xc - sw / 2 - 0.15, act_y - sd - 0.15, z_hold0 - 0.01, xc + sw / 2 + 0.15,
         L["in_y1"] - 0.39, zm + sw / 2 + 0.15, CUT, B)
     box(c, "PinWindowMenu", xc - 2.5, act_y - sd - 2.5, zm - 2.5, xc + 2.5, act_y - sd, zm + 2.5, CUT, B)
@@ -367,10 +379,14 @@ def build_chassis(L):
             box(c, name + "Open", x0 - cl - t - 0.1, y0 + 3.0, z0 - depth - 0.1,
                 x0 - cl + 0.01, y0 + h - 3.0, z0, CUT, B)
     bw, bh, bt = L["batt"]
-    rim("BatteryRim", L["batt_xy"][0], L["batt_xy"][1], bh, bw, 2.5)
-    rim("SDRim", L["sd_xy"][0], L["sd_xy"][1], L["sd"][0], L["sd"][1], 1.5)
+    rim("BatteryRim", L["batt_xy"][0], L["batt_xy"][1], bh, bw, 2.5, open_side="bottom")   # leads exit here
+    rim("SDRim", L["sd_xy"][0], L["sd_xy"][1], L["sd"][0], L["sd"][1], 1.5, open_side="bottom")  # card end
     rim("AdapterRim", L["adapter_xy"][0], L["adapter_xy"][1], L["adapter"][0], L["adapter"][1], 1.5, open_side="left")
-    rim("XiaoRim", L["xiao_x0"], L["xiao_y0"], L["xiao_w"], L["xiao_l"], 1.5, open_side="bottom")
+    # XIAO: the USB-C sits in the bottom wall; a bar across the far end stops it sliding up. The long
+    # edges stay open so the soldered wires on its pins have room.
+    xx0, xx1 = L["xiao_x0"], L["xiao_x0"] + L["xiao_w"]
+    yend = L["xiao_y0"] + L["xiao_l"] + 0.3
+    box(c, "XiaoEndStop", xx0 + 1.5, yend, L["xiao_back"] - 0.3, xx1 - 1.5, yend + 1.2, z0 + 0.01, JOIN, B)
     appearance(body, APPEAR_CHASSIS, "Teal PETG light")
     return occ, body
 
@@ -405,6 +421,20 @@ def build_back(L):
         circle(sk, x, y, 2.0)
     done(sk)
     extrude(c, sk, zb, L["z_ch0"] - 0.1, JOIN, bodies=B)
+    # post that holds the XIAO up against the chassis (through a square of foam tape)
+    sk = sketch(c, "XiaoPost"); circle(sk, W / 2, 10.0, 2.5); done(sk)
+    extrude(c, sk, zb, L["xiao_back"] - L["xiao_foam"], JOIN, bodies=B)
+    # cradle for the 470 uF capacitor, lying on its side beside the XIAO
+    cx0, cy = L["cap_xy"]
+    r = L["cap_d"] / 2
+    box(c, "CapPocket", cx0 - 0.5, cy - r - 0.2, L["cap_floor"], cx0 + L["cap_l"] + 2.5, cy + r + 0.2, zb + 0.01, CUT, B)
+    # USB-C plug recess continues into the back plate if it reaches below the front shell
+    zc = L["usb_zc"]
+    if zc - 3.5 < zb:
+        sk = sketch(c, "USBCPlugRecess", c.xZConstructionPlane)
+        rrect(sk, W / 2 - 6.4, zc - 3.5, W / 2 + 6.4, zc + 3.5, 3.4, plane="xz")
+        done(sk)
+        extrude(c, sk, -0.1, L["wall"] - 0.8, CUT, bodies=B, axis="y")
     # M2 screws: counterbore from the back
     sk = sketch(c, "ScrewHoles")
     for x, y in L["bosses"]:
@@ -457,11 +487,15 @@ def build_refs(L):
     part("AdapterDESPI", ax, ay, L["z_ch0"] - L["adapter"][2] - 0.2, ax + L["adapter"][0], ay + L["adapter"][1],
          L["z_ch0"] - 0.2)
     xx, xy = L["xiao_x0"], L["xiao_y0"]
-    part("XiaoPCB", xx, xy, L["z_ch0"] - L["xiao_pcb"], xx + L["xiao_w"], xy + L["xiao_l"], L["z_ch0"])
-    part("XiaoShield", xx + 2, xy + 8, L["z_ch0"] - L["xiao_pcb"] - 2.2, xx + L["xiao_w"] - 2, xy + L["xiao_l"] - 1,
-         L["z_ch0"] - L["xiao_pcb"])
+    part("XiaoPCB", xx, xy, L["xiao_back"], xx + L["xiao_w"], xy + L["xiao_l"], L["xiao_top"])
+    part("XiaoShield", xx + 2, xy + 8, L["xiao_top"], xx + L["xiao_w"] - 2, xy + L["xiao_l"] - 1,
+         L["xiao_top"] + L["xiao_shield"])
     part("XiaoUSBC", L["W"] / 2 - L["usb_w"] / 2, xy, L["usb_zc"] - L["usb_h"] / 2, L["W"] / 2 + L["usb_w"] / 2,
          xy + L["usb_l"], L["usb_zc"] + L["usb_h"] / 2)
+    part("XiaoFoam", L["W"] / 2 - 2.5, 7.5, L["xiao_back"] - L["xiao_foam"], L["W"] / 2 + 2.5, 12.5, L["xiao_back"])
+    cx0, cy = L["cap_xy"]
+    r = L["cap_d"] / 2
+    part("Cap470uF", cx0, cy - r, L["cap_floor"], cx0 + L["cap_l"], cy + r, L["cap_floor"] + L["cap_d"])
     bw, bh, bt = L["batt"]
     bx, by = L["batt_xy"]
     part("Battery", bx, by, L["z_ch0"] - bt, bx + bh, by + bw, L["z_ch0"])
