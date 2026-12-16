@@ -1,13 +1,38 @@
+# Python (the parts of github/gitignore's Python.gitignore this repo can produce)
 __pycache__/
-*.pyc
-.pytest_cache/
+*.py[cod]
+*.egg-info/
+build/
+dist/
 .venv/
+venv/
+.env
+.pytest_cache/
+.coverage
+htmlcov/
+.ruff_cache/
+
+# PlatformIO, for the firmware
+.pio/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# AI tool config
+CLAUDE.md
+.claude/
+
+# Shelf's data folder when run locally, and books used to test it by hand
 shelf/data/
 *.epub
 *.mobi
 *.azw3
-.pio/
-.vscode/
+
+# Fusion backups
 *.f3d.bak
 
 # The news task's full prompt has personal details; it lives in the scheduled task, not here
