@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  secret-scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      BETTERLEAKS_VERSION: 2.0.2
+      BETTERLEAKS_SHA256: 881659245b702fb12b56ebc7feaac00be47db328e532804f7cc4ebd59c1ca68a
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0  # every commit, not just the tip
+
+      # betterleaks has no official action, so fetch the release binary and check its hash
+      - name: Install betterleaks
+        run: |
+          tarball="betterleaks_${BETTERLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -sSfL -o "$tarball" \
+            "https://github.com/betterleaks/betterleaks/releases/download/v${BETTERLEAKS_VERSION}/${tarball}"
+          echo "${BETTERLEAKS_SHA256}  ${tarball}" | sha256sum -c -
+          tar -xzf "$tarball" betterleaks
+          sudo mv betterleaks /usr/local/bin/
+
+      # --redact keeps any secret it finds out of the public log; exits 1 on a finding
+      - name: Scan the full history
+        run: betterleaks git . --redact --no-banner --no-color
+
+  shelf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"  # same as the Docker image
+          cache: pip
+          cache-dependency-path: shelf/requirements*.txt
+
+      - name: Install dependencies
+        run: pip install -r shelf/requirements-dev.txt
+
+      - name: Lint
+        run: ruff check .
+
+      - name: Test
+        working-directory: shelf
+        run: pytest -q

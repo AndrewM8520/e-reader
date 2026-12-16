@@ -1,0 +1,5 @@
+# For running the tests and the linter. The Docker image only installs requirements.txt.
+# Keep ruff's version the same as the rev in .pre-commit-config.yaml.
+-r requirements.txt
+pytest==9.2.0
+ruff==0.17.7
