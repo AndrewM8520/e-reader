@@ -26,7 +26,7 @@ Tested on Project Gutenberg's illustrated *Pride and Prejudice*: 24.9 MB in, 8.0
 ## News brief
 
 A scheduled Claude task writes `briefs/YYYY-MM-DD.json` to the `news` branch of this repo each
-morning, following [`news-brief/INSTRUCTIONS.md`](../news-brief/INSTRUCTIONS.md). Shelf pulls new
+morning, in the format described in [`news-brief/FORMAT.md`](../news-brief/FORMAT.md). Shelf pulls new
 briefs every 30 minutes with a read-only GitHub token and serves them to the reader as a book with
 the id `news`, always first in the library:
 
@@ -148,7 +148,7 @@ pip install -r requirements.txt pytest
 python -m pytest
 ```
 
-82 tests: the EPUB simplifier against a deliberately messy publisher-style book, the upload → convert
+100 tests: the EPUB simplifier against a deliberately messy publisher-style book, the upload → convert
 → library → download flow, token checks, size limits, path tricks in filenames, the dashboard
 parsers (weather, recurring calendar events, a fake TrueNAS WebSocket), the news catch-up logic
 and GitHub sync, and the football parsing against real ESPN responses. Calibre is stubbed in the

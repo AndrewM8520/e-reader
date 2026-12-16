@@ -6,7 +6,7 @@ subset before it is synced:
 - publisher CSS, fonts, scripts and anything else the reader can't use are dropped
 - chapters keep only a handful of tags (paragraphs, headings, emphasis, lists, images)
   and lose every attribute except an image's src/alt
-- images become greyscale baseline JPEGs that fit the 540x960 screen
+- images become 1-bit dithered PNGs (or greyscale baseline JPEGs) that fit the 680x920 screen
 - the OPF is regenerated, keeping the original file paths so internal links still work
 """
 
@@ -20,7 +20,8 @@ import zipfile
 from dataclasses import dataclass, field
 from xml.sax.saxutils import escape
 
-from lxml import etree, html as lxml_html
+from lxml import etree
+from lxml import html as lxml_html
 from PIL import Image
 
 NS = {
@@ -237,7 +238,6 @@ def clean_body(root, image_map: dict[str, str], chapter_dir: str) -> etree._Elem
 
     _strip_ns(body)
 
-    # drop comments and processing instructions
     for node in list(body.iter(etree.Comment, etree.ProcessingInstruction)):
         _drop(node)
 
@@ -503,11 +503,11 @@ def simplify_epub(src: str, dst: str, max_w: int = 680, max_h: int = 920,
                     new_items.append(ManifestItem(item.id, item.href,
                                                   "application/xhtml+xml", "nav"))
 
-        # 4. cover fallback: the first image in the book
-        if cover_jpeg is None and first_image and first_image in image_map:
-            orig = next((i for i in info.manifest.values() if i.href == first_image), None)
-            if orig is not None:
-                cover_jpeg = read(orig.href)
+        # 4. cover fallback: the first image in the book. The chapters already point at the
+        # converted file (pic.jpg became pic.png in bw mode), so map back to the original.
+        original_of = {new: old for old, new in image_map.items()}
+        if cover_jpeg is None and first_image in original_of:
+            cover_jpeg = read(original_of[first_image])
         cover_id = next((i.id for i in new_items if "cover-image" in i.properties), None)
 
         files[info.opf_path] = build_opf(info, new_items, spine, cover_id, toc_id)

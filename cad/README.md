@@ -1,8 +1,10 @@
 # Case
 
 The 3D-printed PETG case, built entirely by `build_case.py` in Fusion (via the Fusion MCP, or
-Utilities → Scripts and Add-Ins). Every size lives in the `LAYOUT` dict at the top: change a
-number, re-run, and all three parts, the reference parts and the joints are rebuilt.
+Utilities → Scripts and Add-Ins). The sizes live in the `LAYOUT` dict at the top: change a
+number, re-run, and all three parts, the reference parts and the joints are rebuilt. A few
+positions are fixed numbers in the code (the press posts, the XIAO post, the antenna), so move
+those by hand if the outline changes.
 
 Outside: 114.0 × 142.7 × 13.6 mm, 6 mm corner radius. Portrait, USB-C centred on the bottom edge,
 next/previous buttons on the upper right edge, menu button on the top edge.
@@ -55,7 +57,7 @@ opposite.
 
 ## Assembly
 
-The full steps, wiring table and a diagram of where everything sits are in the build plan doc
+The full steps, wiring table and a diagram of where everything sits are in the [build plan](../docs/build-plan.md)
 (sections "Where each part sits", "Wiring" and "Putting it together"). In short:
 
 1. Four M2 × 4 × 3.5 heat-set inserts into the front shell's corner bosses (3.2 mm holes, iron at

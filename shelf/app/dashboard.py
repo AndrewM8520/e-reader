@@ -16,6 +16,7 @@ from zoneinfo import ZoneInfo
 import httpx
 
 from .config import Settings
+from .dates import clock, long_day, short_day
 
 OPEN_METEO = "https://api.open-meteo.com/v1/forecast"
 
@@ -92,7 +93,7 @@ def parse_calendar(ical_text: str, tz: ZoneInfo, today: date, limit: int = 5) ->
     out = {"today": todays}
     if not todays and upcoming:
         nxt = fmt(upcoming)
-        nxt["day"] = upcoming[0].strftime("%a %-d %b")
+        nxt["day"] = short_day(upcoming[0])
         out["next"] = nxt
     return out
 
@@ -193,8 +194,8 @@ def time_block(tz: ZoneInfo, now: datetime | None = None) -> dict:
     return {
         "epoch": int(now.timestamp()),
         "utc_offset_min": int(offset.total_seconds() // 60),
-        "clock": now.strftime("%-I:%M"),
-        "date": now.strftime("%A %-d %B"),
+        "clock": clock(now),
+        "date": long_day(now),
     }
 
 
@@ -209,7 +210,6 @@ class Dashboard:
         self._lock = asyncio.Lock()
 
     async def build(self) -> dict:
-        tz = ZoneInfo(self.s.timezone)
         out: dict = {"errors": []}
         async with httpx.AsyncClient(transport=self.transport,
                                      headers={"User-Agent": "Shelf/1.0"}) as client:
@@ -219,13 +219,12 @@ class Dashboard:
             if self.s.truenas_host and self.s.truenas_api_key:
                 tasks["nas"] = fetch_nas(self.s, self.nas_connect)
             results = await asyncio.gather(*tasks.values(), return_exceptions=True)
-        for name, res in zip(tasks, results):
+        for name, res in zip(tasks, results, strict=True):
             if isinstance(res, Exception):
                 out[name] = None
                 out["errors"].append(f"{name}: {res.__class__.__name__}: {str(res)[:120]}")
             else:
                 out[name] = res
-        out["time"] = time_block(tz)  # stamped last so it's as fresh as possible
         return out
 
     async def get(self) -> dict:

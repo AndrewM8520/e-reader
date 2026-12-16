@@ -16,8 +16,8 @@ import hmac
 import logging
 from datetime import date, datetime
 from pathlib import Path
-from zoneinfo import ZoneInfo
 from urllib.parse import quote
+from zoneinfo import ZoneInfo
 
 from fastapi import BackgroundTasks, Depends, FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.concurrency import run_in_threadpool
@@ -28,6 +28,7 @@ from pydantic import BaseModel, Field
 from . import convert, football, library, news
 from .config import Settings
 from .dashboard import Dashboard
+from .dates import clock, long_day, short_day
 from .db import Database, now
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
@@ -121,7 +122,7 @@ def create_app(settings: Settings | None = None, dashboard: Dashboard | None = N
         if not iso:
             return None
         dt = datetime.fromisoformat(iso).astimezone(ZoneInfo(settings.timezone))
-        return dt.strftime("%a %-d %b, %-I:%M %p").replace("AM", "am").replace("PM", "pm")
+        return f"{short_day(dt)}, {clock(dt)} {'am' if dt.hour < 12 else 'pm'}"
 
     @app.get("/", response_class=HTMLResponse)
     def index(request: Request, msg: str = ""):
@@ -148,7 +149,8 @@ def create_app(settings: Settings | None = None, dashboard: Dashboard | None = N
         return TEMPLATES.TemplateResponse(request, "news.html", {
             "comp": built[0] if built else None,
             "topics": news.TOPICS,
-            "fmt_day": news.fmt_day,
+            "short_day": short_day,
+            "long_day": long_day,
             "football": football.for_dashboard(football_state()),
             "scorers": ((football_state() or {}).get("last") or {}).get("scorers"),
         })
@@ -174,15 +176,9 @@ def create_app(settings: Settings | None = None, dashboard: Dashboard | None = N
                 continue
             book_id = library.new_id()
             dest = settings.incoming_dir / f"{book_id}{ext}"
-            size = 0
-            with open(dest, "wb") as out:
-                while chunk := await f.read(1 << 20):
-                    size += len(chunk)
-                    if size > limit:
-                        break
-                    out.write(chunk)
-            if size > limit:
-                dest.unlink(missing_ok=True)
+            # blocking file I/O, so it runs in a worker thread; on the event loop every 1 MB write
+            # would pause all other requests, the reader's included
+            if not await run_in_threadpool(library.save_upload, f.file, dest, limit):
                 rejected.append(f"{name} (over {settings.max_upload_mb} MB)")
                 continue
             db.add_pending(book_id, name)

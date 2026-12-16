@@ -1,0 +1,17 @@
+repos:
+  - repo: https://github.com/betterleaks/betterleaks
+    rev: v2.0.2
+    hooks:
+      - id: betterleaks  # scans what's staged; pre-commit builds it with Go, no install needed
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.7  # same as shelf/requirements-dev.txt
+    hooks:
+      - id: ruff-check
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-added-large-files

@@ -193,10 +193,6 @@ def smallest(pl):
     return [min(pl, key=lambda p: p.areaProperties().area)]
 
 
-def largest(pl):
-    return [max(pl, key=lambda p: p.areaProperties().area)]
-
-
 def appearance(body, rgb, name):
     lib = app.materialLibraries.itemByName("Fusion Appearance Library")
     base = None
@@ -240,13 +236,18 @@ def build_front(L):
     zs, zfi = L["z_back_in"], L["z_face_in"]
     occ = new_comp("FrontShell")
     c = occ.component
-    sk = sketch(c, "Outline"); rrect(sk, 0, 0, W, H, L["corner_r"]); done(sk)
+    sk = sketch(c, "Outline")
+    rrect(sk, 0, 0, W, H, L["corner_r"])
+    done(sk)
     body = extrude(c, sk, zs, T, NEW, "FrontShell").bodies.item(0)
     B = [body]
-    sk = sketch(c, "Cavity"); rrect(sk, L["in_x0"], L["in_y0"], L["in_x1"], L["in_y1"], L["in_r"]); done(sk)
+    sk = sketch(c, "Cavity")
+    rrect(sk, L["in_x0"], L["in_y0"], L["in_x1"], L["in_y1"], L["in_r"])
+    done(sk)
     extrude(c, sk, zs - 0.01, zfi, CUT, bodies=B)
     sk = sketch(c, "Window")
-    rrect(sk, L["win_x0"], L["win_y0"], L["win_x0"] + L["win_w"], L["win_y0"] + L["win_h"], 1.0); done(sk)
+    rrect(sk, L["win_x0"], L["win_y0"], L["win_x0"] + L["win_w"], L["win_y0"] + L["win_h"], 1.0)
+    done(sk)
     extrude(c, sk, zfi - 0.01, T + 0.01, CUT, bodies=B)
 
     # panel locating ring at panel level
@@ -361,7 +362,9 @@ def build_chassis(L):
     B = [body]
     # clear the bottom-left screw boss and the ribbon fold
     bx, by = L["bosses"][0]
-    sk = sketch(c, "BossNotch"); circle(sk, bx, by, L["boss_r"] + 0.4); done(sk)
+    sk = sketch(c, "BossNotch")
+    circle(sk, bx, by, L["boss_r"] + 0.4)
+    done(sk)
     extrude(c, sk, z0 - 0.01, z1 + 0.01, CUT, bodies=B)
     box(c, "RibbonFold", L["ch_x0"] - 0.01, L["fpc_y0"], z0 - 0.01, L["pan_x0"] + 2.0, L["fpc_y1"], z1 + 0.01, CUT, B)
     # retaining rims on the back face (hang towards the back plate)
@@ -378,7 +381,7 @@ def build_chassis(L):
         if open_side == "left":   # where the panel ribbon plugs into the adapter
             box(c, name + "Open", x0 - cl - t - 0.1, y0 + 3.0, z0 - depth - 0.1,
                 x0 - cl + 0.01, y0 + h - 3.0, z0, CUT, B)
-    bw, bh, bt = L["batt"]
+    bw, bh, _ = L["batt"]
     rim("BatteryRim", L["batt_xy"][0], L["batt_xy"][1], bh, bw, 2.5, open_side="bottom")   # leads exit here
     rim("SDRim", L["sd_xy"][0], L["sd_xy"][1], L["sd"][0], L["sd"][1], 1.5, open_side="bottom")  # card end
     rim("AdapterRim", L["adapter_xy"][0], L["adapter_xy"][1], L["adapter"][0], L["adapter"][1], 1.5, open_side="left")
@@ -395,14 +398,17 @@ def build_back(L):
     occ = new_comp("BackPlate")
     c = occ.component
     W, H, zb = L["W"], L["H"], L["z_back_in"]
-    sk = sketch(c, "Outline"); rrect(sk, 0, 0, W, H, L["corner_r"]); done(sk)
+    sk = sketch(c, "Outline")
+    rrect(sk, 0, 0, W, H, L["corner_r"])
+    done(sk)
     body = extrude(c, sk, 0, zb, NEW, "BackPlate").bodies.item(0)
     B = [body]
     # locating lip that fits inside the front shell's walls
     g, t = 0.25, 1.2
     sk = sketch(c, "Lip")
     rrect(sk, L["in_x0"] + g, L["in_y0"] + g, L["in_x1"] - g, L["in_y1"] - g, L["in_r"] - g)
-    rrect(sk, L["in_x0"] + g + t, L["in_y0"] + g + t, L["in_x1"] - g - t, L["in_y1"] - g - t, max(0.5, L["in_r"] - g - t))
+    rrect(sk, L["in_x0"] + g + t, L["in_y0"] + g + t, L["in_x1"] - g - t, L["in_y1"] - g - t,
+          max(0.5, L["in_r"] - g - t))
     done(sk)
     extrude(c, sk, zb, zb + 1.0, JOIN, bodies=B, pick=smallest)
     sk = sketch(c, "LipBossNotches")
@@ -414,20 +420,26 @@ def build_back(L):
     sx, sy, st = L["steel"]
     n = L["steel_n"]
     x0 = (W - sx) / 2 - 0.1
-    box(c, "SteelPocket", x0, L["steel_y0"] - 0.1, zb - st, x0 + sx + 0.2, L["steel_y0"] + n * sy + 0.1, zb + 0.01, CUT, B)
-    # posts that press the chassis against the panel
+    box(c, "SteelPocket", x0, L["steel_y0"] - 0.1, zb - st, x0 + sx + 0.2, L["steel_y0"] + n * sy + 0.1, zb + 0.01,
+        CUT, B)
+    # posts that press the chassis against the panel. Fixed positions, not from LAYOUT: move them
+    # by hand if the outline changes
     sk = sketch(c, "PressPosts")
     for x, y in [(14, 9), (98, 9), (12, 120), (98, 120)]:
         circle(sk, x, y, 2.0)
     done(sk)
     extrude(c, sk, zb, L["z_ch0"] - 0.1, JOIN, bodies=B)
-    # post that holds the XIAO up against the chassis (through a square of foam tape)
-    sk = sketch(c, "XiaoPost"); circle(sk, W / 2, 10.0, 2.5); done(sk)
+    # post that holds the XIAO up against the chassis (through a square of foam tape). y = 10 is fixed;
+    # XiaoFoam in build_refs assumes the same spot
+    sk = sketch(c, "XiaoPost")
+    circle(sk, W / 2, 10.0, 2.5)
+    done(sk)
     extrude(c, sk, zb, L["xiao_back"] - L["xiao_foam"], JOIN, bodies=B)
     # cradle for the 470 uF capacitor, lying on its side beside the XIAO
     cx0, cy = L["cap_xy"]
     r = L["cap_d"] / 2
-    box(c, "CapPocket", cx0 - 0.5, cy - r - 0.2, L["cap_floor"], cx0 + L["cap_l"] + 2.5, cy + r + 0.2, zb + 0.01, CUT, B)
+    box(c, "CapPocket", cx0 - 0.5, cy - r - 0.2, L["cap_floor"], cx0 + L["cap_l"] + 2.5, cy + r + 0.2, zb + 0.01,
+        CUT, B)
     # USB-C plug recess continues into the back plate if it reaches below the front shell
     zc = L["usb_zc"]
     if zc - 3.5 < zb:
@@ -514,7 +526,7 @@ def build_refs(L):
     for i in range(L["steel_n"]):
         part(f"Steel{i + 1}", x0, L["steel_y0"] + i * syw, L["z_back_in"] - st, x0 + sxw,
              L["steel_y0"] + (i + 1) * syw - 0.05, L["z_back_in"])
-    # Wi-Fi antenna sticker on the inside of the top wall, away from the steel
+    # Wi-Fi antenna sticker on the inside of the top wall, away from the steel (x fixed at 28-63)
     part("Antenna", 28.0, L["in_y1"] - 0.2, L["z_back_in"] + 1.2, 63.0, L["in_y1"], L["z_pan0"] - 0.3)
     return occ, made
 

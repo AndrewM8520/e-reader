@@ -115,8 +115,7 @@ def test_blocks_to_epub_escapes_and_structures(tmp_path):
 def test_no_namespace_declarations_left_on_chapter_tags(tmp_path):
     # Gutenberg EPUB3s declare xmlns:epub on <html>; it used to leak onto every <p>
     src = make_messy_epub(tmp_path / "ns.epub")
-    import zipfile as zf_mod
-    with zf_mod.ZipFile(src, "a") as zf:
+    with zipfile.ZipFile(src, "a") as zf:
         zf.writestr("OEBPS/text/ch1.xhtml", (
             '<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops">'
             '<body><section epub:type="chapter"><p>One</p><p>Two</p></section></body></html>'))
@@ -197,3 +196,33 @@ def test_text_to_epub_round_trips(tmp_path):
     ch = data["OEBPS/chapter1.xhtml"].decode()
     assert "Second &amp; last." in ch
     assert ch.count("<p>") == 2
+
+
+def _book_without_declared_cover(path, fmt, ext, media_type):
+    img = io.BytesIO()
+    Image.new("RGB", (300, 400), (200, 30, 30)).save(img, fmt)
+    opf = f"""<?xml version="1.0"?><package xmlns="http://www.idpf.org/2007/opf" version="2.0">
+<metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>T</dc:title></metadata>
+<manifest><item id="pic" href="pic.{ext}" media-type="{media_type}"/>
+<item id="c1" href="c1.xhtml" media-type="application/xhtml+xml"/></manifest>
+<spine><itemref idref="c1"/></spine></package>"""
+    with zipfile.ZipFile(path, "w") as zf:
+        zf.writestr("mimetype", "application/epub+zip")
+        zf.writestr("META-INF/container.xml",
+                    '<container xmlns="urn:oasis:names:tc:opendocument:xmlns:container">'
+                    '<rootfiles><rootfile full-path="content.opf"/></rootfiles></container>')
+        zf.writestr("content.opf", opf)
+        zf.writestr("c1.xhtml", f'<html xmlns="http://www.w3.org/1999/xhtml"><body><p>Hi</p>'
+                                f'<img src="pic.{ext}"/></body></html>')
+        zf.writestr(f"pic.{ext}", img.getvalue())
+    return str(path)
+
+
+@pytest.mark.parametrize("fmt, ext, media_type", [("JPEG", "jpg", "image/jpeg"), ("PNG", "png", "image/png")])
+@pytest.mark.parametrize("mode", ["bw", "gray"])
+def test_first_image_is_the_cover_when_none_is_declared(tmp_path, fmt, ext, media_type, mode):
+    # Most books are JPEG, and in "bw" mode their images are renamed to .png, so the fallback has
+    # to follow the converted path back to the original file.
+    src = _book_without_declared_cover(tmp_path / "b.epub", fmt, ext, media_type)
+    res = epub.simplify_epub(src, str(tmp_path / "out.epub"), image_mode=mode)
+    assert res.cover_jpeg is not None and res.cover_bw is not None

@@ -1,6 +1,7 @@
+import io
 import json
 import zipfile
-from datetime import date, datetime, timedelta, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -47,6 +48,17 @@ def test_unfinished_matches_are_ignored():
     latest = max(sched["events"], key=lambda e: e["date"])
     latest["competitions"][0]["status"]["type"]["completed"] = False
     assert football.parse_last_result(sched, VILLA, SYD)["opponent"] != "AFC Bournemouth"
+
+
+@pytest.mark.parametrize("raw, short", [
+    ("2026-27 English Carabao Cup", "Carabao Cup"),
+    ("2026-27 English Premier League", "Premier League"),
+    ("2026 UEFA Champions League", "UEFA Champions League"),
+    ("UEFA Europa League", "UEFA Europa League"),
+    ("", "Match"),
+])
+def test_competition_names_lose_the_season_and_english(raw, short):
+    assert football.competition_name({"season": {"displayName": raw}}) == short
 
 
 def test_premier_league_has_no_round_and_short_name():
@@ -211,7 +223,7 @@ def test_dashboard_api_and_news_book_include_villa(settings):
     dash = client.get("/api/dashboard", headers=AUTH).json()
     assert dash["football"]["result"] == "Lost 3–0 at AFC Bournemouth"
     resp = client.get("/api/books/news.epub", headers=AUTH)
-    with zipfile.ZipFile(__import__("io").BytesIO(resp.content)) as zf:
+    with zipfile.ZipFile(io.BytesIO(resp.content)) as zf:
         first = zf.read("OEBPS/chapter1.xhtml").decode()
         second = zf.read("OEBPS/chapter2.xhtml").decode()
     assert "<h1>Aston Villa</h1>" in first and "Lost 3–0 at AFC Bournemouth" in first
