@@ -219,7 +219,7 @@ class Dashboard:
             if self.s.truenas_host and self.s.truenas_api_key:
                 tasks["nas"] = fetch_nas(self.s, self.nas_connect)
             results = await asyncio.gather(*tasks.values(), return_exceptions=True)
-        for name, res in zip(tasks, results):
+        for name, res in zip(tasks, results, strict=True):
             if isinstance(res, Exception):
                 out[name] = None
                 out["errors"].append(f"{name}: {res.__class__.__name__}: {str(res)[:120]}")

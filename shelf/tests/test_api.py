@@ -34,7 +34,7 @@ def upload(client, path, name=None):
 
 
 def test_upload_epub_then_reader_sees_it(client, tmp_path):
-    src = make_messy_epub(tmp_path / "book.epub")
+    make_messy_epub(tmp_path / "book.epub")
     r = upload(client, tmp_path / "book.epub")
     assert r.status_code == 303 and "Added%201%20book" in r.headers["location"]
 

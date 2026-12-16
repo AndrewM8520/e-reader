@@ -1,0 +1,10 @@
+# Lint only. The code is laid out by hand (the LAYOUT table in cad/build_case.py, the tag sets in
+# shelf/app/epub.py) and `ruff format` would put every item on its own line, so it isn't used.
+line-length = 120
+target-version = "py313"
+src = ["shelf"]
+
+[lint]
+select = ["E", "F", "W", "I", "B"]
+# FastAPI declares an upload as `files: list[UploadFile] = File(...)`; that's the framework's API.
+ignore = ["B008"]
