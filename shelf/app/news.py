@@ -23,6 +23,7 @@ import httpx
 
 from . import epub
 from .config import Settings
+from .dates import long_day, short_day
 
 log = logging.getLogger("shelf.news")
 
@@ -62,11 +63,7 @@ class Composition:
 
     @property
     def title(self) -> str:
-        return f"News · {fmt_day(self.latest_day)}"
-
-
-def fmt_day(d: date) -> str:
-    return d.strftime("%a %-d %b")
+        return f"News · {short_day(self.latest_day)}"
 
 
 def _slug(text: str) -> str:
@@ -166,7 +163,7 @@ def _item_blocks(it: Item, show_day: bool, heading: str = "h2") -> list[tuple[st
     meta = []
     if show_day:  # in the catch-up; the latest brief is already grouped under topic headings
         if it.day:
-            meta.append(fmt_day(it.day))
+            meta.append(short_day(it.day))
         meta.append(TOPICS.get(it.topic, it.topic))
     if it.importance >= 5:
         meta.append("major story")
@@ -189,14 +186,14 @@ def to_chapters(comp: Composition, top_blocks: list[tuple[str, str]] | None = No
     if top_blocks:
         chapters.append((top_blocks[0][1], top_blocks))
     if comp.catchup:
-        blocks = [("h1", f"Since you last read ({fmt_day(comp.catchup_since)})"),
+        blocks = [("h1", f"Since you last read ({short_day(comp.catchup_since)})"),
                   ("small", f"Only the big stories: {len(comp.catchup)} of {comp.missed_total} "
                             f"from {comp.missed_days} brief{'s' if comp.missed_days != 1 else ''} "
                             f"you missed.")]
         for it in comp.catchup:
             blocks += _item_blocks(it, show_day=True)
         chapters.append(("Since you last read", blocks))
-    blocks = [("h1", comp.latest_day.strftime("%A %-d %B"))]
+    blocks = [("h1", long_day(comp.latest_day))]
     for key, heading in TOPICS.items():
         items = [i for i in comp.latest if i.topic == key]
         if not items:
@@ -204,7 +201,7 @@ def to_chapters(comp: Composition, top_blocks: list[tuple[str, str]] | None = No
         blocks.append(("h2", heading))
         for it in items:
             blocks += _item_blocks(it, show_day=False, heading="h3")
-    chapters.append((fmt_day(comp.latest_day), blocks))
+    chapters.append((short_day(comp.latest_day), blocks))
     return chapters
 
 
@@ -306,7 +303,7 @@ def latest_summary(settings: Settings, last_read: date | None, today: date) -> d
                    settings.news_catchup_min_importance, settings.news_catchup_max)
     if comp is None:
         return None
-    return {"latest": fmt_day(comp.latest_day), "stories": len(comp.latest),
+    return {"latest": short_day(comp.latest_day), "stories": len(comp.latest),
             "catchup": len(comp.catchup), "missed_days": comp.missed_days}
 
 

@@ -16,6 +16,7 @@ from zoneinfo import ZoneInfo
 import httpx
 
 from .config import Settings
+from .dates import clock, long_day, short_day
 
 OPEN_METEO = "https://api.open-meteo.com/v1/forecast"
 
@@ -92,7 +93,7 @@ def parse_calendar(ical_text: str, tz: ZoneInfo, today: date, limit: int = 5) ->
     out = {"today": todays}
     if not todays and upcoming:
         nxt = fmt(upcoming)
-        nxt["day"] = upcoming[0].strftime("%a %-d %b")
+        nxt["day"] = short_day(upcoming[0])
         out["next"] = nxt
     return out
 
@@ -193,8 +194,8 @@ def time_block(tz: ZoneInfo, now: datetime | None = None) -> dict:
     return {
         "epoch": int(now.timestamp()),
         "utc_offset_min": int(offset.total_seconds() // 60),
-        "clock": now.strftime("%-I:%M"),
-        "date": now.strftime("%A %-d %B"),
+        "clock": clock(now),
+        "date": long_day(now),
     }
 
 

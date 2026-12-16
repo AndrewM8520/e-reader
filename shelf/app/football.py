@@ -17,6 +17,7 @@ from zoneinfo import ZoneInfo
 import httpx
 
 from .config import Settings
+from .dates import short_day
 
 log = logging.getLogger("shelf.football")
 
@@ -81,7 +82,7 @@ def parse_last_result(schedule: dict, team_id: str, tz: ZoneInfo) -> dict | None
     return {
         "event_id": str(event["id"]),
         "kickoff": kickoff.isoformat(),
-        "day": kickoff.astimezone(tz).strftime("%a %-d %b"),
+        "day": short_day(kickoff.astimezone(tz)),
         "competition": competition_name(event),
         "round": round_name(event),
         "home": us.get("homeAway") == "home",

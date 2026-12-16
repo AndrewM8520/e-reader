@@ -4,7 +4,7 @@
   <div class="story">
     <h3>{{ it.headline }}</h3>
     <div class="meta">
-      {% if show_day %}{% if it.day %}{{ fmt_day(it.day) }} &middot; {% endif %}{{ topics.get(it.topic, it.topic) }}{% endif %}
+      {% if show_day %}{% if it.day %}{{ short_day(it.day) }} &middot; {% endif %}{{ topics.get(it.topic, it.topic) }}{% endif %}
       {% if it.importance >= 5 %}<span class="tag">Major</span>{% endif %}
     </div>
     {% if it.summary %}<p>{{ it.summary }}</p>{% endif %}
@@ -22,7 +22,7 @@
     <h1>News</h1>
     <p class="sub">No briefs yet.</p>
   {% else %}
-    <h1>{{ comp.latest_day.strftime('%A %-d %B') }}</h1>
+    <h1>{{ long_day(comp.latest_day) }}</h1>
     <p class="sub">The same brief the reader gets. Reading it here doesn't mark it as read.</p>
 
     {% if football %}
@@ -42,7 +42,7 @@
 
     {% if comp.catchup %}
     <div class="card">
-      <h2>Since you last read ({{ fmt_day(comp.catchup_since) }})</h2>
+      <h2>Since you last read ({{ short_day(comp.catchup_since) }})</h2>
       <p class="hint" style="margin:0 0 10px">Only the big stories: {{ comp.catchup|length }} of {{ comp.missed_total }} from the briefs you missed.</p>
       {% for it in comp.catchup %}{{ story(it, true) }}{% endfor %}
     </div>
