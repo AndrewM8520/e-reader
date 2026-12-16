@@ -11,4 +11,4 @@ dashboard synced from the home NAS.
 | `firmware/` | Reader firmware (PlatformIO, Arduino-ESP32) | Phase 4, after the parts arrive |
 | `cad/` | Fusion case design and print settings | Phase 3, after the parts are measured |
 
-The full plan (decisions, parts list, drawings, build order) is in the "DIY E-Reader Build Plan" doc.
+The full plan (decisions, parts list, drawings, build order) is in [docs/build-plan.md](docs/build-plan.md).

@@ -57,7 +57,7 @@ opposite.
 
 ## Assembly
 
-The full steps, wiring table and a diagram of where everything sits are in the build plan doc
+The full steps, wiring table and a diagram of where everything sits are in the [build plan](../docs/build-plan.md)
 (sections "Where each part sits", "Wiring" and "Putting it together"). In short:
 
 1. Four M2 × 4 × 3.5 heat-set inserts into the front shell's corner bosses (3.2 mm holes, iron at
