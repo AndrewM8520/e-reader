@@ -248,3 +248,14 @@ def test_failed_url_import_leaves_no_book_folder(client, settings, monkeypatch):
     book = client.app.state.db.list()[0]
     assert book["status"] == "failed"
     assert not (settings.books_dir / book["id"]).exists()
+
+
+def test_upload_limit_is_inclusive_and_leaves_nothing_behind(client, settings, tmp_path, monkeypatch):
+    monkeypatch.setattr(convert, "run_calibre", lambda src, dst, timeout=900: None)
+    limit = settings.max_upload_mb * 1024 * 1024
+    exact, over = tmp_path / "exact.txt", tmp_path / "over.txt"
+    exact.write_bytes(b"a" * limit)
+    over.write_bytes(b"a" * (limit + 1))
+    assert "Added%201%20book" in upload(client, exact).headers["location"]
+    assert "over%205%20MB" in upload(client, over).headers["location"]
+    assert list(settings.incoming_dir.iterdir()) == []

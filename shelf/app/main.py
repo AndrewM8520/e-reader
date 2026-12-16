@@ -176,15 +176,9 @@ def create_app(settings: Settings | None = None, dashboard: Dashboard | None = N
                 continue
             book_id = library.new_id()
             dest = settings.incoming_dir / f"{book_id}{ext}"
-            size = 0
-            with open(dest, "wb") as out:
-                while chunk := await f.read(1 << 20):
-                    size += len(chunk)
-                    if size > limit:
-                        break
-                    out.write(chunk)
-            if size > limit:
-                dest.unlink(missing_ok=True)
+            # blocking file I/O, so it runs in a worker thread; on the event loop every 1 MB write
+            # would pause all other requests, the reader's included
+            if not await run_in_threadpool(library.save_upload, f.file, dest, limit):
                 rejected.append(f"{name} (over {settings.max_upload_mb} MB)")
                 continue
             db.add_pending(book_id, name)

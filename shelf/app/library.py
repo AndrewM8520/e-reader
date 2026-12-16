@@ -8,6 +8,7 @@ import shutil
 import tempfile
 import uuid
 from pathlib import Path
+from typing import BinaryIO
 
 from . import convert, epub
 from .config import Settings
@@ -46,6 +47,21 @@ def _finish(settings: Settings, db: Database, book_id: str, source_epub: Path) -
                  bool(result.cover_jpeg))
     log.info("ready: %s (%s) %d chapters, %d images", result.title, book_id,
              result.chapters, result.images)
+
+
+def save_upload(src: BinaryIO, dest: Path, limit: int) -> bool:
+    """Copy an upload to dest. Over the limit: nothing is kept and it returns False."""
+    size = 0
+    with open(dest, "wb") as out:
+        while chunk := src.read(1 << 20):
+            size += len(chunk)
+            if size > limit:
+                break
+            out.write(chunk)
+    if size > limit:
+        dest.unlink(missing_ok=True)
+        return False
+    return True
 
 
 def _fail(settings: Settings, db: Database, book_id: str, message: str) -> None:
