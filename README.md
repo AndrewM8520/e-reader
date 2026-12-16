@@ -14,10 +14,11 @@ A 5.76" e-ink reader I'm building from parts (an ESP32-S3 board, three buttons, 
 
 I started reading on my phone before bed to get off it, but I kept getting distracted and the
 screen's light kept me awake anyway. I wanted something with no backlight that I'd enjoy picking
-up, without spending Kindle money or buying into Amazon's ecosystem. I'd also seen a DIY morning
-newspaper that printed every day, and liked the idea of a news brief on e-ink without the paper
-waste. On top of that I wanted an embedded project where my own hardware and software have to work
-together.
+up, without spending Kindle money or buying into Amazon's ecosystem. Then I saw
+[Karen X. Cheng's printer](https://www.tiktok.com/@karenxcheng/video/7686174627483143438) by her
+bed that prints a morning newspaper of her own updates, and wanted the same thing on e-ink without
+the paper. On top of that I wanted an embedded project where my own hardware and software have to
+work together.
 
 ## How it works
 
