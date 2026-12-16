@@ -503,11 +503,11 @@ def simplify_epub(src: str, dst: str, max_w: int = 680, max_h: int = 920,
                     new_items.append(ManifestItem(item.id, item.href,
                                                   "application/xhtml+xml", "nav"))
 
-        # 4. cover fallback: the first image in the book
-        if cover_jpeg is None and first_image and first_image in image_map:
-            orig = next((i for i in info.manifest.values() if i.href == first_image), None)
-            if orig is not None:
-                cover_jpeg = read(orig.href)
+        # 4. cover fallback: the first image in the book. The chapters already point at the
+        # converted file (pic.jpg became pic.png in bw mode), so map back to the original.
+        original_of = {new: old for old, new in image_map.items()}
+        if cover_jpeg is None and first_image in original_of:
+            cover_jpeg = read(original_of[first_image])
         cover_id = next((i.id for i in new_items if "cover-image" in i.properties), None)
 
         files[info.opf_path] = build_opf(info, new_items, spine, cover_id, toc_id)
