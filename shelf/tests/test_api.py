@@ -238,3 +238,13 @@ def test_firmware_absent_then_present(client, settings):
     meta = client.get("/api/firmware", headers=AUTH).json()
     assert meta["version"] == "0.1.0" and meta["size"] == 100
     assert client.get(meta["url"], headers=AUTH).content == b"\xe9" * 100
+
+
+def test_failed_url_import_leaves_no_book_folder(client, settings, monkeypatch):
+    # url_to_epub succeeds but writes something the simplifier rejects, after the book's
+    # folder has been created
+    monkeypatch.setattr(convert, "url_to_epub", lambda url, dst: dst.write_bytes(b"not a zip"))
+    client.post("/add-url", data={"url": "https://example.com/story"})
+    book = client.app.state.db.list()[0]
+    assert book["status"] == "failed"
+    assert not (settings.books_dir / book["id"]).exists()

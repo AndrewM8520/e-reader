@@ -48,6 +48,11 @@ def _finish(settings: Settings, db: Database, book_id: str, source_epub: Path) -
              result.chapters, result.images)
 
 
+def _fail(settings: Settings, db: Database, book_id: str, message: str) -> None:
+    db.set_failed(book_id, message)
+    shutil.rmtree(book_dir(settings, book_id), ignore_errors=True)  # _finish may have started it
+
+
 def safe_filename(name: str) -> str:
     """Keep the user's filename (Calibre uses it as the title when a file has none), minus anything risky."""
     name = Path(name).name
@@ -67,12 +72,10 @@ def ingest_file(settings: Settings, db: Database, book_id: str, upload: Path,
             src_epub = convert.to_epub(named, Path(work))
             _finish(settings, db, book_id, src_epub)
     except (convert.ConversionError, epub.EpubError) as exc:
-        db.set_failed(book_id, str(exc))
-        shutil.rmtree(book_dir(settings, book_id), ignore_errors=True)
+        _fail(settings, db, book_id, str(exc))
     except Exception as exc:  # keep the service alive whatever a book does
         log.exception("ingest failed for %s", book_id)
-        db.set_failed(book_id, f"Unexpected error: {exc.__class__.__name__}")
-        shutil.rmtree(book_dir(settings, book_id), ignore_errors=True)
+        _fail(settings, db, book_id, f"Unexpected error: {exc.__class__.__name__}")
     finally:
         upload.unlink(missing_ok=True)
 
@@ -84,10 +87,10 @@ def ingest_url(settings: Settings, db: Database, book_id: str, url: str) -> None
             convert.url_to_epub(url, raw)
             _finish(settings, db, book_id, raw)
     except (convert.ConversionError, epub.EpubError) as exc:
-        db.set_failed(book_id, str(exc))
+        _fail(settings, db, book_id, str(exc))
     except Exception as exc:
         log.exception("url ingest failed for %s", book_id)
-        db.set_failed(book_id, f"Unexpected error: {exc.__class__.__name__}")
+        _fail(settings, db, book_id, f"Unexpected error: {exc.__class__.__name__}")
 
 
 def remove(settings: Settings, db: Database, book_id: str) -> None:
