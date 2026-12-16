@@ -115,8 +115,7 @@ def test_blocks_to_epub_escapes_and_structures(tmp_path):
 def test_no_namespace_declarations_left_on_chapter_tags(tmp_path):
     # Gutenberg EPUB3s declare xmlns:epub on <html>; it used to leak onto every <p>
     src = make_messy_epub(tmp_path / "ns.epub")
-    import zipfile as zf_mod
-    with zf_mod.ZipFile(src, "a") as zf:
+    with zipfile.ZipFile(src, "a") as zf:
         zf.writestr("OEBPS/text/ch1.xhtml", (
             '<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops">'
             '<body><section epub:type="chapter"><p>One</p><p>Two</p></section></body></html>'))

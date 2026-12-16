@@ -6,7 +6,7 @@ subset before it is synced:
 - publisher CSS, fonts, scripts and anything else the reader can't use are dropped
 - chapters keep only a handful of tags (paragraphs, headings, emphasis, lists, images)
   and lose every attribute except an image's src/alt
-- images become greyscale baseline JPEGs that fit the 540x960 screen
+- images become 1-bit dithered PNGs (or greyscale baseline JPEGs) that fit the 680x920 screen
 - the OPF is regenerated, keeping the original file paths so internal links still work
 """
 
@@ -238,7 +238,6 @@ def clean_body(root, image_map: dict[str, str], chapter_dir: str) -> etree._Elem
 
     _strip_ns(body)
 
-    # drop comments and processing instructions
     for node in list(body.iter(etree.Comment, etree.ProcessingInstruction)):
         _drop(node)
 

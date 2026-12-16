@@ -210,7 +210,6 @@ class Dashboard:
         self._lock = asyncio.Lock()
 
     async def build(self) -> dict:
-        tz = ZoneInfo(self.s.timezone)
         out: dict = {"errors": []}
         async with httpx.AsyncClient(transport=self.transport,
                                      headers={"User-Agent": "Shelf/1.0"}) as client:
@@ -226,7 +225,6 @@ class Dashboard:
                 out["errors"].append(f"{name}: {res.__class__.__name__}: {str(res)[:120]}")
             else:
                 out[name] = res
-        out["time"] = time_block(tz)  # stamped last so it's as fresh as possible
         return out
 
     async def get(self) -> dict:
