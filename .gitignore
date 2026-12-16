@@ -9,3 +9,6 @@ shelf/data/
 .pio/
 .vscode/
 *.f3d.bak
+
+# The news task's full prompt has personal details; it lives in the scheduled task, not here
+news-brief/INSTRUCTIONS.md

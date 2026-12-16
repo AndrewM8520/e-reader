@@ -1,7 +1,7 @@
 """Daily news brief + "since you last read" catch-up.
 
 A scheduled Claude task writes one JSON file a day to the `news` branch of the GitHub repo
-(briefs/YYYY-MM-DD.json, schema in NEWS_FORMAT.md). Shelf pulls those files with a read-only
+(briefs/YYYY-MM-DD.json, format in news-brief/FORMAT.md). Shelf pulls those files with a read-only
 token, and turns them into a "News" book for the reader:
 
 - read it yesterday or today  -> just the latest brief

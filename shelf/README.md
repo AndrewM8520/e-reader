@@ -26,7 +26,7 @@ Tested on Project Gutenberg's illustrated *Pride and Prejudice*: 24.9 MB in, 8.0
 ## News brief
 
 A scheduled Claude task writes `briefs/YYYY-MM-DD.json` to the `news` branch of this repo each
-morning, following [`news-brief/INSTRUCTIONS.md`](../news-brief/INSTRUCTIONS.md). Shelf pulls new
+morning, in the format described in [`news-brief/FORMAT.md`](../news-brief/FORMAT.md). Shelf pulls new
 briefs every 30 minutes with a read-only GitHub token and serves them to the reader as a book with
 the id `news`, always first in the library:
 
