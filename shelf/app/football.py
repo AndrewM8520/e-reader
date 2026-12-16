@@ -32,11 +32,13 @@ def _parse_time(s: str) -> datetime:
     return datetime.fromisoformat(s.replace("Z", "+00:00"))
 
 
-def competition_name(event: dict) -> str:
+def _short_name(name: str) -> str:
     """'2026-27 English Carabao Cup' -> 'Carabao Cup'; 'UEFA Champions League' stays."""
-    name = event.get("season", {}).get("displayName", "")
-    name = re.sub(r"^\d{4}(-\d{2,4})?\s+", "", name)
-    return re.sub(r"^English\s+", "", name).strip() or "Match"
+    return re.sub(r"^(\d{4}(-\d{2,4})?\s+)?(English\s+)?", "", name).strip()
+
+
+def competition_name(event: dict) -> str:
+    return _short_name(event.get("season", {}).get("displayName", "")) or "Match"
 
 
 def round_name(event: dict) -> str | None:
@@ -142,8 +144,7 @@ def parse_table(standings: dict, team_id: str) -> dict | None:
         pts = stat(ours, "points")
         fourth = stat(ranked[3], "points") if len(ranked) >= 4 else None
         return {
-            "league": re.sub(r"^(\d{4}(-\d{2,4})?\s+)?(English\s+)?", "",
-                             group.get("name") or "Premier League"),
+            "league": _short_name(group.get("name") or "Premier League"),
             "position": stat(ours, "rank"),
             "points": pts,
             "played": stat(ours, "gamesPlayed"),
@@ -208,14 +209,6 @@ def for_dashboard(state: dict | None) -> dict | None:
         "table": table_line(state["table"]) if state.get("table") else None,
         "checked_at": state.get("checked_at"),
     }
-
-
-def summary_text(state: dict) -> str | None:
-    """One line for the web page and logs."""
-    last = state.get("last")
-    if not last:
-        return None
-    return f"{result_line(last)} ({last['competition']}, {last['day']})"
 
 
 # ---------------------------------------------------------------- fetching
