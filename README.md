@@ -126,9 +126,10 @@ Nothing is assembled yet, so the numbers so far come from Shelf and the CAD mode
 
 ## How I built it
 
-Claude (Anthropic's AI assistant, through Claude Code) wrote most of the code, which is why the
-commits carry a Co-Authored-By line. I researched what already existed, did the brainstorming and
-made the decisions, tested everything, and edited the case in Fusion myself. The
+Claude (Anthropic's AI assistant, through Claude Code) wrote most of the code. The early commits
+carry a Co-Authored-By line for it; the cleanup commits that got the repo ready to publish don't,
+but Claude wrote those too. I researched what already existed, did the brainstorming and made the
+decisions, tested everything, and edited the case in Fusion myself. The
 [build plan](docs/build-plan.md) is the Claude Doc we worked from. The soldering and assembly will
 be mine, and the daily news brief is written by a scheduled Claude task.
 
