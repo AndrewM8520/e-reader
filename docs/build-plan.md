@@ -1,7 +1,7 @@
 # DIY E-Reader Build Plan
 
 > The plan I worked from, written with Claude as a Claude Doc (started 29 October 2026, last
-> updated 2 December) and exported here. I removed personal details and corrected the few facts
+> updated 21 December) and exported here. I removed personal details and corrected the few facts
 > that have changed since (image size, where the news instructions live); everything else is as
 > it was. It talks to me as "you". Where Shelf or the case script have moved on, their code and
 > READMEs are the up-to-date version.
@@ -38,7 +38,7 @@ Keeping conversion on the NAS is what makes a from-scratch reader realistic. The
 
 ## Parts list
 
-Updated 2 December. The Jaycar and Bunnings parts are bought; three online orders are left. The parts come to about AUD 135, plus Pakronics postage and what you paid at Bunnings. The tools you're keeping add about AUD 92. Prices checked 1–2 December, at about 1.42 AUD per USD for AliExpress.
+Updated 21 December. The Jaycar, Bunnings and AliExpress parts have arrived; the Pakronics, Core and Little Bird orders are on the way. The parts come to about AUD 135, plus Pakronics postage and what you paid at Bunnings. The tools you're keeping add about AUD 92. Prices checked 1–2 December, at about 1.42 AUD per USD for AliExpress.
 
 ### Bought
 
@@ -59,7 +59,7 @@ Updated 2 December. The Jaycar and Bunnings parts are bought; three online order
 | 1 | [Carinya 97 × 20 × 2 mm zinc mending plates, 4-pack](https://www.bunnings.com.au/carinya-97-x-20-x-2mm-zinc-plated-mending-plate-4-pack-97-x-20-x-2mm_p0137862) | The weight. They fit the back plate's pocket exactly |
 | 1 | DETA black insulation tape, 18 mm × 20 m | Covers the plates so they can't short anything |
 
-### Still to order
+### Ordered (AliExpress has arrived)
 
 **AliExpress: Goodisplay Official Store** (one order)
 
@@ -90,14 +90,21 @@ About $5–10 for the three.
 
 | Qty | Item | Price |
 | --- | --- | --- |
-| 1 | [LiPo battery 1100 mAh, 51 × 34 × 6 mm, CE04377](https://core-electronics.com.au/polymer-lithium-ion-battery-1000mah-38458.html) | $9.20 |
 | 1 | [Pololu microSD breakout, 2597](https://core-electronics.com.au/breakout-board-for-microsd-card.html) | $8.30 |
 | 1 | [Tactile buttons 6 × 6 mm, 20-pack, ADA367](https://core-electronics.com.au/catalog/product/view/sku/ADA367) | $4.90 |
 | 2 | [30 AWG silicone wire, 2 m, ADA2051](https://core-electronics.com.au/catalog/product/view/sku/ADA2051) | $3.40 |
 | 1 | [microSD card, 16 GB](https://core-electronics.com.au/sd-microsd-memory-card-16gb-class-10.html) | $16.20 |
 | 1 | [Solder, 0.5 mm 60/40, 200 g](https://core-electronics.com.au/0-5mm-200gm-roll-60-40-leaded-solder.html) (tool) | $34.80 |
 |  | Standard postage | $6.95 |
-|  | **Total** | **$83.75** |
+|  | **Total** | **$74.55** |
+
+**Little Bird Electronics** (battery, moved from Core on 21 Dec)
+
+| Qty | Item | Price |
+| --- | --- | --- |
+| 1 | [Lithium Ion Polymer Battery 3.7 V 1200 mAh, LB-00238](https://littlebirdelectronics.com.au/products/lithium-ion-polymer-battery-3-7v-1200mah-c4cf766f-b2b7-48ac-b1f7-3ad1f3a1ecc2) | $19.55 + postage |
+
+Core's battery had a 30–40 day lead time, and Core ships an order only when every item is in, so it would have held up the rest. This one ships from Little Bird's Sydney warehouse. It's 52 × 34 × 6.2 mm, 1 mm longer and 0.2 mm thicker than Core's, which still fits: the battery's rim moves up 1 mm in the re-run after measuring the parts. Backup with Core's exact size: Altronics S4724, 1100 mAh, 51 × 34 × 6 mm, $21.95.
 
 Changed from the first list:
 
@@ -163,7 +170,7 @@ The mending plates are only there for weight. They aren't structural, and their 
 | Part | Weight |
 | --- | --- |
 | Screen glass + adapter | about 32 g |
-| Battery | 21 g |
+| Battery | 23 g |
 | XIAO, microSD board, buttons, capacitor, resistors, wire | about 10 g |
 | Printed parts: front shell, chassis, back plate | about 90–95 g |
 | Screws, inserts, foam, tape | about 5 g |
@@ -273,7 +280,7 @@ We write all of it, including the panel driver. This panel takes commands over S
 
 **Power policy:** light sleep between page turns, which keeps the book in memory. After a few idle minutes it draws the sleep screen and deep-sleeps; any button wakes it. In dashboard mode a timer wakes it every 30 minutes to redraw.
 
-**Rough battery budget** (1100 mAh, to be replaced with measured numbers): an hour of reading a day is about 3 mAh, dashboard refreshes about 8 mAh a day, and deep sleep (69 µA on the XIAO plus 21 µA through the battery divider) about 2.2 mAh a day. That's roughly 13 mAh a day, so 2–3 months a charge, and longer with the dashboard off. No frontlight helps a lot here.
+**Rough battery budget** (1200 mAh, to be replaced with measured numbers): an hour of reading a day is about 3 mAh, dashboard refreshes about 8 mAh a day, and deep sleep (69 µA on the XIAO plus 21 µA through the battery divider) about 2.2 mAh a day. That's roughly 13 mAh a day, so 2–3 months a charge, and longer with the dashboard off. No frontlight helps a lot here.
 
 ## NAS service: books and dashboard feed
 
@@ -333,7 +340,7 @@ The menu holds font size, sync, chapters and settings. Settings is where the das
 
 The panel takes 1–3 weeks to arrive from China, so printer calibration and deploying Shelf happen while you wait. Each phase ends with a check before moving on.
 
-1. **Order and prep.** Jaycar and Bunnings parts bought (2 Dec). Still to order: the panel, adapter and small hardware on AliExpress, the XIAO from Pakronics, and the rest from Core Electronics (see Parts list). Run the PETG calibration list. Deploy Shelf on the NAS using its README, including the news token.
+1. **Order and prep.** Everything is ordered (21 Dec): the Jaycar, Bunnings and AliExpress parts have arrived, and Pakronics, Core and Little Bird are on the way (see Parts list). Run the PETG calibration list. Deploy Shelf on the NAS using its README, including the news token.
    - Check: a book uploaded from your phone appears in the library, and the first morning brief shows up on the News card.
 2. **Bench bring-up.** Solder the final wiring with the parts laid out on the printed chassis (see Wiring). No breadboard: the battery pads and trimmed pins are soldered directly. Get the panel showing a test pattern, then a full and a partial refresh. Read the battery level. Measure deep-sleep current with a multimeter in series with the battery.
    - Check: panel draws reliably, buttons wake the board, and we have real numbers for sleep current, weight and part sizes.
@@ -358,7 +365,7 @@ The panel takes 1–3 weeks to arrive from China, so printer calibration and dep
 | Panel damaged by power sag or a wiring mistake | Fit the 470 µF + 100 nF capacitors before first power-up (see Wiring), check wiring with a multimeter before plugging in, and keep the panel's ribbon from being bent sharply |
 | Controller is SSD2677 vs SSD1677 (listings disagree) | Check the datasheet that ships with it. The AllanBinder/ereader driver works with this exact panel either way |
 | Black and white only: pictures and covers look rough | Shelf dithers images on the NAS, which looks like newspaper print. Fine for text-first reading |
-| Slow 100 mA charging on the XIAO | About 11 hours for 1100 mAh, so charge overnight. A 500 mA charger board can be added later if it annoys you |
+| Slow 100 mA charging on the XIAO | About 12 hours for 1200 mAh, so charge overnight. A 500 mA charger board can be added later if it annoys you |
 | Writing the panel driver and EPUB engine takes longer than expected | The biggest time sinks. Phase 4 already gives you a working TXT reader, and the NAS can convert books to plain text in the meantime |
 | News task misses a day or writes a weak brief | Shelf shows the latest brief it has and lists sync errors on the News card. Tune the task's prompt |
 | Steel near the antenna weakens Wi-Fi | The antenna sticker sits inside the top wall; the steel stops about 45 mm below it |
@@ -395,5 +402,5 @@ Answered so far:
 - [Seeed forum: ADC\_BAT on GPIO10?](https://forum.seeedstudio.com/t/xiao-esp32s3-plus-adc-bat-on-gpio10/291965): no battery divider on the board, so we add our own; 100 nF steadies the reading
 - [DESPI-C02 schematic](https://aws.robu.in/wp-content/uploads/2023/06/DESPI-C02_SCH-V1.025e8.pdf): 8-pin order 3.3V, GND, SDI, SCLK, CS, D/C, RES, BUSY; the 0.47 / 3 Ω switch
 - [Core: Pololu microSD breakout 2597](https://core-electronics.com.au/breakout-board-for-microsd-card.html): 20.3 × 17.8 × 3 mm, 3.3 V, pins supplied loose
-- [Core: 1100 mAh LiPo CE04377](https://core-electronics.com.au/polymer-lithium-ion-battery-1000mah-38458.html): 51 × 34 × 6 mm, 21 g, protection built in
+- [Little Bird: Lithium Ion Polymer Battery 3.7 V 1200 mAh, LB-00238](https://littlebirdelectronics.com.au/products/lithium-ion-polymer-battery-3-7v-1200mah-c4cf766f-b2b7-48ac-b1f7-3ad1f3a1ecc2): 34 × 52 × 6.2 mm, 23 g, JST-PH plug, protection built in
 - [Bunnings: Carinya 97 × 20 × 2 mm mending plates](https://www.bunnings.com.au/carinya-97-x-20-x-2mm-zinc-plated-mending-plate-4-pack-97-x-20-x-2mm_p0137862)

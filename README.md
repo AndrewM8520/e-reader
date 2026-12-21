@@ -53,7 +53,7 @@ open to the internet.
 | Good Display GDEH0576T81 | 5.76", 920 x 680, black and white, SPI, about 200 PPI |
 | DESPI-C02 adapter | Connects the panel's ribbon to the XIAO |
 | Seeed XIAO ESP32S3 Plus | 8 MB PSRAM, 16 MB flash, LiPo charger on board |
-| 1100 mAh LiPo, microSD breakout | Battery and book storage |
+| 1200 mAh LiPo, microSD breakout | Battery and book storage |
 | 3 tactile switches | Pressed by flex tabs printed into the case wall, so there are no loose caps |
 | 4 steel mending plates | Weight, in a pocket in the back plate |
 | PETG case, 114 x 143 x 13.6 mm | Three printed parts, M2 screws into heat-set inserts |
