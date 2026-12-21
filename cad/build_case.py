@@ -31,7 +31,7 @@ LAYOUT = dict(
     win_margin=0.5,          # the window shows this much border round the active area
     bezel_side=13.0, bezel_top=12.0, bezel_bot=12.0,
     wall=2.4, face_t=1.2, foam_t=0.5, chassis_t=1.2,
-    elec_h=6.6,              # space behind the chassis for the electronics (battery is 6.0)
+    elec_h=6.6,              # space behind the chassis for the electronics (battery is 6.2)
     back_t=3.2, steel_t=2.0,
     corner_r=6.0, front_chamfer=0.8, back_fillet=1.5,
     clear=0.3,               # print clearance round bought parts
@@ -44,7 +44,7 @@ LAYOUT = dict(
     xiao_w=17.8, xiao_l=21.0, xiao_pcb=1.0, usb_w=8.94, usb_h=3.2, usb_l=7.35, xiao_shield=2.2,
     xiao_foam=0.5,           # foam tape between the back plate's post and the XIAO
     # bought parts' footprints (x0, y0) in case coordinates
-    batt=(51.0, 34.0, 6.0), batt_xy=(40.0, 79.5),       # Core CE04377 1100 mAh LiPo, leads at the bottom
+    batt=(52.0, 34.0, 6.2), batt_xy=(40.0, 79.5),       # Little Bird LB-00238 1200 mAh LiPo, leads at the bottom
     sd=(20.3, 17.8, 3.0), sd_xy=(70.0, 30.0),            # Pololu 2597 microSD breakout, card end down
     adapter=(41.0, 22.0, 1.6), adapter_xy=(19.0, 55.0),  # DESPI-C02 (header pins trimmed short)
     steel=(97.0, 20.0, 2.0), steel_n=4, steel_y0=14.0,   # Carinya 97x20x2 mending plates, side by side

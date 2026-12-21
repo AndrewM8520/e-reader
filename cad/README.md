@@ -39,7 +39,7 @@ the wide border. The spare 8.5 mm on the right is where the button switches sit.
 | Good Display GDEH0576T81 | 125.4 × 99.5 × 0.9 | ring in the front shell, chassis on top |
 | DESPI-C02 adapter (header pins clipped to ~1.5 mm) | 41 × 22 × 1.6 | rim on the chassis, open on the ribbon side |
 | Seeed XIAO ESP32S3 Plus, shield side towards the screen | 21 × 17.8, USB-C 3.2 high | USB-C opening + end stop; back-plate post through 0.5 mm foam |
-| Core CE04377 LiPo, 1100 mAh | 51 × 34 × 6 | rim on the chassis, open at the bottom for the leads |
+| Little Bird LB-00238 LiPo, 1200 mAh | 52 × 34 × 6.2 | rim on the chassis, open at the bottom for the leads |
 | Pololu 2597 microSD breakout | 20.3 × 17.8 × 3 | rim on the chassis, open at the card end |
 | Adafruit 367 tactile switches (6 × 6, 5 high) | 6 × 6 × 5 | pockets behind the flex tabs |
 | Jaycar RE6194 470 µF, lying down | up to 8.5 Ø × 13 | cradle in the back plate |
@@ -78,7 +78,7 @@ The full steps, wiring table and a diagram of where everything sits are in the [
 | --- | --- |
 | Printed parts (solid estimate) | 90–95 |
 | Panel glass + adapter | ~32 |
-| Battery | 21 |
+| Battery | 23 |
 | XIAO, microSD board, switches, capacitor, resistors, wire | ~10 |
 | Screws, inserts, foam, tape | ~5 |
 | Steel: 4 mending plates (~29 g each, with their holes) | ~116 |
