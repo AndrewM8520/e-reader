@@ -38,7 +38,7 @@ Keeping conversion on the NAS is what makes a from-scratch reader realistic. The
 
 ## Parts list
 
-Updated 21 December. The Jaycar, Bunnings and AliExpress parts have arrived; the Pakronics, Core and Little Bird orders are on the way. The parts come to about AUD 135, plus Pakronics postage and what you paid at Bunnings. The tools you're keeping add about AUD 92. Prices checked 1–2 December, at about 1.42 AUD per USD for AliExpress.
+Updated 21 December. The Jaycar, Bunnings and AliExpress parts have arrived; the Pakronics, Core and Little Bird orders are on the way. The parts come to about AUD 145, plus Pakronics and Little Bird postage and what you paid at Bunnings. The tools you're keeping add about AUD 92. Prices checked 1–2 December (the Little Bird battery on 21 December), at about 1.42 AUD per USD for AliExpress.
 
 ### Bought
 
@@ -104,7 +104,7 @@ About $5–10 for the three.
 | --- | --- | --- |
 | 1 | [Lithium Ion Polymer Battery 3.7 V 1200 mAh, LB-00238](https://littlebirdelectronics.com.au/products/lithium-ion-polymer-battery-3-7v-1200mah-c4cf766f-b2b7-48ac-b1f7-3ad1f3a1ecc2) | $19.55 + postage |
 
-Core's battery had a 30–40 day lead time, and Core ships an order only when every item is in, so it would have held up the rest. This one ships from Little Bird's Sydney warehouse. It's 52 × 34 × 6.2 mm, 1 mm longer and 0.2 mm thicker than Core's, which still fits: the battery's rim moves up 1 mm in the re-run after measuring the parts. Backup with Core's exact size: Altronics S4724, 1100 mAh, 51 × 34 × 6 mm, $21.95.
+Core's battery had a 30–40 day lead time, and Core ships an order only when every item is in, so it would have held up the rest. This one ships from Little Bird's Sydney warehouse. It's 52 × 34 × 6.2 mm, 1 mm longer and 0.2 mm thicker than Core's, which still fits: the battery's rim in the case script is 1 mm longer, and the chassis STL has been re-exported to match. Backup with Core's exact size: Altronics S4724, 1100 mAh, 51 × 34 × 6 mm, $21.95.
 
 Changed from the first list:
 
