@@ -58,7 +58,7 @@ open to the internet.
 | 4 steel mending plates | Weight, in a pocket in the back plate |
 | PETG case, 114 x 143 x 13.6 mm | Three printed parts, M2 screws into heat-set inserts |
 
-The parts come to about AUD 135, plus postage and the hardware-store parts. The full list, wiring
+The parts come to about AUD 145, plus postage and the hardware-store parts. The full list, wiring
 table and assembly steps are in the [build plan](docs/build-plan.md), and the case layout is in
 [cad/README.md](cad/README.md). The panel, adapter and capacitor choices follow Muon Sortes'
 [$40 Wi-Fi e-reader build](https://muonsortes.com/build-a-wifi-ereader).
