@@ -1,3 +1,4 @@
+import asyncio
 import json
 import zipfile
 from datetime import date, timedelta
@@ -253,3 +254,62 @@ def test_sync_button_reports_errors(tmp_path):
     assert "Off." in c.get("/").text
     r = c.post("/news/sync", follow_redirects=False)
     assert "isn%27t%20set%20up" in r.headers["location"]
+
+
+# ---------------------------------------------------------------- bad briefs and replies
+
+@pytest.mark.parametrize("body", [[], None, "text", {"items": 5}, {"items": {"a": 1}}])
+def test_brief_with_the_wrong_shape_is_ignored(client, settings, body):
+    today = news.today_in(settings.timezone)
+    write_brief(settings, today - timedelta(1), [item("good")])
+    (settings.news_dir / f"{today}.json").write_text(json.dumps(body))
+    assert client.get("/").status_code == client.get("/news").status_code == 200
+    books = client.get("/api/library", headers=AUTH).json()["books"]
+    assert books[0]["title"] == f"News · {news.short_day(today - timedelta(1))}"
+
+
+def test_odd_values_inside_an_item_do_not_break_the_pages(client, settings):
+    today = news.today_in(settings.timezone)
+    write_brief(settings, today, [item("a", float("inf"), sources=[{"name": 5, "url": 7}]),
+                                  item("b", sources=3)])
+    assert client.get("/news").status_code == 200
+    assert client.get("/api/library", headers=AUTH).json()["books"][0]["id"] == "news"
+
+
+def test_sync_skips_impossible_dates_and_wrong_shapes(settings):
+    today = date.today()
+    files = {"2026-13-45.json": "{}", f"{today}.json": "[]",
+             f"{today - timedelta(1)}.json": json.dumps({"items": [item("a")]})}
+    res = news.sync_from_github(settings, github(files))
+    assert res.error is None and res.downloaded == [f"{today - timedelta(1)}.json"]
+
+
+@pytest.mark.parametrize("reply", [{"text": "<html>"}, {"json": {"message": "hi"}}, {"json": 5}])
+def test_sync_reports_a_reply_it_cannot_read(settings, reply):
+    transport = httpx.MockTransport(lambda request: httpx.Response(200, **reply))
+    assert "couldn't read" in news.sync_from_github(settings, transport).error
+
+
+def test_news_loop_survives_a_failed_sync(settings, monkeypatch):
+    calls = []
+
+    def sync(_settings):
+        calls.append(1)
+        if len(calls) == 1:
+            raise OSError("disk full")
+        return news.SyncResult()
+
+    async def run():
+        real_sleep = asyncio.sleep
+        app = create_app(settings, dashboard=FakeDashboard())
+        monkeypatch.setattr("app.main.asyncio.sleep", lambda _seconds: real_sleep(0))
+        async with app.router.lifespan_context(app):
+            for _ in range(500):
+                if len(calls) >= 2:
+                    break
+                await real_sleep(0.01)
+
+    settings.football_team_id = ""
+    monkeypatch.setattr(news, "sync_from_github", sync)
+    asyncio.run(run())
+    assert len(calls) >= 2

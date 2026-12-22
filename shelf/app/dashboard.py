@@ -199,6 +199,14 @@ def time_block(tz: ZoneInfo, now: datetime | None = None) -> dict:
     }
 
 
+def _error_text(exc: Exception) -> str:
+    """Short reason for "errors". httpx puts the URL in its HTTP status errors, and the calendar's URL
+    is a secret, so those are reduced to the status code."""
+    if isinstance(exc, httpx.HTTPStatusError):
+        return f"HTTP {exc.response.status_code}"
+    return f"{exc.__class__.__name__}: {str(exc)[:120]}"
+
+
 class Dashboard:
     def __init__(self, settings: Settings, transport: httpx.AsyncBaseTransport | None = None,
                  nas_connect=None):
@@ -222,7 +230,7 @@ class Dashboard:
         for name, res in zip(tasks, results, strict=True):
             if isinstance(res, Exception):
                 out[name] = None
-                out["errors"].append(f"{name}: {res.__class__.__name__}: {str(res)[:120]}")
+                out["errors"].append(f"{name}: {_error_text(res)}")
             else:
                 out[name] = res
         return out

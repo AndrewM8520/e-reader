@@ -7,11 +7,13 @@ subset before it is synced:
 - chapters keep only a handful of tags (paragraphs, headings, emphasis, lists, images)
   and lose every attribute except an image's src/alt
 - images become 1-bit dithered PNGs (or greyscale baseline JPEGs) that fit the 680x920 screen
-- the OPF is regenerated, keeping the original file paths so internal links still work
+- the OPF is regenerated, keeping the original file paths so the table of contents still points at
+  the right chapters (links inside the text are dropped)
 """
 
 from __future__ import annotations
 
+import html.entities
 import io
 import posixpath
 import re
@@ -48,6 +50,8 @@ BLOCK_CONTAINERS = {"div", "section", "article", "aside", "header", "footer", "m
                     "figure", "figcaption", "nav", "body", "table", "tr", "td", "th",
                     "tbody", "thead", "dl", "dt", "dd"}
 BLOCK_TAGS = KEEP_TAGS - {"em", "i", "strong", "b", "sup", "sub", "br", "img"} | BLOCK_CONTAINERS
+
+XML_ENTITIES = {"amp", "lt", "gt", "quot", "apos"}
 
 MAX_TOTAL_UNCOMPRESSED = 500 * 1024 * 1024  # refuse zip bombs
 COVER_SIZE = (120, 180)
@@ -134,7 +138,7 @@ def read_info(zf: zipfile.ZipFile) -> BookInfo:
     if not opf_path:
         raise EpubError("Bad OPF path")
     try:
-        opf = etree.fromstring(zf.read(opf_path), etree.XMLParser(recover=True))
+        opf = etree.fromstring(numeric_entities(zf.read(opf_path)), etree.XMLParser(recover=True))
     except KeyError as exc:
         raise EpubError(f"OPF file {opf_path} is missing") from exc
     opf_dir = posixpath.dirname(opf_path)
@@ -180,8 +184,22 @@ def read_info(zf: zipfile.ZipFile) -> BookInfo:
 
 # ---------------------------------------------------------------- cleaning
 
+def numeric_entities(data: bytes) -> bytes:
+    """Turn named entities (&nbsp;, &mdash;) into numeric ones (&#160;, &#8212;).
+
+    XML itself only knows amp, lt, gt, quot and apos. The rest come from the XHTML DTD, which isn't
+    loaded, so without this they are lost or end up undefined in the output.
+    """
+    def numeric(m: re.Match) -> bytes:
+        name = m.group(1).decode()
+        chars = None if name in XML_ENTITIES else html.entities.html5.get(name + ";")
+        return "".join(f"&#{ord(c)};" for c in chars).encode() if chars else m.group(0)
+    return re.sub(rb"&([A-Za-z][A-Za-z0-9]*);", numeric, data)
+
+
 def _parse_chapter(data: bytes) -> etree._Element:
     """Parse XHTML leniently; fall back to the HTML parser for broken markup."""
+    data = numeric_entities(data)
     try:
         root = etree.fromstring(data, etree.XMLParser(recover=True, resolve_entities=False,
                                                       no_network=True, huge_tree=False))
@@ -238,7 +256,8 @@ def clean_body(root, image_map: dict[str, str], chapter_dir: str) -> etree._Elem
 
     _strip_ns(body)
 
-    for node in list(body.iter(etree.Comment, etree.ProcessingInstruction)):
+    # an Entity left here is one the book defined itself; the new chapter has no definition for it
+    for node in list(body.iter(etree.Comment, etree.ProcessingInstruction, etree.Entity)):
         _drop(node)
 
     for el in list(body.iter()):
@@ -479,29 +498,32 @@ def simplify_epub(src: str, dst: str, max_w: int = 680, max_h: int = 920,
                 if img is not None:
                     first_image = _resolve(chapter_dir, img.get("src"))
             files[item.href] = chapter_xhtml(info.title, body, info.language)
-            new_items.append(ManifestItem(item.id, item.href, "application/xhtml+xml",
-                                          "nav" if "nav" in item.properties.split() else ""))
+            new_items.append(ManifestItem(item.id, item.href, "application/xhtml+xml"))
             spine.append(item.id)
             chapters += 1
         if not chapters:
             raise EpubError("No chapters could be read")
 
-        # 3. navigation: keep the EPUB2 NCX as-is, and the EPUB3 nav if it isn't in the spine
+        # 3. navigation: keep the EPUB2 NCX and the EPUB3 nav, links included. A nav that is also a
+        # page of the book was cleaned above and lost its links, so the original goes in beside it.
         toc_id = None
         if info.toc_id and info.toc_id in info.manifest:
             ncx = info.manifest[info.toc_id]
             data = read(ncx.href)
             if data is not None:
-                files[ncx.href] = data
+                files[ncx.href] = numeric_entities(data)
                 new_items.append(ManifestItem(ncx.id, ncx.href, NCX_TYPE))
                 toc_id = ncx.id
         for item in info.manifest.values():
-            if "nav" in item.properties.split() and item.id not in spine:
+            if "nav" in item.properties.split():
                 data = read(item.href)
                 if data is not None:
-                    files[item.href] = data
-                    new_items.append(ManifestItem(item.id, item.href,
-                                                  "application/xhtml+xml", "nav"))
+                    nav_id, nav_href = item.id, item.href
+                    while nav_id in spine or nav_href in files:
+                        stem, ext = posixpath.splitext(nav_href)
+                        nav_id, nav_href = f"{nav_id}-toc", f"{stem}-toc{ext}"
+                    files[nav_href] = numeric_entities(data)
+                    new_items.append(ManifestItem(nav_id, nav_href, "application/xhtml+xml", "nav"))
 
         # 4. cover fallback: the first image in the book. The chapters already point at the
         # converted file (pic.jpg became pic.png in bw mode), so map back to the original.

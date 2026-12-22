@@ -1,5 +1,6 @@
 import asyncio
 import json
+import logging
 from datetime import date, datetime
 from zoneinfo import ZoneInfo
 
@@ -168,3 +169,12 @@ def test_dashboard_isolates_failures_and_caches(tmp_path):
     assert "nas" not in out  # not configured, so not attempted
     asyncio.run(d.get())
     assert calls["weather"] == 1  # second call served from cache
+
+
+def test_calendar_address_stays_out_of_logs_and_errors(caplog):
+    s = Settings(ical_url="https://cal.example/private-SECRET/basic.ics")
+    d = dashboard.Dashboard(s, transport=httpx.MockTransport(lambda request: httpx.Response(404)))
+    with caplog.at_level(logging.INFO):
+        out = asyncio.run(d.get())
+    assert "calendar: HTTP 404" in out["errors"]
+    assert "SECRET" not in caplog.text + str(out)

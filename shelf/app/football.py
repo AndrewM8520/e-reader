@@ -1,7 +1,7 @@
 """Aston Villa's last result and league position, from ESPN's public JSON (no key needed).
 
-Shelf checks once an hour (SHELF_FOOTBALL_POLL_MINUTES), plus one extra check about two hours
-after each kick-off, so a result shows up soon after full time without polling constantly.
+Shelf checks once an hour (SHELF_FOOTBALL_POLL_MINUTES), plus about 2 and 2.5 hours after each
+kick-off, so a result shows up soon after full time without polling constantly.
 The result goes on the dashboard and at the top of the News book.
 """
 
