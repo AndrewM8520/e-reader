@@ -21,6 +21,12 @@ def _int(name: str, default: int) -> int:
         return default
 
 
+def _image_mode() -> str:
+    """"gray" (or "grey") for a greyscale panel; anything else is "bw"."""
+    mode = os.environ.get("SHELF_IMAGE_MODE", "bw").strip().lower()
+    return "gray" if mode in ("gray", "grey") else "bw"
+
+
 @dataclass
 class Settings:
     data_dir: Path = field(default_factory=lambda: Path(os.environ.get("SHELF_DATA_DIR", "/data")))
@@ -31,7 +37,7 @@ class Settings:
     # so images are dithered to 1-bit PNGs ("bw"). Use "gray" for a greyscale panel.
     image_max_w: int = field(default_factory=lambda: _int("SHELF_IMAGE_MAX_W", 680))
     image_max_h: int = field(default_factory=lambda: _int("SHELF_IMAGE_MAX_H", 920))
-    image_mode: str = field(default_factory=lambda: os.environ.get("SHELF_IMAGE_MODE", "bw"))
+    image_mode: str = field(default_factory=_image_mode)
 
     # news brief: daily JSON files written by a scheduled Claude task to a GitHub branch
     news_repo: str = field(default_factory=lambda: os.environ.get("SHELF_NEWS_REPO", ""))

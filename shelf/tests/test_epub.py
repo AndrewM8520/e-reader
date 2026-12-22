@@ -226,3 +226,66 @@ def test_first_image_is_the_cover_when_none_is_declared(tmp_path, fmt, ext, medi
     src = _book_without_declared_cover(tmp_path / "b.epub", fmt, ext, media_type)
     res = epub.simplify_epub(src, str(tmp_path / "out.epub"), image_mode=mode)
     assert res.cover_jpeg is not None and res.cover_bw is not None
+
+
+XHTML11 = ('<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" '
+           '"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">')
+
+
+def _epub3(path, chapters, title="T"):
+    """chapters: (id, manifest properties, file contents), all of them in the spine."""
+    manifest = "".join(f'<item id="{i}" href="{i}.xhtml" media-type="application/xhtml+xml" '
+                       f'properties="{props}"/>' for i, props, _ in chapters)
+    spine = "".join(f'<itemref idref="{i}"/>' for i, _, _ in chapters)
+    with zipfile.ZipFile(path, "w") as zf:
+        zf.writestr("mimetype", "application/epub+zip")
+        zf.writestr("META-INF/container.xml",
+                    '<container xmlns="urn:oasis:names:tc:opendocument:xmlns:container">'
+                    '<rootfiles><rootfile full-path="content.opf"/></rootfiles></container>')
+        zf.writestr("content.opf", (
+            '<package xmlns="http://www.idpf.org/2007/opf" version="3.0">'
+            f'<metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>{title}</dc:title></metadata>'
+            f'<manifest>{manifest}</manifest><spine>{spine}</spine></package>'))
+        for i, _, body in chapters:
+            zf.writestr(f"{i}.xhtml", body)
+    return str(path)
+
+
+def _page(body, doctype=""):
+    return f'{doctype}<html xmlns="http://www.w3.org/1999/xhtml"><body>{body}</body></html>'
+
+
+@pytest.mark.parametrize("doctype", ["", "<!DOCTYPE html>", XHTML11])
+def test_named_entities_become_characters(tmp_path, doctype):
+    src = _epub3(tmp_path / "b.epub", title="Caf&eacute;", chapters=[
+        ("c1", "", _page("<p>Wait&nbsp;here&mdash;it&rsquo;s 1 &lt; 2 &amp; fine</p>", doctype))])
+    res = epub.simplify_epub(src, str(tmp_path / "out.epub"))
+    _, data = _members(tmp_path / "out.epub")
+    root = etree.fromstring(data["c1.xhtml"])  # strict: an undefined entity would raise
+    assert "".join(root.find(".//{*}p").itertext()) == "Wait\u00a0here\u2014it\u2019s 1 < 2 & fine"
+    assert res.title == "Caf\u00e9"
+
+
+def test_entities_defined_by_the_book_do_not_break_the_chapter(tmp_path):
+    src = _epub3(tmp_path / "b.epub", [
+        ("c1", "", _page("<p>One &pub; two</p>", '<!DOCTYPE html [<!ENTITY pub "Press">]>'))])
+    epub.simplify_epub(src, str(tmp_path / "out.epub"))
+    _, data = _members(tmp_path / "out.epub")
+    assert etree.fromstring(data["c1.xhtml"]).find(".//{*}p").text.startswith("One ")
+
+
+def test_contents_page_in_the_spine_keeps_a_working_nav(tmp_path):
+    nav = ('<nav epub:type="toc" xmlns:epub="http://www.idpf.org/2007/ops"><ol>'
+           '<li><a href="c1.xhtml">One</a></li></ol></nav>')
+    src = _epub3(tmp_path / "b.epub", [("nav", "nav", _page(nav)), ("c1", "", _page("<p>Hi</p>"))])
+    once, twice = tmp_path / "once.epub", tmp_path / "twice.epub"
+    epub.simplify_epub(src, str(once))
+    epub.simplify_epub(str(once), str(twice))
+    for out in (once, twice):
+        _, data = _members(out)
+        opf = etree.fromstring(data["content.opf"])
+        navs = [i for i in opf.findall(".//{*}item") if i.get("properties") == "nav"]
+        assert len(navs) == 1
+        assert b'href="c1.xhtml"' in data[navs[0].get("href")]
+        assert [r.get("idref") for r in opf.findall(".//{*}itemref")] == ["nav", "c1"]
+        assert b"<a " not in data["nav.xhtml"]  # the page itself is still simplified

@@ -32,6 +32,8 @@ from .dates import clock, long_day, short_day
 from .db import Database, now
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+# httpx logs every URL it fetches at INFO, and the calendar's address is itself the secret
+logging.getLogger("httpx").setLevel(logging.WARNING)
 TEMPLATES = Jinja2Templates(directory=str(Path(__file__).parent / "templates"))
 
 
@@ -46,6 +48,7 @@ def create_app(settings: Settings | None = None, dashboard: Dashboard | None = N
     settings = settings or Settings()
     settings.ensure_dirs()
     db = Database(settings.db_path)
+    library.fail_interrupted(settings, db)
     dash = dashboard or Dashboard(settings)
 
     def run_news_sync() -> news.SyncResult:
@@ -58,7 +61,10 @@ def create_app(settings: Settings | None = None, dashboard: Dashboard | None = N
 
     async def news_loop():
         while True:
-            await run_in_threadpool(run_news_sync)
+            try:
+                await run_in_threadpool(run_news_sync)
+            except Exception:  # one bad sync mustn't stop the ones after it
+                logging.getLogger("shelf.news").exception("news sync failed")
             await asyncio.sleep(max(5, settings.news_sync_minutes) * 60)
 
     async def football_loop():

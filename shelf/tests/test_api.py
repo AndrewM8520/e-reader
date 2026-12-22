@@ -259,3 +259,25 @@ def test_upload_limit_is_inclusive_and_leaves_nothing_behind(client, settings, t
     assert "Added%201%20book" in upload(client, exact).headers["location"]
     assert "over%205%20MB" in upload(client, over).headers["location"]
     assert list(settings.incoming_dir.iterdir()) == []
+
+
+def test_restart_fails_interrupted_conversions(settings, tmp_path):
+    first = TestClient(create_app(settings, dashboard=FakeDashboard()))
+    make_messy_epub(tmp_path / "book.epub")
+    upload(first, tmp_path / "book.epub")
+    db = first.app.state.db
+    db.add_pending("abc", "big.mobi")
+    (settings.incoming_dir / "abc.mobi").write_bytes(b"x")
+    (settings.incoming_dir / "tmpwork").mkdir()
+
+    page = TestClient(create_app(settings, dashboard=FakeDashboard())).get("/").text
+    assert db.get("abc")["status"] == "failed" and "restarted" in db.get("abc")["error"]
+    assert "Converting" not in page and 'http-equiv="refresh"' not in page
+    assert [b["title"] for b in db.list(status="ready")] == ["The Test Book"]  # finished books stay
+    assert list(settings.incoming_dir.iterdir()) == []
+
+
+@pytest.mark.parametrize("value, mode", [("grey", "gray"), ("GRAY", "gray"), ("colour", "bw"), ("", "bw")])
+def test_image_mode_setting_is_always_a_real_mode(monkeypatch, value, mode):
+    monkeypatch.setenv("SHELF_IMAGE_MODE", value)
+    assert Settings().image_mode == mode

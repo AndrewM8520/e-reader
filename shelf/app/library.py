@@ -69,6 +69,19 @@ def _fail(settings: Settings, db: Database, book_id: str, message: str) -> None:
     shutil.rmtree(book_dir(settings, book_id), ignore_errors=True)  # _finish may have started it
 
 
+def fail_interrupted(settings: Settings, db: Database) -> None:
+    """Run at startup. Conversions run inside this process, so a book that is still pending was cut
+    off by a restart and would say "Converting" forever. Its half-done files go too."""
+    for book in db.list(status="pending"):
+        log.warning("conversion of %s was interrupted by a restart", book["id"])
+        _fail(settings, db, book["id"], "Shelf restarted before this finished. Remove it and add it again")
+    for path in settings.incoming_dir.iterdir():
+        if path.is_dir():
+            shutil.rmtree(path, ignore_errors=True)
+        else:
+            path.unlink(missing_ok=True)
+
+
 def safe_filename(name: str) -> str:
     """Keep the user's filename (Calibre uses it as the title when a file has none), minus anything risky."""
     name = Path(name).name

@@ -73,7 +73,9 @@ def _slug(text: str) -> str:
 # ---------------------------------------------------------------- parsing
 
 def parse_brief(raw: dict) -> list[Item]:
-    """Validate one day's JSON. Bad items are skipped, not fatal."""
+    """Validate one day's JSON. Bad items are skipped; ValueError if it isn't a brief at all."""
+    if not isinstance(raw, dict) or not isinstance(raw.get("items") or [], list):
+        raise ValueError("a brief is an object with a list of items")
     items = []
     for it in raw.get("items") or []:
         if not isinstance(it, dict):
@@ -83,10 +85,12 @@ def parse_brief(raw: dict) -> list[Item]:
             continue
         try:
             importance = int(it.get("importance", 3))
-        except (TypeError, ValueError):
+        except (TypeError, ValueError, OverflowError):  # Overflow: json.loads accepts Infinity
             importance = 3
         topic = str(it.get("topic") or "world").strip().lower()
-        sources = [s for s in (it.get("sources") or [])
+        sources = it.get("sources")
+        sources = [{k: str(s[k]) for k in ("name", "url") if s.get(k)}
+                   for s in (sources if isinstance(sources, list) else [])
                    if isinstance(s, dict) and (s.get("name") or s.get("url"))][:4]
         items.append(Item(
             key=_slug(str(it.get("key") or headline)),
@@ -100,16 +104,24 @@ def parse_brief(raw: dict) -> list[Item]:
     return items
 
 
+def _brief_day(name: str) -> date | None:
+    """The date in a brief's filename; None for any other file, or a date that doesn't exist."""
+    m = BRIEF_NAME.match(name)
+    try:
+        return date.fromisoformat(m.group(1)) if m else None
+    except ValueError:
+        return None
+
+
 def load_briefs(news_dir: Path) -> dict[date, list[Item]]:
     briefs: dict[date, list[Item]] = {}
     for path in news_dir.glob("*.json"):
-        m = BRIEF_NAME.match(path.name)
-        if not m:
+        day = _brief_day(path.name)
+        if day is None:
             continue
         try:
-            day = date.fromisoformat(m.group(1))
             items = parse_brief(json.loads(path.read_text(encoding="utf-8")))
-        except (ValueError, json.JSONDecodeError):
+        except ValueError:  # includes invalid JSON
             log.warning("skipping unreadable brief %s", path.name)
             continue
         for it in items:
@@ -262,8 +274,8 @@ def sync_from_github(settings: Settings, transport: httpx.BaseTransport | None =
             resp.raise_for_status()
             cutoff = date.today() - timedelta(days=KEEP_DAYS)
             for entry in resp.json():
-                m = BRIEF_NAME.match(entry.get("name", ""))
-                if not m or date.fromisoformat(m.group(1)) < cutoff:
+                day = _brief_day(entry["name"])
+                if day is None or day < cutoff:
                     continue
                 if shas.get(entry["name"]) == entry.get("sha"):
                     continue
@@ -271,9 +283,9 @@ def sync_from_github(settings: Settings, transport: httpx.BaseTransport | None =
                                  headers={"Accept": "application/vnd.github.raw+json"})
                 raw.raise_for_status()
                 try:
-                    json.loads(raw.text)
-                except json.JSONDecodeError:
-                    log.warning("brief %s isn't valid JSON, skipped", entry["name"])
+                    parse_brief(json.loads(raw.text))
+                except ValueError:
+                    log.warning("brief %s isn't a valid brief, skipped", entry["name"])
                     continue
                 (settings.news_dir / entry["name"]).write_text(raw.text, encoding="utf-8")
                 shas[entry["name"]] = entry.get("sha")
@@ -284,6 +296,8 @@ def sync_from_github(settings: Settings, transport: httpx.BaseTransport | None =
                         else f"GitHub returned HTTP {code}")
     except httpx.HTTPError as exc:
         result.error = f"Couldn't reach GitHub ({exc.__class__.__name__})"
+    except (ValueError, KeyError, TypeError):  # not JSON, or not a folder listing
+        result.error = "GitHub sent a reply Shelf couldn't read"
     shas_path.write_text(json.dumps(shas, indent=1))
     _prune(settings.news_dir)
     return result
@@ -292,8 +306,8 @@ def sync_from_github(settings: Settings, transport: httpx.BaseTransport | None =
 def _prune(news_dir: Path) -> None:
     cutoff = date.today() - timedelta(days=KEEP_DAYS)
     for path in news_dir.glob("*.json"):
-        m = BRIEF_NAME.match(path.name)
-        if m and date.fromisoformat(m.group(1)) < cutoff:
+        day = _brief_day(path.name)
+        if day is not None and day < cutoff:
             path.unlink(missing_ok=True)
 
 
