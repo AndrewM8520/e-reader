@@ -58,7 +58,7 @@ open to the internet.
 | 4 steel mending plates | Weight, in a pocket in the back plate |
 | PETG case, 114 x 143 x 13.6 mm | Three printed parts, M2 screws into heat-set inserts |
 
-The parts come to about AUD 145, plus postage and the hardware-store parts. The full list, wiring
+The parts came to about AUD 160, plus AUD 25 postage and the hardware-store parts. The full list, wiring
 table and assembly steps are in the [build plan](docs/build-plan.md), and the case layout is in
 [cad/README.md](cad/README.md). The panel, adapter and capacitor choices follow Muon Sortes'
 [$40 Wi-Fi e-reader build](https://muonsortes.com/build-a-wifi-ereader).
@@ -100,7 +100,7 @@ doing everything. Having no light suits the reason I'm building it, since I read
 
 **Steel in the back.** Kindles I've held feel light and fragile. Four zinc-plated steel mending
 plates from a hardware store sit in a pocket in the back plate, taped over so they can't short
-anything, and bring the reader to an estimated 275 g (245 g with three). The pocket keeps the
+anything, and bring the reader to an estimated 280 g (250 g with three). The pocket keeps the
 steel about 45 mm from the Wi-Fi antenna in the top wall.
 
 ## Results
@@ -109,7 +109,7 @@ Nothing is assembled yet, so the numbers so far come from Shelf and the CAD mode
 
 - Project Gutenberg's illustrated *Pride and Prejudice*: 24.9 MB in, 8.0 MB out, 164 images
   converted.
-- 100 tests for Shelf, run by CI on every push along with a secret scan of the full history.
+- 122 tests for Shelf, run by CI on every push along with a secret scan of the full history.
 - The case: three parts, about 96 g of PETG by the estimates in [cad/README.md](cad/README.md), all
   printable without supports.
 

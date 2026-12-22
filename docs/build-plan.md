@@ -1,7 +1,7 @@
 # DIY E-Reader Build Plan
 
 > The plan I worked from, written with Claude as a Claude Doc (started 29 October 2026, last
-> updated 21 December) and exported here. I removed personal details and corrected the few facts
+> updated 22 December) and exported here. I removed personal details and corrected the few facts
 > that have changed since (image size, where the news instructions live); everything else is as
 > it was. It talks to me as "you". Where Shelf or the case script have moved on, their code and
 > READMEs are the up-to-date version.
@@ -19,7 +19,7 @@ Revised 29 October: we dropped touch and the frontlight to get a bigger page fro
 | Touch and frontlight | None | Not available at this size for a sensible price. You read with a lamp |
 | Controls | 3 buttons: next (upper) and previous on the right edge, menu on the top edge | Buttons do everything now, so the menu needs its own button |
 | Case | Even slab, teal PETG, 114 x 143 x 13.6 mm (modelled in Fusion) | Thinner than the LilyGo version, because the panel is under 1 mm thick |
-| Heft | 220–280 g | Four steel mending plates in the back plate do most of the work: about 275 g with all four, 245 g with three |
+| Heft | 220–280 g | Four steel mending plates in the back plate do most of the work: about 280 g with all four, 250 g with three |
 | Charging | USB-C on the XIAO | It charges at 100 mA, so plug it in overnight |
 | Firmware | Written from scratch, including the panel driver | The panel is a simple SPI display, so there's no ready-made driver to lean on |
 | Books | Auto-sync from the NAS + upload page on your phone | Shelf is built and on GitHub |
@@ -32,13 +32,11 @@ Four pieces: your phone adds books, a scheduled Claude task writes the news brie
 
 ![System diagram: phone, Claude task and outside data feed the Shelf container on the NAS, which serves the e-reader](images/architecture.png)
 
-*The news branch was private when this was drawn; it's public along with the rest of the repo now.*
-
 Keeping conversion on the NAS is what makes a from-scratch reader realistic. The ESP32-S3 has 8 MB of PSRAM, plenty for one simplified book, but not for parsing messy publisher EPUBs or PDFs.
 
 ## Parts list
 
-Updated 21 December. The Jaycar, Bunnings and AliExpress parts have arrived; the Pakronics, Core and Little Bird orders are on the way. The parts come to about AUD 145, plus Pakronics and Little Bird postage and what you paid at Bunnings. The tools you're keeping add about AUD 92. Prices checked 1–2 December (the Little Bird battery on 21 December), at about 1.42 AUD per USD for AliExpress.
+Updated 22 December. The Jaycar, Bunnings and AliExpress parts have arrived; the Pakronics, Core and Little Bird orders are on the way. The parts came to AUD 158.91, plus AUD 25.24 postage and what you paid at Bunnings. The tools you're keeping add AUD 92.25. Prices are what the order confirmations say, GST included.
 
 ### Bought
 
@@ -65,44 +63,43 @@ Updated 21 December. The Jaycar, Bunnings and AliExpress parts have arrived; the
 
 | Qty | Item | Price |
 | --- | --- | --- |
-| 1 | [5.76" e-paper GDEH0576T81](https://www.aliexpress.com/item/1005008647298918.html) | about $35.50 (US$25.03) |
-| 1 | DESPI-C02 adapter board (search the same store) | about $8.50 (US$6.01) |
+| 1 | [5.76" e-paper GDEH0576T81](https://www.aliexpress.com/item/1005008647298918.html), "with adapter board" option (DESPI-C02) | $71.99 |
 
-If the screen listing has a "with adapter board" option, pick that instead. Check it's in stock and that shipping to Australia is free before paying.
+**AliExpress: other sellers**
 
-**AliExpress: any seller** (same cart)
-
-| Qty | Search for | You use |
-| --- | --- | --- |
-| 1 pack | M2 heat-set insert, 4 mm long × 3.5 mm wide | 4 |
-| 1 pack | M2 × 6 mm button-head or pan-head screws (not socket-head, which stick out of the back) | 4 |
-| 1 roll | 0.5 mm double-sided foam tape, about 10 mm wide | about 50 cm |
-
-About $5–10 for the three.
+| Qty | Item | You use | Price |
+| --- | --- | --- | --- |
+| 1 pack | M2 heat-set insert, 4 mm long × 3.5 mm wide (in a 220-piece set) | 4 | $4.17 |
+| 1 pack | M2 × 6 mm button-head or pan-head screws (not socket-head, which stick out of the back) | 4 | $2.15 |
+| 1 roll | 0.5 mm double-sided foam tape, about 10 mm wide | about 50 cm | $3.86 |
 
 **Pakronics**
 
 | Qty | Item | Price |
 | --- | --- | --- |
-| 1 | [Seeed XIAO ESP32S3 Plus](https://www.pakronics.com.au/products/seeed-studio-xiao-esp32s3-plus-20-gpios-2-4ghz-wifi-ble-5-0-8mb-psram-16mb-flash-esp32-s3-dual-core-battery-charge-supported-ss102010671) | $18.11 + postage |
+| 1 | [Seeed XIAO ESP32S3 Plus](https://www.pakronics.com.au/products/seeed-studio-xiao-esp32s3-plus-20-gpios-2-4ghz-wifi-ble-5-0-8mb-psram-16mb-flash-esp32-s3-dual-core-battery-charge-supported-ss102010671) | $18.11 |
+|  | Postage | $10.99 |
+|  | **Total** | **$29.10** |
 
 **Core Electronics** (one order)
 
 | Qty | Item | Price |
 | --- | --- | --- |
-| 1 | [Pololu microSD breakout, 2597](https://core-electronics.com.au/breakout-board-for-microsd-card.html) | $8.30 |
+| 1 | [Pololu microSD breakout, 2597](https://core-electronics.com.au/breakout-board-for-microsd-card.html) | $8.35 |
 | 1 | [Tactile buttons 6 × 6 mm, 20-pack, ADA367](https://core-electronics.com.au/catalog/product/view/sku/ADA367) | $4.90 |
-| 2 | [30 AWG silicone wire, 2 m, ADA2051](https://core-electronics.com.au/catalog/product/view/sku/ADA2051) | $3.40 |
-| 1 | [microSD card, 16 GB](https://core-electronics.com.au/sd-microsd-memory-card-16gb-class-10.html) | $16.20 |
+| 1 | [30 AWG silicone wire, 2 m, red, ADA2001](https://core-electronics.com.au/catalog/product/view/sku/ADA2001) | $1.70 |
+| 1 | [microSD card, 16 GB](https://core-electronics.com.au/sd-microsd-memory-card-16gb-class-10.html) | $22.13 |
 | 1 | [Solder, 0.5 mm 60/40, 200 g](https://core-electronics.com.au/0-5mm-200gm-roll-60-40-leaded-solder.html) (tool) | $34.80 |
-|  | Standard postage | $6.95 |
-|  | **Total** | **$74.55** |
+|  | Express postage | $6.25 |
+|  | **Total** | **$78.13** |
 
 **Little Bird Electronics** (battery, moved from Core on 21 Dec)
 
 | Qty | Item | Price |
 | --- | --- | --- |
-| 1 | [Lithium Ion Polymer Battery 3.7 V 1200 mAh, LB-00238](https://littlebirdelectronics.com.au/products/lithium-ion-polymer-battery-3-7v-1200mah-c4cf766f-b2b7-48ac-b1f7-3ad1f3a1ecc2) | $19.55 + postage |
+| 1 | [Lithium Ion Polymer Battery 3.7 V 1200 mAh, LB-00238](https://littlebirdelectronics.com.au/products/lithium-ion-polymer-battery-3-7v-1200mah-c4cf766f-b2b7-48ac-b1f7-3ad1f3a1ecc2) | $19.55 |
+|  | Express postage | $8.00 |
+|  | **Total** | **$27.55** |
 
 Core's battery had a 30–40 day lead time, and Core ships an order only when every item is in, so it would have held up the rest. This one ships from Little Bird's Sydney warehouse. It's 52 × 34 × 6.2 mm, 1 mm longer and 0.2 mm thicker than Core's, which still fits: the battery's rim in the case script is 1 mm longer, and the chassis STL has been re-exported to match. Backup with Core's exact size: Altronics S4724, 1100 mAh, 51 × 34 × 6 mm, $21.95.
 
@@ -175,9 +172,9 @@ The mending plates are only there for weight. They aren't structural, and their 
 | Printed parts: front shell, chassis, back plate | about 90–95 g |
 | Screws, inserts, foam, tape | about 5 g |
 | Four mending plates | about 116 g |
-| **Total** | **about 275 g with four plates, 245 g with three** |
+| **Total** | **about 280 g with four plates, 250 g with three** |
 
-Both land inside the 220–280 g target. Weigh it the first time it's together: if it feels too heavy, leave out the top plate and tape across the gap so the other three can't slide.
+Four plates land right at the top of the 220–280 g target, three well inside it. Weigh it the first time it's together: if it feels too heavy, leave out the top plate and tape across the gap so the other three can't slide.
 
 ## Wiring
 
@@ -326,7 +323,7 @@ This works for books that aren't copy-protected: public domain (Project Gutenber
 - If you read it yesterday or today, it's just the latest brief (8–12 stories, grouped by topic). If you've been away, it opens with **Since you last read**: only the 4s and 5s from the briefs you missed, each story once, at most 12, then today's brief.
 - Opening it on the reader marks it read. The web page has a News view too, which doesn't.
 
-**Aston Villa** (built and on GitHub): Shelf reads ESPN's public football data once an hour, plus one extra check about two hours after each kick-off, so a score appears soon after full time. It shows Villa's last competitive result (score, opponent, competition and round, home or away, scorers) and league position with the gap to 4th, on the dashboard and at the top of the News book. Friendlies are skipped. Checking more or less often doesn't change how much memory Shelf uses.
+**Aston Villa** (built and on GitHub): Shelf reads ESPN's public football data once an hour, plus about 2 and 2.5 hours after each kick-off, so a score appears soon after full time. It shows Villa's last competitive result (score, opponent, competition and round, home or away, scorers) and league position with the gap to 4th, on the dashboard and at the top of the News book. Friendlies are skipped. Checking more or less often doesn't change how much memory Shelf uses.
 
 ## Screens
 

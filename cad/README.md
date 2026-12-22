@@ -82,7 +82,7 @@ The full steps, wiring table and a diagram of where everything sits are in the [
 | XIAO, microSD board, switches, capacitor, resistors, wire | ~10 |
 | Screws, inserts, foam, tape | ~5 |
 | Steel: 4 mending plates (~29 g each, with their holes) | ~116 |
-| **Total** | **~275** (3 plates: ~245) |
+| **Total** | **~280** (3 plates: ~250) |
 
 ## Measure before printing
 

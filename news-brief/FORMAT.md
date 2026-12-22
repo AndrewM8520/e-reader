@@ -57,7 +57,8 @@ Shelf prints them in this order, under these headings (`TOPICS` in `shelf/app/ne
 
 The task validates the file before committing, but Shelf doesn't trust it either:
 
-- an item with no headline is skipped, and a file that isn't valid JSON is never downloaded
+- an item with no headline is skipped, and a file that isn't valid JSON, isn't an object with a list
+  of `items`, or is named with a date that doesn't exist is never downloaded
 - an unknown `topic` is filed under `world`
 - `importance` is clamped to 1 to 5, and a missing or non-numeric value counts as 3
 - a missing `key` is made from the headline
