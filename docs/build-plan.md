@@ -1,7 +1,7 @@
 # DIY E-Reader Build Plan
 
 > The plan I worked from, written with Claude as a Claude Doc (started 29 October 2026, last
-> updated 22 December) and exported here. I removed personal details and corrected the few facts
+> updated 24 December) and exported here. I removed personal details and corrected the few facts
 > that have changed since (image size, where the news instructions live); everything else is as
 > it was. It talks to me as "you". Where Shelf or the case script have moved on, their code and
 > READMEs are the up-to-date version.
@@ -19,7 +19,7 @@ Revised 29 October: we dropped touch and the frontlight to get a bigger page fro
 | Touch and frontlight | None | Not available at this size for a sensible price. You read with a lamp |
 | Controls | 3 buttons: next (upper) and previous on the right edge, menu on the top edge | Buttons do everything now, so the menu needs its own button |
 | Case | Even slab, teal PETG, 114 x 143 x 13.6 mm (modelled in Fusion) | Thinner than the LilyGo version, because the panel is under 1 mm thick |
-| Heft | 220–280 g | Four steel mending plates in the back plate do most of the work: about 280 g with all four, 250 g with three |
+| Heft | 220–280 g | Three steel mending plates in the back plate do most of the work: about 255 g |
 | Charging | USB-C on the XIAO | It charges at 100 mA, so plug it in overnight |
 | Firmware | Written from scratch, including the panel driver | The panel is a simple SPI display, so there's no ready-made driver to lean on |
 | Books | Auto-sync from the NAS + upload page on your phone | Shelf is built and on GitHub |
@@ -36,7 +36,13 @@ Keeping conversion on the NAS is what makes a from-scratch reader realistic. The
 
 ## Parts list
 
-Updated 22 December. The Jaycar, Bunnings and AliExpress parts have arrived; the Pakronics, Core and Little Bird orders are on the way. The parts came to AUD 158.91, plus AUD 25.24 postage and what you paid at Bunnings. The tools you're keeping add AUD 92.25. Prices are what the order confirmations say, GST included.
+Updated 24 December. The Jaycar, Bunnings, AliExpress and Little Bird parts have arrived; the Pakronics and Core orders are on the way. One thing is left to buy: the Wi-Fi antenna. The parts came to AUD 158.91, plus AUD 25.24 postage and what you paid at Bunnings. The tools you're keeping add AUD 92.25. Prices are what the order confirmations say, GST included.
+
+### Still to buy
+
+| Qty | Item | Price | What it's for |
+| --- | --- | --- | --- |
+| 1 | Adafruit 2308 Wi-Fi antenna, 40 × 8 mm with a 100 mm u.FL cable ([Core Electronics](https://core-electronics.com.au/2-4ghz-mini-flexible-wifi-antenna-with-ufl-connector-100mm.html)) | $4.60 plus postage | Sticks to the back plate. The antenna that comes with the XIAO has too short a cable, or may be a rod that doesn't fit |
 
 ### Bought
 
@@ -54,10 +60,10 @@ Updated 22 December. The Jaycar, Bunnings and AliExpress parts have arrived; the
 
 | Qty | Item | What it's for |
 | --- | --- | --- |
-| 1 | [Carinya 97 × 20 × 2 mm zinc mending plates, 4-pack](https://www.bunnings.com.au/carinya-97-x-20-x-2mm-zinc-plated-mending-plate-4-pack-97-x-20-x-2mm_p0137862) | The weight. They fit the back plate's pocket exactly |
+| 1 | [Carinya 97 × 20 × 2 mm zinc mending plates, 4-pack](https://www.bunnings.com.au/carinya-97-x-20-x-2mm-zinc-plated-mending-plate-4-pack-97-x-20-x-2mm_p0137862) | The weight. Three are used; the fourth is a spare |
 | 1 | DETA black insulation tape, 18 mm × 20 m | Covers the plates so they can't short anything |
 
-### Ordered (AliExpress has arrived)
+### Ordered (AliExpress and Little Bird have arrived)
 
 **AliExpress: Goodisplay Official Store** (one order)
 
@@ -101,12 +107,12 @@ Updated 22 December. The Jaycar, Bunnings and AliExpress parts have arrived; the
 |  | Express postage | $8.00 |
 |  | **Total** | **$27.55** |
 
-Core's battery had a 30–40 day lead time, and Core ships an order only when every item is in, so it would have held up the rest. This one ships from Little Bird's Sydney warehouse. It's 52 × 34 × 6.2 mm, 1 mm longer and 0.2 mm thicker than Core's, which still fits: the battery's rim in the case script is 1 mm longer, and the chassis STL has been re-exported to match. Backup with Core's exact size: Altronics S4724, 1100 mAh, 51 × 34 × 6 mm, $21.95.
+Core's battery had a 30–40 day lead time, and Core ships an order only when every item is in, so it would have held up the rest. This one ships from Little Bird's Sydney warehouse. It's 52 × 34 × 6.2 mm, 1 mm longer and 0.2 mm thicker than Core's, and the case is modelled around it. Backup with Core's exact size: Altronics S4724, 1100 mAh, 51 × 34 × 6 mm, $21.95.
 
 Changed from the first list:
 
 - The **Pololu microSD board replaces the Makerverse**. The Makerverse's pins come already soldered and stand too tall for the 6.6 mm gap behind the screen; the Pololu's come loose, and the case was modelled around it.
-- **Four mending plates** replace one cut steel plate.
+- **Mending plates** replace one cut steel plate.
 - **Insulation tape** replaces Kapton.
 - Inserts, screws and foam come from **AliExpress**.
 
@@ -127,11 +133,11 @@ An even-bezel slab smaller than a Kindle Paperwhite in both directions, with nex
 
 ![Case concept: front, right side and bottom views of the 114 x 143 x 13.6 mm slab](images/case-concept.png)
 
-The drawing shows the first estimate. The Fusion model came out at **114 x 143 x 13.6 mm**: the panel's glass has a 9.9 mm border on the ribbon side and only 2.6 mm on the other, so the case grows to give both sides the wide border and keep the window centred. The spare strip on the right holds the button switches. The script, STLs and assembly notes are in `cad/` in the repo; nearly every size is one number in the script, so the case can be re-built once the real parts are measured.
+The drawing shows the first estimate. The Fusion model came out at **114 x 143 x 13.6 mm**: the panel's glass has a 9.9 mm border on the ribbon side and only 2.6 mm on the other, so the case grows to give both sides the wide border and keep the window centred. The spare strip on the right holds the button switches. The second version (24 December) has separate button caps, three steel plates and a new layout inside. The script, STLs and assembly notes are in `cad/` in the repo; nearly every size is one number in the script, so the case can be re-built once the real parts are measured.
 
 ## Inside the case
 
-Three printed parts held together by four M2 screws, 13.6 mm thick in total. From the screen backwards: the front shell (face, walls and buttons), 0.5 mm foam, the screen, the chassis (a 1.2 mm plate the screen lies on, with the electronics hanging off its back), then the back plate carrying the steel.
+Three main printed parts held together by four M2 screws, plus three small button caps, 13.6 mm thick in total. From the screen backwards: the front shell (face, walls and switch holders), 0.5 mm foam, the screen, the chassis (a 1.2 mm plate the screen lies on, with the electronics hanging off its back), then the back plate carrying the steel.
 
 ![Exploded side section of the case stack-up](images/case-stackup.png)
 
@@ -139,28 +145,28 @@ The screen is glass: stiff, but it cracks if it flexes. So it lies flat on the p
 
 ### Where each part sits
 
-Everything except the steel and the capacitor hangs off the back of the chassis, in low rims that stop it sliding. Positions are as you look at the screen.
+Everything except the steel and the antenna hangs off the back of the chassis, in low rims that stop it sliding. Positions are as you look at the screen.
 
 | Part | Where | Held by |
 | --- | --- | --- |
 | Screen | Face down in the front shell, ribbon out of its left edge | A locating ring in the front shell; the chassis presses it onto the foam |
-| Chassis | On the back of the screen | Four posts on the back plate press it down |
-| Battery | Top centre | A rim, open at the bottom for the leads |
-| Screen adapter (DESPI-C02) | Left of centre, beside where the ribbon wraps round | A rim with a gap for the ribbon |
+| Chassis | On the back of the screen | Its own legs, which reach the back plate and hold the glass up all over |
+| Battery | Top right | A rim, open at the bottom for the leads. The back plate is recessed behind it so it can swell with age |
+| Screen adapter (DESPI-C02) | Left, beside where the ribbon wraps round, logo side towards the back plate | A raised rim with a gap for the ribbon |
 | microSD board | Right of centre, lower half | A rim, card end facing down |
-| XIAO | Bottom centre, USB-C through the bottom wall, shield side towards the screen | The USB-C opening and an end stop; a post on the back plate presses it up through a foam pad |
-| 470 µF capacitor | Lying on its side, right of the XIAO | A cradle in the back plate |
-| Buttons | Two inside the right wall, one inside the top wall | Press-fit pockets, plunger facing the flexing tab in the wall |
-| Wi-Fi antenna sticker | Inside the top wall, left of the menu button | Its own adhesive |
-| Steel plates | A pocket in the back plate covering the middle and lower part of the case, under the adapter and microSD board | Insulation tape across the top |
+| XIAO | Bottom centre, USB-C through the bottom wall, metal can towards the back plate | Rails, corner guides and an end stop; a post on the back plate presses it down through a foam pad |
+| 470 µF capacitor | Lying on its side, right of the XIAO | Two low walls |
+| Buttons | Two inside the right wall, one inside the top wall | Loose caps in slots with the switches behind them; the back plate keeps both in |
+| Wi-Fi antenna | On the back plate, upper left, upright | Its own adhesive, in a shallow recess |
+| Steel plates | A pocket in the back plate covering the lower half of the case, under the adapter and microSD board | Insulation tape across the top |
 
 ![Where each part sits: the chassis from behind, and the inside of the back plate](images/case-layout.png)
 
-The top picture is the case lying face down with the back plate lifted off, so left and right are swapped. The bottom one is the back plate turned over beside it: the four mending plates sit in its pocket, under tape.
+The top picture is the case lying face down with the back plate lifted off, so left and right are swapped. The bottom one is the back plate turned over beside it: the three mending plates sit in its pocket, under tape.
 
 ### The steel
 
-The mending plates are only there for weight. They aren't structural, and their screw holes don't matter. The back plate has a 97 × 80 × 2 mm pocket on its inside face that takes exactly four of them side by side, flush with the surface. Drop them in, then lay two or three strips of insulation tape across them, overlapping the edge of the pocket. The tape stops the zinc-plated steel touching a wire or solder joint, and stops the plates rattling. The pocket covers the lower two-thirds of the case, so the steel stays about 45 mm from the Wi-Fi antenna.
+The mending plates are only there for weight. They aren't structural, and their screw holes don't matter. The back plate has a 97 × 60 × 2 mm pocket on its inside face that takes three of them side by side, flush with the surface. Drop them in, then lay strips of insulation tape across them side by side, overlapping the edge of the pocket. One layer only: the chassis legs leave room for one. The tape stops the zinc-plated steel touching a wire or solder joint, and stops the plates rattling. The pocket covers the lower half of the case and stops 15 mm short of the Wi-Fi antenna. A fourth plate would sit under the battery and leave it no room to swell, so keep it as a spare.
 
 ### Weight
 
@@ -168,13 +174,13 @@ The mending plates are only there for weight. They aren't structural, and their 
 | --- | --- |
 | Screen glass + adapter | about 32 g |
 | Battery | 23 g |
-| XIAO, microSD board, buttons, capacitor, resistors, wire | about 10 g |
-| Printed parts: front shell, chassis, back plate | about 90–95 g |
+| XIAO, microSD board, buttons, capacitor, resistors, wire, antenna | about 10 g |
+| Printed parts: front shell, chassis, back plate, caps | about 99 g |
 | Screws, inserts, foam, tape | about 5 g |
-| Four mending plates | about 116 g |
-| **Total** | **about 280 g with four plates, 250 g with three** |
+| Three mending plates | about 87 g |
+| **Total** | **about 255 g** |
 
-Four plates land right at the top of the 220–280 g target, three well inside it. Weigh it the first time it's together: if it feels too heavy, leave out the top plate and tape across the gap so the other three can't slide.
+That's inside the 220–280 g target. If it feels too heavy once it's together, leave out one plate and tape across the gap so the others can't slide.
 
 ## Wiring
 
@@ -196,26 +202,26 @@ Everything runs to the XIAO. The screen adapter and the microSD board share the 
 | D1 | 2 | Previous button |  |
 | D2 | 3 | Menu button |  |
 | Pad between D5 and D6 (back) | 10 | Battery divider midpoint | Optional; fine soldering |
-| BAT+ and BAT− pads (back) |  | Battery red and black | Check which wire is + with the multimeter first |
+| BAT+ and BAT− pads (back) |  | Battery red and black | Solder these before the board goes on the chassis. Check which wire is + with the multimeter first |
 
 - **Battery level.** BAT+ → 100 kΩ → midpoint → 100 kΩ → GND. Wire the midpoint to the pad between D5 and D6, and add a 100 nF from the midpoint to GND if your pack has a second one. The XIAO reads half the battery voltage (2.1 V when full). The divider draws about 21 µA all the time, which is already in the battery budget. If the pad is too fiddly, leave it off: the reader works, it just can't show battery %.
-- **Capacitors.** The 470 µF goes across 3V3 and GND (the leg by the stripe is negative) and lies in its cradle beside the XIAO. The 100 nF goes straight across the adapter's pins 1 and 2. Together they cover the current spikes when the screen refreshes or Wi-Fi transmits.
+- **Capacitors.** The 470 µF goes across 3V3 and GND (the leg by the stripe is negative) and lies between two low walls beside the XIAO. Bend its legs over and sleeve them in heat-shrink. The 100 nF goes straight across the adapter's pins 1 and 2. Together they cover the current spikes when the screen refreshes or Wi-Fi transmits.
 - **Buttons.** A 6 mm button has four legs in two joined pairs. Use two diagonally opposite legs: one to its XIAO pin, the other to GND.
 - **Adapter switch.** The DESPI-C02 has a small switch marked 0.47 and 3. Start on 0.47; if the picture looks faint or washed out, try 3. Good Display doesn't say which this panel wants.
 - **Wires.** Cut each about 15 mm longer than the straight distance between its two parts on the printed chassis, and run them flat against the chassis so the back plate can't pinch them.
 
 ## Putting it together
 
-1. **Print** the front shell face down, the chassis flat and the back plate outer face down (settings under Printing it in PETG). Print the USB-C slice and one button holder first to check the fit.
-2. **Inserts.** Set the station to about 230–240 °C, sit an M2 insert on the tip and let it sink slowly and straight into each corner boss of the front shell until flush. Let them cool.
-3. **Prepare the parts.** If the adapter came with header pins, clip them to about 1.5 mm (only 6.6 mm sits behind the screen) and set its switch to 0.47. Clip the button legs to about 2 mm. Cut the battery's plug off one wire at a time, never both together, so the cutters can't short it.
-4. **Solder** from the Wiring table, with the parts laid in their places on the printed chassis so the lengths come out right. Do the XIAO's back pads (battery and divider) first, while nothing else is attached. Flux every joint, and heat-shrink any joint that isn't on a board.
+1. **Print** the fit strip first, then one button cap and slices of the front shell round the buttons and the USB-C opening. When those fit, print the front shell face down, the chassis flat side down, the back plate outer face down and three button caps, flange down. No supports (settings under Printing it in PETG).
+2. **Inserts.** Try your inserts in the fit strip (2.8, 3.0, 3.2 and 3.4 mm holes, marked with one to four notches). If 3.2 mm isn't the best, change `insert_d` in the script before printing the front shell. Set the station to about 230–240 °C, sit an M2 insert on the tip and let it sink slowly and straight into each corner boss of the front shell until flush. Let them cool.
+3. **Prepare the parts.** Clip the adapter's header pins to about 3 mm past the edge of the board and set its switch to 0.47. Clip the button legs to about 2 mm. Cut the battery's plug off one wire at a time, never both together, so the cutters can't short it.
+4. **Solder** from the Wiring table, with the parts in their places on the printed chassis so the lengths come out right. Leave the three switches on wires long enough to reach their pockets. Do the XIAO's back pads (battery and divider) first, while nothing else is attached. Flux every joint, and heat-shrink any joint that isn't on a board.
 5. **Test before closing.** With the multimeter, check 3V3 isn't shorted to GND. Then plug in USB-C and run the bench test (Build order, phase 2): the screen draws, the buttons respond and the card reads.
-6. **Screen.** Stick strips of the 0.5 mm foam on the inside of the front shell's face, around the window but not over it. Lay the screen face down in its ring, ribbon towards the left edge.
-7. **Chassis.** Put the adapter in its rim, lay the chassis on the back of the screen, and fold the ribbon gently round the chassis' left edge (a curve, not a crease) into the adapter's connector. Close the latch.
-8. **Electronics.** Battery, microSD board and XIAO into their rims; the XIAO's USB-C goes into the bottom-wall opening, its far end against the stop. Buttons into their pockets, plunger facing the wall. Antenna sticker inside the top wall, left of the menu button.
-9. **Back plate.** Plates into the pocket, insulation tape across them, a square of foam tape on the XIAO post, capacitor into its cradle.
-10. **Close.** Fit the back plate (its lip goes inside the walls), check no wire is pinched, then four M2 × 6 screws, snug but not tight. Weigh it, then charge it overnight.
+6. **Screen.** Unplug the ribbon from the adapter first. Stick strips of the 0.5 mm foam on the inside of the front shell's face, around the window but not over it. Lay the screen face down in its ring, ribbon towards the left edge.
+7. **Chassis.** Lower the whole chassis, electronics and all, onto the back of the screen; the USB-C drops into its slot in the bottom wall. Fold the ribbon gently round the chassis' left edge (a curve, not a crease) into the adapter's connector and close the latch. It should go in without pulling; stop if it doesn't.
+8. **Buttons.** Drop a cap into each slot, flange inside the wall. Slide a switch in behind it, plunger towards the cap, its legs in the two grooves. Press each one: it should click and spring back.
+9. **Back plate.** Three plates into the pocket, one layer of insulation tape over them, a small square of foam tape on the XIAO post. Stick the antenna in its recess with the cable end at the bottom, and press its plug onto the XIAO.
+10. **Close.** Fit the back plate (its lip goes inside the walls), check no wire is pinched under a leg, then four M2 × 6 screws, snug but not tight. Weigh it, then charge it overnight.
 
 ## Printing it in PETG
 
@@ -230,7 +236,7 @@ One thing about heat: PETG holds its shape to about 70–80 °C, but a car dash 
 3. Temperature tower, 230–250 °C.
 4. Retraction tower.
 5. Flow cube (PETG often lands around 95–97 %).
-6. Test-fit coupons from the CAD: a screen-window corner, the button section and the USB-C cutout. Small prints before the full case.
+6. Test-fit coupons from the CAD: the fit strip, a screen-window corner, the button section and the USB-C cutout. Small prints before the full case.
 
 **Starting settings** (tune from here):
 
@@ -337,11 +343,11 @@ The menu holds font size, sync, chapters and settings. Settings is where the das
 
 The panel takes 1–3 weeks to arrive from China, so printer calibration and deploying Shelf happen while you wait. Each phase ends with a check before moving on.
 
-1. **Order and prep.** Everything is ordered (21 Dec): the Jaycar, Bunnings and AliExpress parts have arrived, and Pakronics, Core and Little Bird are on the way (see Parts list). Run the PETG calibration list. Deploy Shelf on the NAS using its README, including the news token.
+1. **Order and prep.** Everything but the antenna is ordered. The Jaycar, Bunnings, AliExpress and Little Bird parts have arrived, and Pakronics and Core are on the way (see Parts list). Run the PETG calibration list. Deploy Shelf on the NAS using its README, including the news token.
    - Check: a book uploaded from your phone appears in the library, and the first morning brief shows up on the News card.
 2. **Bench bring-up.** Solder the final wiring with the parts laid out on the printed chassis (see Wiring). No breadboard: the battery pads and trimmed pins are soldered directly. Get the panel showing a test pattern, then a full and a partial refresh. Read the battery level. Measure deep-sleep current with a multimeter in series with the battery.
    - Check: panel draws reliably, buttons wake the board, and we have real numbers for sleep current, weight and part sizes.
-3. **Case CAD in Fusion** Done and fitted to the exact parts on the list (2 Dec). When the parts arrive, measure them and we adjust the numbers. Print the USB-C slice and one button holder before the full parts.
+3. **Case CAD in Fusion** Second version done 24 Dec. When the last parts arrive, measure them and we adjust the numbers. Print the test pieces before the full parts.
    - Check: panel sits flat without pressure, buttons click cleanly, USB-C plugs in fully.
 4. **Firmware MVP.** Plain text from the SD card, page turns on the buttons, menu, sleep and wake.
    - Check: you can comfortably read a TXT book for an evening.
@@ -365,10 +371,11 @@ The panel takes 1–3 weeks to arrive from China, so printer calibration and dep
 | Slow 100 mA charging on the XIAO | About 12 hours for 1200 mAh, so charge overnight. A 500 mA charger board can be added later if it annoys you |
 | Writing the panel driver and EPUB engine takes longer than expected | The biggest time sinks. Phase 4 already gives you a working TXT reader, and the NAS can convert books to plain text in the meantime |
 | News task misses a day or writes a weak brief | Shelf shows the latest brief it has and lists sync errors on the News card. Tune the task's prompt |
-| Steel near the antenna weakens Wi-Fi | The antenna sticker sits inside the top wall; the steel stops about 45 mm below it |
+| Steel near the antenna weakens Wi-Fi | The antenna sits on the back plate, 15 mm above the steel and 23 mm from the battery. If the signal is weak, take out the top plate first |
 | The XIAO Plus's extra pins are tiny half-pads | Only one is used, for the battery level, and it's optional. Everything else is on the 11 standard pins. |
-| The 470 µF capacitor is wider than its 8.5 mm cradle | Measure it. If it's 10 mm across, there isn't room behind the screen; swap it for a 470 µF that's 8 mm across (about $1). |
-| Real parts differ from their listed sizes | Nearly every size is one number in build\_case.py. Measure the XIAO's USB-C height, the buttons, the battery and the capacitor, then re-run the script before printing. |
+| The tall parts on the adapter's underside don't clear the screen | Measure them: there is 1.8 mm for most and 3 mm for the coil, which has its own window in the chassis. `adapter_gap` changes it |
+| The ribbon doesn't reach the adapter | Dry-fit the panel, chassis and adapter before soldering. `adapter_x` moves the adapter closer |
+| Real parts differ from their listed sizes | Nearly every size is one number in build\_case.py. Measure the XIAO's USB-C height, the buttons, the adapter and the battery, then re-run the script before printing. |
 
 Answered so far:
 
@@ -376,8 +383,9 @@ Answered so far:
 - [x] Next page on the upper button, previous on the lower (still changeable in settings).
 - [x] Hardware: switched to the 5.76" Good Display panel with buttons, LilyGo not ordered.
 - [x] News: scheduled Claude task, topics engineering/tech/AI, JDM and cars, Australia and world.
-- [x] Weight: four Carinya 97 × 20 × 2 mm mending plates in a pocket in the back plate, under insulation tape.
+- [x] Weight: three Carinya 97 × 20 × 2 mm mending plates in a pocket in the back plate, under insulation tape.
 - [x] microSD board: Pololu 2597 instead of the Makerverse, whose pre-soldered pins are too tall.
+- [x] Buttons: separate printed caps instead of flex tabs.
 - [x] Jaycar and Bunnings parts bought 2 Dec. Flush cutters, heat-shrink and a heat gun you already have.
 
 ## Sources

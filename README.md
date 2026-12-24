@@ -41,7 +41,7 @@ open to the internet.
 | Folder | What | Status |
 | --- | --- | --- |
 | [`shelf/`](shelf/) | NAS service: upload page, conversion, library API, news, dashboard feed | Built and tested, not deployed yet |
-| [`cad/`](cad/) | Fusion script that builds the case, and its STLs | Modelled from datasheet sizes |
+| [`cad/`](cad/) | Fusion script that builds the case, and its STLs | Second version, not printed yet |
 | [`news-brief/`](news-brief/) | Format of the daily brief the scheduled task writes | Task paused until Shelf is running |
 | [`docs/`](docs/) | The [build plan](docs/build-plan.md): decisions, parts, wiring, build order | |
 | `firmware/` | Reader firmware (PlatformIO, Arduino-ESP32) | Not started, waiting on parts |
@@ -54,9 +54,9 @@ open to the internet.
 | DESPI-C02 adapter | Connects the panel's ribbon to the XIAO |
 | Seeed XIAO ESP32S3 Plus | 8 MB PSRAM, 16 MB flash, LiPo charger on board |
 | 1200 mAh LiPo, microSD breakout | Battery and book storage |
-| 3 tactile switches | Pressed by flex tabs printed into the case wall, so there are no loose caps |
-| 4 steel mending plates | Weight, in a pocket in the back plate |
-| PETG case, 114 x 143 x 13.6 mm | Three printed parts, M2 screws into heat-set inserts |
+| 3 tactile switches | Under separate printed caps that the back plate holds in |
+| 3 steel mending plates | Weight, in a pocket in the back plate |
+| PETG case, 114 x 143 x 13.6 mm | Three main printed parts and three button caps, M2 screws into heat-set inserts |
 
 The parts came to about AUD 160, plus AUD 25 postage and the hardware-store parts. The full list, wiring
 table and assembly steps are in the [build plan](docs/build-plan.md), and the case layout is in
@@ -98,10 +98,10 @@ small, predictable subset of HTML. The cost is that new books need the NAS runni
 Dropping both let me use the 5.76" panel: about 1.7 times the page area, with three buttons
 doing everything. Having no light suits the reason I'm building it, since I read with a lamp.
 
-**Steel in the back.** Kindles I've held feel light and fragile. Four zinc-plated steel mending
+**Steel in the back.** Kindles I've held feel light and fragile. Three zinc-plated steel mending
 plates from a hardware store sit in a pocket in the back plate, taped over so they can't short
-anything, and bring the reader to an estimated 280 g (250 g with three). The pocket keeps the
-steel about 45 mm from the Wi-Fi antenna in the top wall.
+anything, and bring the reader to an estimated 255 g. A fourth would have sat under the battery and
+left it no room to swell, so it stays out. The steel stops 15 mm short of the Wi-Fi antenna.
 
 ## Results
 
@@ -110,13 +110,14 @@ Nothing is assembled yet, so the numbers so far come from Shelf and the CAD mode
 - Project Gutenberg's illustrated *Pride and Prejudice*: 24.9 MB in, 8.0 MB out, 164 images
   converted.
 - 122 tests for Shelf, run by CI on every push along with a secret scan of the full history.
-- The case: three parts, about 96 g of PETG by the estimates in [cad/README.md](cad/README.md), all
-  printable without supports.
+- The case: about 99 g of PETG. Slicing the first version layer by layer showed its flex buttons
+  starting in mid-air, so the second has separate caps and prints without supports. Every part was
+  also moved along its assembly path in software to check that it goes in.
 
 ## Limitations and next steps
 
-- I'm waiting for the last parts to arrive. Then I'll measure them against the model's datasheet
-  sizes and print a test slice for the USB-C cutout before the full case.
+- I'm waiting for the last parts to arrive. Some sizes in the model come from datasheets, photos or
+  rough measurements, so I'll check them and print test pieces before the full case.
 - The firmware isn't started. I'll write it from scratch, panel driver included, with
   [AllanBinder/ereader](https://github.com/AllanBinder/ereader) (Apache-2.0) as a reference for
   this panel.

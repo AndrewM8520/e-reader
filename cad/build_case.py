@@ -7,9 +7,11 @@ Coordinates (mm): X across the front, Y up, Z thickness. The back of the case is
 screen face is z = T. "Left" and "right" are as you look at the screen.
 
 Components:
-  FrontShell  face + walls, screen window, screw bosses, button holders and flex buttons, USB-C opening
-  Chassis     plate behind the panel that holds the electronics (printed)
-  BackPlate   back cover with the steel pocket, screw holes and press posts (printed)
+  FrontShell  face + walls, screen window, screw bosses, switch holders, USB-C opening
+  Chassis     plate behind the panel that holds the electronics and its support legs (printed)
+  BackPlate   back cover with the steel pocket, battery recess, RESET/BOOT pinholes (printed)
+  ButtonCaps  three identical loose caps, held in by the back plate (printed)
+  FitStrip    test strip with four insert-hole sizes, printed first (not part of the reader)
   RefParts    the bought parts, for checking fit only (not printed)
 """
 
@@ -27,34 +29,47 @@ LAYOUT = dict(
     pan_border_far=2.63,     # right
     pan_border_bot=3.87, pan_border_top=3.86,
     aa_w=86.972, aa_h=117.668,
-    fpc_len=24.0,            # ribbon length beyond the glass
+    fpc_len=24.0, fpc_w=13.0,   # ribbon length beyond the glass, width at the plug (centred on the edge)
     win_margin=0.5,          # the window shows this much border round the active area
     bezel_side=13.0, bezel_top=12.0, bezel_bot=12.0,
     wall=2.4, face_t=1.2, foam_t=0.5, chassis_t=1.2,
     elec_h=6.6,              # space behind the chassis for the electronics (battery is 6.2)
     back_t=3.2, steel_t=2.0,
-    corner_r=6.0, front_chamfer=0.8, back_fillet=1.5,
+    corner_r=6.0, front_chamfer=0.8, back_chamfer=1.2,
     clear=0.3,               # print clearance round bought parts
-    # buttons (centres, mm from the bottom / left of the case)
-    btn_next_y_from_top=59.0, btn_prev_y_from_top=76.0, btn_menu_x=82.0,
-    sw=6.0, sw_depth=5.0,    # Adafruit 367 tactile switch: 6 x 6 body, 5.0 high to the top of the plunger
-    tab_len=13.0, slot=0.6, tab_t=1.4,
-    # XIAO ESP32S3 Plus: 21 x 17.8 PCB, USB-C on the short edge. Mounted shield-side towards the
-    # screen so its back (battery pads, extra pads, B2B connector) faces the back plate.
-    xiao_w=17.8, xiao_l=21.0, xiao_pcb=1.0, usb_w=8.94, usb_h=3.2, usb_l=7.35, xiao_shield=2.2,
-    xiao_foam=0.5,           # foam tape between the back plate's post and the XIAO
-    # bought parts' footprints (x0, y0) in case coordinates
-    batt=(52.0, 34.0, 6.2), batt_xy=(40.0, 79.5),       # Little Bird LB-00238 1200 mAh LiPo, leads at the bottom
+    # Page buttons: centres down from the top of the case; the menu button's x on the top edge.
+    # Adafruit 367 switch: 6 x 6 body 3.5 thick, 5.0 to the top of the plunger, legs 7.7 across
+    btn_next_y_from_top=58.0, btn_prev_y_from_top=76.0, btn_menu_x=82.0,
+    sw=6.0, sw_body=3.5, sw_depth=5.0, sw_legs=7.7, sw_leg_pitch=4.5,
+    cap_len=13.0, cap_flange=1.2, cap_flange_t=1.0, cap_proud=0.6, cap_skin=1.2,
+    cap_h=6.8, cap_play=0.25,   # cap_play: sliding clearance round a cap, each side
+    # XIAO ESP32S3 Plus: component side towards the back plate, so RESET, BOOT and the antenna
+    # socket can be reached; its back rests on two rails with room for the battery wires
+    xiao_w=17.8, xiao_l=21.0, xiao_pcb=1.0, usb_w=8.94, usb_h=3.2, usb_l=7.35, usb_out=1.5,
+    xiao_shield=2.2, xiao_rail=1.0, xiao_foam=0.5,
+    xiao_btn_y=1.63, xiao_reset_x=-5.7, xiao_boot_x=6.1,   # from the board's USB edge / centre line
+    xiao_bat_y=15.7,                                       # battery pads, from the USB edge
+    # bought parts' footprints, (x0, y0) in case coordinates
+    batt=(52.0, 34.0, 6.2), batt_xy=(62.0, 76.0),        # Little Bird LB-00238, leads at the bottom
+    batt_recess=1.2,         # extra depth in the back plate behind the battery, for swelling
     sd=(20.3, 17.8, 3.0), sd_xy=(70.0, 30.0),            # Pololu 2597 microSD breakout, card end down
-    adapter=(41.0, 22.0, 1.6), adapter_xy=(19.0, 55.0),  # DESPI-C02 (header pins trimmed short)
-    steel=(97.0, 20.0, 2.0), steel_n=4, steel_y0=14.0,   # Carinya 97x20x2 mending plates, side by side
-    # 470 uF electrolytic (Jaycar RE6194) lying on its side in a pocket in the back plate, beside the XIAO
-    cap_d=8.5, cap_l=13.0, cap_xy=(70.0, 8.4),           # x0 of the body, y of its axis
+    # DESPI-C02, logo side towards the back plate, ribbon socket on its left edge. y comes from the
+    # ribbon. The parts on its underside need adapter_gap; the coil is taller and gets a window
+    adapter=(41.0, 22.0, 1.6), adapter_x=13.0, adapter_gap=1.8, adapter_coil=(25.0, 0.5, 33.0, 7.0),
+    steel=(97.0, 20.0, 2.0), steel_n=3, steel_y0=14.0,   # Carinya 97x20x2 mending plates
+    # 470 uF electrolytic (Jaycar RE6194) lying on the chassis, clearing into the back plate
+    cap_d=8.0, cap_l=12.0, cap_xy=(70.0, 8.4),           # x0 of the body, y of its axis
     cap_floor=1.0,           # back plate skin left under the capacitor
+    antenna=(40.0, 8.0), antenna_xy=(31.0, 89.0),        # Adafruit 2308, upright in a shallow recess
+    # legs from the chassis down to the back plate, so the glass is held up all over
+    legs=[(14, 9), (36, 9), (98, 9), (12, 36), (36, 34), (100, 36), (36, 49), (60, 49), (98, 58),
+          (80, 62), (12, 93), (12, 128), (51, 96), (51, 128), (100.4, 100), (100.4, 128)],
+    insert_d=3.2, insert_depth=5.0,
 )
 
 APPEAR_CASE = (0, 128, 128)      # teal PETG
 APPEAR_CHASSIS = (40, 150, 150)
+APPEAR_CAPS = (235, 235, 230)
 
 app = adsk.core.Application.get()
 des = adsk.fusion.Design.cast(app.activeProduct)
@@ -64,7 +79,7 @@ P3 = adsk.core.Point3D
 NEW = adsk.fusion.FeatureOperations.NewBodyFeatureOperation
 JOIN = adsk.fusion.FeatureOperations.JoinFeatureOperation
 CUT = adsk.fusion.FeatureOperations.CutFeatureOperation
-MADE = ["FrontShell", "Chassis", "BackPlate", "RefParts"]
+MADE = ["FrontShell", "Chassis", "BackPlate", "ButtonCaps", "FitStrip", "RefParts"]
 
 
 def cm(v):
@@ -91,22 +106,26 @@ def derive(L):
     L["in_x0"], L["in_y0"] = L["wall"], L["wall"]
     L["in_x1"], L["in_y1"] = L["W"] - L["wall"], L["H"] - L["wall"]
     L["in_r"] = L["corner_r"] - L["wall"]
-    L["z_mid"] = (L["z_back_in"] + L["z_face_in"]) / 2          # switch centre height
     L["btn_next_y"] = L["H"] - L["btn_next_y_from_top"]
     L["btn_prev_y"] = L["H"] - L["btn_prev_y_from_top"]
-    L["fpc_y0"], L["fpc_y1"] = 51.0, 81.0                        # where the ribbon wraps the edge
+    # the caps' slots are open at the back plate's seam, which puts the caps mid-thickness
+    L["cap_z0"] = L["z_back_in"] + 0.2
+    L["cap_z1"] = L["cap_z0"] + L["cap_h"]
+    L["z_btn"] = (L["cap_z0"] + L["cap_z1"]) / 2
+    L["fpc_y"] = (L["pan_y0"] + L["pan_y0"] + L["pan_h"]) / 2    # ribbon centre
+    L["fpc_y0"], L["fpc_y1"] = L["fpc_y"] - 16.0, L["fpc_y"] + 16.0
+    L["adapter_xy"] = (L["adapter_x"], L["fpc_y"] - L["adapter"][1] / 2)
     L["boss_r"], L["boss_in"] = 3.0, 5.0
     b = L["boss_in"]
     L["bosses"] = [(b, b), (L["W"] - b, b), (b, L["H"] - b), (L["W"] - b, L["H"] - b)]
     L["xiao_x0"] = L["W"] / 2 - L["xiao_w"] / 2                 # USB-C centred on the bottom edge
     L["xiao_y0"] = L["in_y0"] + 0.1
-    # flipped XIAO: the USB-C shell touches the chassis, the PCB hangs below it
-    L["xiao_top"] = L["z_ch0"] - L["usb_h"]                     # PCB component-side face
-    L["xiao_back"] = L["xiao_top"] - L["xiao_pcb"]               # PCB back face (battery pads)
-    L["usb_zc"] = L["z_ch0"] - L["usb_h"] / 2
+    L["xiao_back"] = L["z_ch0"] - L["xiao_rail"]                 # board face towards the screen
+    L["xiao_top"] = L["xiao_back"] - L["xiao_pcb"]               # component face, towards the back
+    L["usb_zc"] = L["xiao_top"] - L["usb_h"] / 2
     L["ch_x0"], L["ch_y0"] = L["in_x0"] + L["clear"], L["in_y0"] + L["clear"]
     L["ch_x1"] = L["pan_x1"] + 0.2                              # stops short of the right button holders
-    L["ch_y1"] = L["pan_y1"] + 0.3                              # stops short of the menu holder
+    L["ch_y1"] = L["pan_y1"] + 0.1                              # stops short of the menu holder
     return L
 
 
@@ -259,7 +278,7 @@ def build_front(L):
     extrude(c, sk, L["z_pan0"], zfi, JOIN, bodies=B, pick=smallest)
     # gap where the ribbon leaves the glass, and a thinner wall so it can fold round the edge
     box(c, "RibbonGap", L["in_x0"] - 0.01, L["fpc_y0"], L["z_pan0"], L["pan_x0"], L["fpc_y1"], zfi, CUT, B)
-    box(c, "RibbonWallRelief", L["in_x0"] - 0.8, L["fpc_y0"], L["z_ch0"] - 1.0, L["in_x0"] + 0.01, L["fpc_y1"],
+    box(c, "RibbonWallRelief", L["in_x0"] - 0.8, L["fpc_y0"], zs - 0.01, L["in_x0"] + 0.01, L["fpc_y1"],
         zfi, CUT, B)
 
     # screw bosses + M2 insert holes
@@ -270,41 +289,22 @@ def build_front(L):
     extrude(c, sk, zs, zfi, JOIN, bodies=B)
     sk = sketch(c, "InsertHoles")
     for x, y in L["bosses"]:
-        circle(sk, x, y, 1.6)
+        circle(sk, x, y, L["insert_d"] / 2)
     done(sk)
-    extrude(c, sk, zs - 0.01, zs + 5.0, CUT, bodies=B)
+    extrude(c, sk, zs - 0.01, zs + L["insert_depth"], CUT, bodies=B)
 
-    # ---- page buttons on the right edge: switch holders + flex tabs cut into the wall
-    sw, sd, zm = L["sw"], L["sw_depth"], L["z_mid"]
-    z_hold0 = zs + 1.2                                  # clear of the back plate's locating lip
-    act_x = L["in_x1"] - 0.2                            # switch actuator face
-    for name, yc, hinge_top in [("Next", L["btn_next_y"], True), ("Prev", L["btn_prev_y"], False)]:
-        box(c, f"Holder{name}", act_x - sd - 2.9, yc - sw / 2 - 1.2, z_hold0, L["in_x1"] - 0.4,
-            yc + sw / 2 + 1.2, zfi, JOIN, B)
-        box(c, f"Pocket{name}", act_x - sd - 0.15, yc - sw / 2 - 0.15, z_hold0 - 0.01, L["in_x1"] - 0.39,
-            yc + sw / 2 + 0.15, zm + sw / 2 + 0.15, CUT, B)
-        box(c, f"PinWindow{name}", act_x - sd - 3.0, yc - 2.5, zm - 2.5, act_x - sd, yc + 2.5, zm + 2.5, CUT, B)
-        flex_tab(c, B, L, "x", yc, hinge_top, name)
-    # ---- menu button on the top edge
-    xc = L["btn_menu_x"]
-    act_y = L["in_y1"] - 0.2
-    # full-depth back wall below the chassis; above it only the strip beyond the panel's top edge
-    # (top part first: it hangs from the face, so the lower part joins onto it)
-    box(c, "HolderMenuTop", xc - sw / 2 - 1.2, L["pan_y1"] + 0.35, L["z_ch0"] - 0.4, xc + sw / 2 + 1.2,
-        L["in_y1"] - 0.4, zfi, JOIN, B)
-    box(c, "HolderMenu", xc - sw / 2 - 1.2, act_y - sd - 2.4, z_hold0, xc + sw / 2 + 1.2, L["in_y1"] - 0.4,
-        L["z_ch0"] - 0.2, JOIN, B)
-    box(c, "PocketMenu", xc - sw / 2 - 0.15, act_y - sd - 0.15, z_hold0 - 0.01, xc + sw / 2 + 0.15,
-        L["in_y1"] - 0.39, zm + sw / 2 + 0.15, CUT, B)
-    box(c, "PinWindowMenu", xc - 2.5, act_y - sd - 2.5, zm - 2.5, xc + 2.5, act_y - sd, zm + 2.5, CUT, B)
-    flex_tab(c, B, L, "y", xc, True, "Menu")
+    # ---- switch holders and cap slots, all open towards the back plate so nothing prints in mid-air
+    for name, edge, centre in buttons(L):
+        switch_holder(c, B, L, name, edge, centre)
 
-    # ---- USB-C opening in the bottom wall, centred on the XIAO's connector
+    # ---- USB-C opening in the bottom wall, centred on the XIAO's connector. It is open at the back
+    # plate's seam so the chassis drops in with the XIAO already on it; a tongue on the plate closes it
     xc, zc = L["W"] / 2, L["usb_zc"]
     sk = sketch(c, "USBC", c.xZConstructionPlane)
     rrect(sk, xc - 4.8, zc - 1.9, xc + 4.8, zc + 1.9, 1.85, plane="xz")
     done(sk)
     extrude(c, sk, -0.1, L["wall"] + 0.1, CUT, bodies=B, axis="y")
+    box(c, "USBCSlot", xc - 4.8, -0.1, zs - 0.02, xc + 4.8, L["wall"] + 0.1, zc, CUT, B)
     sk = sketch(c, "USBCPlugRecess", c.xZConstructionPlane)
     rrect(sk, xc - 6.4, zc - 3.5, xc + 6.4, zc + 3.5, 3.4, plane="xz")
     done(sk)
@@ -321,34 +321,88 @@ def build_front(L):
     return occ, body
 
 
-def flex_tab(c, B, L, wall_axis, centre, hinge_far_end, name):
-    """Cantilever button cut into a side wall (wall_axis 'x' = right wall, 'y' = top wall)."""
-    zm, half = L["z_mid"], L["sw"] / 2
-    z0, z1 = zm - half, zm + half
-    s, n, tt = L["slot"], L["tab_len"], L["tab_t"]
-    a0, a1 = centre - n / 2, centre + n / 2
-    # U-shaped slot: two long slots along the tab + one across the free end.
-    # hinge_far_end=True keeps the high-coordinate end attached (free end at a0).
-    lo, hi = (a0 - s, a1) if hinge_far_end else (a0, a1 + s)
-    end0, end1 = (a0 - s, a0) if hinge_far_end else (a1, a1 + s)
-    if wall_axis == "x":
-        w0, w1 = L["in_x1"] - 0.05, L["W"] + 0.05
-        box(c, f"Slot{name}A", w0, lo, z0 - s, w1, hi, z0, CUT, B)
-        box(c, f"Slot{name}B", w0, lo, z1, w1, hi, z1 + s, CUT, B)
-        box(c, f"Slot{name}End", w0, end0, z0 - s, w1, end1, z1 + s, CUT, B)
-        box(c, f"Thin{name}", L["in_x1"] - 0.05, a0, z0, L["W"] - tt, a1, z1, CUT, B)
-        box(c, f"Nub{name}", L["in_x1"] - 0.1, centre - 1.5, zm - 1.5, L["W"] - tt + 0.01, centre + 1.5,
-            zm + 1.5, JOIN, B)
-        box(c, f"Pad{name}", L["W"] - 0.01, a0 + 1.0, z0 + 1.0, L["W"] + 0.5, a1 - 1.0, z1 - 1.0, JOIN, B)
-    else:
-        w0, w1 = L["in_y1"] - 0.05, L["H"] + 0.05
-        box(c, f"Slot{name}A", lo, w0, z0 - s, hi, w1, z0, CUT, B)
-        box(c, f"Slot{name}B", lo, w0, z1, hi, w1, z1 + s, CUT, B)
-        box(c, f"Slot{name}End", end0, w0, z0 - s, end1, w1, z1 + s, CUT, B)
-        box(c, f"Thin{name}", a0, L["in_y1"] - 0.05, z0, a1, L["H"] - tt, z1, CUT, B)
-        box(c, f"Nub{name}", centre - 1.5, L["in_y1"] - 0.1, zm - 1.5, centre + 1.5, L["H"] - tt + 0.01,
-            zm + 1.5, JOIN, B)
-        box(c, f"Pad{name}", a0 + 1.0, L["H"] - 0.01, z0 + 1.0, a1 - 1.0, L["H"] + 0.5, z1 - 1.0, JOIN, B)
+def buttons(L):
+    return [("Next", "right", L["btn_next_y"]), ("Prev", "right", L["btn_prev_y"]),
+            ("Menu", "top", L["btn_menu_x"])]
+
+
+def edge_box(c, L, name, edge, centre, d0, d1, a0, a1, z0, z1, op, bodies=None, body_name=None):
+    """box() in button terms: d = distance in from the case's outer face, a = along the edge."""
+    if edge == "right":
+        return box(c, name, L["W"] - d1, centre + a0, z0, L["W"] - d0, centre + a1, z1, op, bodies, body_name)
+    return box(c, name, centre + a0, L["H"] - d1, z0, centre + a1, L["H"] - d0, z1, op, bodies, body_name)
+
+
+def button_depths(L):
+    """Distances in from the outer face: cap flange front/back, plunger tip, switch back."""
+    front = L["cap_skin"] + 0.05
+    back = front + L["cap_flange_t"]
+    tip = back + 0.15
+    return front, back, tip, tip + L["sw_depth"]
+
+
+def switch_holder(c, B, L, name, edge, centre):
+    """Block hanging from the face that takes a switch from the back, and the slots for its cap."""
+    zs, zfi, zm = L["z_back_in"], L["z_face_in"], L["z_btn"]
+    _, _, tip, sw_back = button_depths(L)
+    half, play, below = L["sw"] / 2, L["cap_play"], zs - 0.02
+    leg = L["sw_legs"] / 2 + 0.3
+    wide = leg + 1.75
+    # as deep as it can be without reaching over the panel, so the glass still drops straight in
+    deep = (L["W"] - L["pan_x1"] - 0.45) if edge == "right" else (L["H"] - L["pan_y1"] - 0.37)
+    front = tip + (L["sw_depth"] - L["sw_body"]) - 0.3
+    edge_box(c, L, f"Holder{name}", edge, centre, front, deep, -wide, wide, zs + 0.5, zfi, JOIN, B)
+    edge_box(c, L, f"Pocket{name}", edge, centre, front - 0.1, sw_back + 0.1, -half - 0.12, half + 0.12,
+             below, zm + half + 0.15, CUT, B)
+    for i, sign in enumerate((-1, 1)):                      # the legs slide down these with the switch
+        a = sorted((sign * (half - 0.35), sign * leg))
+        edge_box(c, L, f"Legs{name}{i}", edge, centre, sw_back - 2.0, deep + 0.1, a[0], a[1], below,
+                 zm + L["sw_leg_pitch"] / 2 + 0.6, CUT, B)
+    n = L["cap_len"] / 2
+    ztop = L["cap_z1"] + play
+    edge_box(c, L, f"CapSlot{name}", edge, centre, -0.1, L["wall"] + 0.1, -n - play, n + play, below, ztop, CUT, B)
+    f = n + L["cap_flange"] + play
+    edge_box(c, L, f"FlangeSlot{name}", edge, centre, L["cap_skin"], front - 0.1, -f, f, below, ztop, CUT, B)
+
+
+def build_caps(L):
+    occ = new_comp("ButtonCaps")
+    c = occ.component
+    front, back, _, _ = button_depths(L)
+    n = L["cap_len"] / 2
+    out = []
+    for name, edge, centre in buttons(L):
+        f = edge_box(c, L, f"Flange{name}", edge, centre, front, back, -n - L["cap_flange"], n + L["cap_flange"],
+                     L["cap_z0"], L["cap_z1"], NEW, body_name=f"Cap{name}")
+        body = f.bodies.item(0)
+        edge_box(c, L, f"Nose{name}", edge, centre, -L["cap_proud"], front + 0.01, -n, n, L["cap_z0"], L["cap_z1"],
+                 JOIN, [body])
+        axis, at = ("x", L["W"]) if edge == "right" else ("y", L["H"])
+        edges = edges_on_plane(body, axis, cm(at + L["cap_proud"]))
+        ci = c.features.chamferFeatures.createInput2()
+        ci.chamferEdgeSets.addEqualDistanceChamferEdgeSet(edges, VI.createByReal(cm(0.4)), True)
+        c.features.chamferFeatures.add(ci)
+        appearance(body, APPEAR_CAPS, "Button caps")
+        out.append(body)
+    return occ, out
+
+
+def build_fit_strip(L):
+    """Four insert holes, 2.8 / 3.0 / 3.2 / 3.4 mm (one to four notches), to try the real inserts in."""
+    occ = new_comp("FitStrip")
+    c = occ.component
+    y0 = -25.0
+    body = box(c, "Strip", 0, y0, 0, 44, y0 + 10, 7, NEW, body_name="FitStrip").bodies.item(0)
+    for i, d in enumerate((2.8, 3.0, 3.2, 3.4)):
+        x = 6.5 + i * 10.5
+        sk = sketch(c, f"Hole{i + 1}")
+        circle(sk, x, y0 + 5, d / 2)
+        done(sk)
+        extrude(c, sk, 7 - L["insert_depth"], 7.01, CUT, bodies=[body])
+        for k in range(i + 1):
+            nx = x - i * 1.0 + k * 2.0
+            box(c, f"Notch{i + 1}{k}", nx - 0.5, y0 - 0.1, -0.1, nx + 0.5, y0 + 0.8, 7.1, CUT, [body])
+    return occ, body
 
 
 def build_chassis(L):
@@ -379,17 +433,58 @@ def build_chassis(L):
             box(c, name + "Open", x0 - cl - t - 0.1, y0 - cl - t - 0.1, z0 - depth - 0.1,
                 x0 + w + cl + t + 0.1, y0 + 2.0, z0, CUT, B)
         if open_side == "left":   # where the panel ribbon plugs into the adapter
-            box(c, name + "Open", x0 - cl - t - 0.1, y0 + 3.0, z0 - depth - 0.1,
-                x0 - cl + 0.01, y0 + h - 3.0, z0, CUT, B)
+            box(c, name + "Open", x0 - cl - t - 0.1, y0 + 2.0, z0 - depth - 0.1,
+                x0 - cl + 0.01, y0 + h - 2.0, z0, CUT, B)
     bw, bh, _ = L["batt"]
     rim("BatteryRim", L["batt_xy"][0], L["batt_xy"][1], bh, bw, 2.5, open_side="bottom")   # leads exit here
     rim("SDRim", L["sd_xy"][0], L["sd_xy"][1], L["sd"][0], L["sd"][1], 1.5, open_side="bottom")  # card end
-    rim("AdapterRim", L["adapter_xy"][0], L["adapter_xy"][1], L["adapter"][0], L["adapter"][1], 1.5, open_side="left")
-    # XIAO: the USB-C sits in the bottom wall; a bar across the far end stops it sliding up. The long
-    # edges stay open so the soldered wires on its pins have room.
-    xx0, xx1 = L["xiao_x0"], L["xiao_x0"] + L["xiao_w"]
-    yend = L["xiao_y0"] + L["xiao_l"] + 0.3
-    box(c, "XiaoEndStop", xx0 + 1.5, yend, L["xiao_back"] - 0.3, xx1 - 1.5, yend + 1.2, z0 + 0.01, JOIN, B)
+    # adapter: stands on a strip at each end so the parts on its underside clear the chassis
+    ax, ay = L["adapter_xy"]
+    aw, ah, _ = L["adapter"]
+    gap = L["adapter_gap"]
+    rim("AdapterRim", ax, ay, aw, ah, gap + 1.0, open_side="left")
+    box(c, "AdapterStripL", ax - 0.4, ay - 0.4, z0 - gap, ax + 6.0, ay + ah + 0.4, z0 + 0.01, JOIN, B)
+    box(c, "AdapterStripR", ax + aw - 1.6, ay - 0.4, z0 - gap, ax + aw + 0.4, ay + ah + 0.4, z0 + 0.01, JOIN, B)
+    kx0, ky0, kx1, ky1 = L["adapter_coil"]
+    box(c, "CoilWindow", ax + kx0, ay + ky0, z0 - 0.01, ax + kx1, ay + ky1, z1 + 0.01, CUT, B)
+    # XIAO: two rails under the board, guides at its corners, a stop that takes the push of a USB plug
+    xx0, xx1, yy0 = L["xiao_x0"], L["xiao_x0"] + L["xiao_w"], L["xiao_y0"]
+    xc, yend = L["W"] / 2, yy0 + L["xiao_l"] + 0.4
+    for i, x in enumerate((xc - 5.0, xc + 5.0)):
+        box(c, f"XiaoRail{i}", x - 0.8, yy0 + 0.6, L["xiao_back"], x + 0.8, yend - 0.6, z0 + 0.01, JOIN, B)
+    box(c, "BatteryWireWindow", xc - 3.6, yy0 + L["xiao_bat_y"] - 3.0, z0 - 0.01, xc + 3.6,
+        yy0 + L["xiao_bat_y"] + 3.0, z1 + 0.01, CUT, B)
+    zg = L["xiao_top"] - 0.2
+    for i, (x, y, y2) in enumerate([(xx0 - 1.85, yy0 + 0.4, yy0 + 2.1), (xx1 + 0.25, yy0 + 0.4, yy0 + 2.1),
+                                    (xx0 - 1.85, yend - 1.6, yend + 3.0), (xx1 + 0.25, yend - 1.6, yend + 3.0)]):
+        box(c, f"XiaoGuide{i}", x, y, zg, x + 1.6, y2, z0 + 0.01, JOIN, B)
+    box(c, "XiaoStop", xc - 7.0, yend, zg, xc + 7.0, yend + 3.0, z0 + 0.01, JOIN, B)
+    # capacitor: two low walls to lie between
+    cx0, cy = L["cap_xy"]
+    r = L["cap_d"] / 2 + 0.2
+    for i, y in enumerate((cy - r - 1.2, cy + r)):
+        box(c, f"CapWall{i}", cx0, y, z0 - 3.0, cx0 + L["cap_l"], y + 1.2, z0 + 0.01, JOIN, B)
+    # legs to the back plate: shorter over the steel, where the insulation tape adds height
+    zb = L["z_back_in"]
+    sy0, sy1 = L["steel_y0"], L["steel_y0"] + L["steel_n"] * L["steel"][1]
+    for where, short in (("Steel", 0.35), ("Plate", 0.1)):
+        sk = sketch(c, f"Legs{where}")
+        for x, y in L["legs"]:
+            if (sy0 - 2 < y < sy1 + 2) == (where == "Steel"):
+                circle(sk, x, y, 1.9)
+        done(sk)
+        extrude(c, sk, zb + short, z0 + 0.01, JOIN, bodies=B)
+    # notches so the chassis slides in past the menu switch's legs
+    for i, sign in enumerate((-1, 1)):
+        a = sorted((L["btn_menu_x"] + sign * 2.65, L["btn_menu_x"] + sign * 4.4))
+        box(c, f"MenuLegNotch{i}", a[0], L["ch_y1"] - 2.5, z0 - 0.01, a[1], L["ch_y1"] + 0.1, z1 + 0.01, CUT, B)
+    # brace behind the menu switch, whose own back wall is thin
+    _, _, _, sw_back = button_depths(L)
+    mx = L["btn_menu_x"]
+    box(c, "MenuBrace", mx - 2.4, L["ch_y1"] - 2.6, L["cap_z0"] + 0.4, mx + 2.4, L["ch_y1"], z0 + 0.01, JOIN, B)
+    # stiffening rib, with a gap for the wires to the XIAO
+    box(c, "RibL", 8.0, 53.2, z0 - 2.0, 44.0, 54.8, z0 + 0.01, JOIN, B)
+    box(c, "RibR", 66.0, 53.2, z0 - 2.0, 101.0, 54.8, z0 + 0.01, JOIN, B)
     appearance(body, APPEAR_CHASSIS, "Teal PETG light")
     return occ, body
 
@@ -416,30 +511,49 @@ def build_back(L):
         circle(sk, x, y, L["boss_r"] + 0.4)
     done(sk)
     extrude(c, sk, zb - 0.01, zb + 1.01, CUT, bodies=B)
-    # pocket for the steel plates (left 1.2 mm skin behind them)
+    # no lip where the switches and caps come through, nor where the ribbon turns the corner
+    for name, edge, centre in buttons(L):
+        edge_box(c, L, f"LipGap{name}", edge, centre, L["wall"], L["wall"] + 1.6, -8.4, 8.4, zb, zb + 1.01, CUT, B)
+    box(c, "LipGapRibbon", L["in_x0"], L["fpc_y0"], zb, L["in_x0"] + 1.6, L["fpc_y1"], zb + 1.01, CUT, B)
+    box(c, "LipGapUSB", W / 2 - 10.5, L["in_y0"], zb, W / 2 + 10.5, L["in_y0"] + 1.6, zb + 1.01, CUT, B)
+    # pocket for the steel plates (leaves a 1.2 mm skin behind them)
     sx, sy, st = L["steel"]
     n = L["steel_n"]
     x0 = (W - sx) / 2 - 0.1
     box(c, "SteelPocket", x0, L["steel_y0"] - 0.1, zb - st, x0 + sx + 0.2, L["steel_y0"] + n * sy + 0.1, zb + 0.01,
         CUT, B)
-    # posts that press the chassis against the panel. Fixed positions, not from LAYOUT: move them
-    # by hand if the outline changes
-    sk = sketch(c, "PressPosts")
-    for x, y in [(14, 9), (98, 9), (12, 120), (98, 120)]:
-        circle(sk, x, y, 2.0)
-    done(sk)
-    extrude(c, sk, zb, L["z_ch0"] - 0.1, JOIN, bodies=B)
-    # post that holds the XIAO up against the chassis (through a square of foam tape). y = 10 is fixed;
-    # XiaoFoam in build_refs assumes the same spot
+    # recess behind the battery so it can swell with age
+    bw, bh, _ = L["batt"]
+    bx, by = L["batt_xy"]
+    box(c, "BatteryRecess", bx - 1.0, by - 1.0, zb - L["batt_recess"], bx + bh + 1.0, by + bw + 1.0, zb + 0.01, CUT, B)
+    # shallow recess that shows where the antenna sticks
+    al, aw = L["antenna"]
+    ax, ay = L["antenna_xy"]
+    box(c, "AntennaRecess", ax - 0.5, ay - 0.5, zb - 0.3, ax + aw + 0.5, ay + al + 0.5, zb + 0.01, CUT, B)
+    # post that presses the XIAO onto its rails, through a square of foam tape on its metal can
     sk = sketch(c, "XiaoPost")
-    circle(sk, W / 2, 10.0, 2.5)
+    circle(sk, W / 2, 11.4, 2.3)
     done(sk)
-    extrude(c, sk, zb, L["xiao_back"] - L["xiao_foam"], JOIN, bodies=B)
-    # cradle for the 470 uF capacitor, lying on its side beside the XIAO
+    extrude(c, sk, zb, L["xiao_top"] - L["xiao_shield"] - L["xiao_foam"], JOIN, bodies=B)
+    # paperclip holes over the XIAO's RESET (left, seen from the front) and BOOT buttons
+    sk = sketch(c, "ResetBoot")
+    for dx in (L["xiao_reset_x"], L["xiao_boot_x"]):
+        circle(sk, W / 2 + dx, L["xiao_y0"] + L["xiao_btn_y"], 0.9)
+    done(sk)
+    extrude(c, sk, -0.01, zb + 1.01, CUT, bodies=B)
+    # stubs that keep the switches from sliding out of their pockets
+    _, _, _, sw_back = button_depths(L)
+    for name, edge, centre in buttons(L):
+        edge_box(c, L, f"SwitchStub{name}", edge, centre, sw_back - 3.0, sw_back - 0.6, -2.2, 2.2, zb - 0.01,
+                 L["z_btn"] - L["sw"] / 2 - 0.1, JOIN, B)
+    # clearance for the 470 uF capacitor
     cx0, cy = L["cap_xy"]
     r = L["cap_d"] / 2
-    box(c, "CapPocket", cx0 - 0.5, cy - r - 0.2, L["cap_floor"], cx0 + L["cap_l"] + 2.5, cy + r + 0.2, zb + 0.01,
+    box(c, "CapPocket", cx0 - 1.0, cy - r - 0.45, L["cap_floor"], cx0 + L["cap_l"] + 3.5, cy + r + 0.45, zb + 0.01,
         CUT, B)
+    # tongue that closes the USB-C slot behind the connector
+    box(c, "USBCTongue", W / 2 - 4.6, L["wall"] - 0.75, zb - 0.01, W / 2 + 4.6, L["wall"] + 1.0,
+        L["usb_zc"] - 1.9, JOIN, B)
     # USB-C plug recess continues into the back plate if it reaches below the front shell
     zc = L["usb_zc"]
     if zc - 3.5 < zb:
@@ -447,17 +561,18 @@ def build_back(L):
         rrect(sk, W / 2 - 6.4, zc - 3.5, W / 2 + 6.4, zc + 3.5, 3.4, plane="xz")
         done(sk)
         extrude(c, sk, -0.1, L["wall"] - 0.8, CUT, bodies=B, axis="y")
-    # M2 screws: counterbore from the back
-    sk = sketch(c, "ScrewHoles")
-    for x, y in L["bosses"]:
-        circle(sk, x, y, 1.2)
-    done(sk)
-    extrude(c, sk, -0.01, zb + 1.01, CUT, bodies=B)
+    # M2 screws: counterbore from the back. A 0.2 mm skin is left across each hole so the counterbore's
+    # ceiling prints as a bridge; the screw pushes through it
     sk = sketch(c, "ScrewCounterbores")
     for x, y in L["bosses"]:
         circle(sk, x, y, 2.1)
     done(sk)
     extrude(c, sk, -0.01, 1.4, CUT, bodies=B)
+    sk = sketch(c, "ScrewHoles")
+    for x, y in L["bosses"]:
+        circle(sk, x, y, 1.2)
+    done(sk)
+    extrude(c, sk, 1.6, zb + 1.01, CUT, bodies=B)
     appearance(body, APPEAR_CASE, "Teal PETG")
     return occ, body, outer_loop_edges(body, "z", 0.0)
 
@@ -492,42 +607,72 @@ def build_refs(L):
     part("Panel", L["pan_x0"], L["pan_y0"], L["z_pan0"], L["pan_x1"], L["pan_y1"], L["z_pan1"])
     part("PanelActiveArea", L["aa_x0"], L["aa_y0"], L["z_pan1"], L["aa_x0"] + L["aa_w"], L["aa_y0"] + L["aa_h"],
          L["z_pan1"] + 0.02)
-    fy0, fy1 = L["fpc_y0"] + 3, L["fpc_y1"] - 3
-    part("RibbonFold", L["in_x0"] - 0.6, fy0, L["z_ch0"] - 0.2, L["pan_x0"] - 0.1, fy1, L["z_pan1"])
+    # ribbon: leaves the glass, turns down past the chassis, turns back into the adapter's socket
+    fy, fw = L["fpc_y"], L["fpc_w"] / 2
     ax, ay = L["adapter_xy"]
-    part("RibbonOnChassis", L["pan_x0"] - 0.1, ay + 4, L["z_ch0"] - 0.2, ax + 4, ay + L["adapter"][1] - 4, L["z_ch0"])
-    part("AdapterDESPI", ax, ay, L["z_ch0"] - L["adapter"][2] - 0.2, ax + L["adapter"][0], ay + L["adapter"][1],
-         L["z_ch0"] - 0.2)
-    xx, xy = L["xiao_x0"], L["xiao_y0"]
-    part("XiaoPCB", xx, xy, L["xiao_back"], xx + L["xiao_w"], xy + L["xiao_l"], L["xiao_top"])
-    part("XiaoShield", xx + 2, xy + 8, L["xiao_top"], xx + L["xiao_w"] - 2, xy + L["xiao_l"] - 1,
-         L["xiao_top"] + L["xiao_shield"])
-    part("XiaoUSBC", L["W"] / 2 - L["usb_w"] / 2, xy, L["usb_zc"] - L["usb_h"] / 2, L["W"] / 2 + L["usb_w"] / 2,
-         xy + L["usb_l"], L["usb_zc"] + L["usb_h"] / 2)
-    part("XiaoFoam", L["W"] / 2 - 2.5, 7.5, L["xiao_back"] - L["xiao_foam"], L["W"] / 2 + 2.5, 12.5, L["xiao_back"])
+    aw, ah, at = L["adapter"]
+    zt = L["z_ch0"] - L["adapter_gap"]               # adapter's underside
+    zl = zt - at                                      # its logo side
+    part("RibbonAtGlass", 2.0, fy - 12.5, L["z_pan0"], L["pan_x0"] - 0.05, fy + 12.5, L["z_pan1"])
+    part("RibbonDown", 2.0, fy - fw, zl - 1.2, 2.5, fy + fw, L["z_pan0"])
+    part("RibbonBack", 2.5, fy - fw, zl - 1.2, ax, fy + fw, zl - 0.9)
+    part("AdapterPCB", ax, ay, zl, ax + aw, ay + ah, zt)
+    part("AdapterSocket", ax, ay + 2.5, zl - 2.2, ax + 5.5, ay + ah - 2.5, zl)
+    part("AdapterHeader", ax + aw - 5.0, ay + 1.0, zl - 2.54, ax + aw - 1.5, ay + ah - 1.0, zl)
+    part("AdapterPins", ax + aw - 1.5, ay + 1.8, zl - 1.6, ax + aw + 3.0, ay + ah - 1.8, zl - 0.95)
+    part("AdapterCoil", ax + 26.5, ay + 1.4, zt, ax + 31.5, ay + 5.6, zt + 2.6)
+    part("AdapterUnderside", ax + 9.5, ay + 1.5, zt, ax + 25.0, ay + ah - 1.5, zt + 1.4)
+    xx, xy, xt = L["xiao_x0"], L["xiao_y0"], L["xiao_top"]
+    xc = L["W"] / 2
+    part("XiaoPCB", xx, xy, xt, xx + L["xiao_w"], xy + L["xiao_l"], L["xiao_back"])
+    part("XiaoCan", xc - 6.2, xy + 6.8, xt - L["xiao_shield"], xc + 6.2, xy + 17.3, xt)
+    sk = sketch(c, "XiaoUSBC", c.xZConstructionPlane)          # rounded like the real shell
+    rrect(sk, xc - L["usb_w"] / 2, xt - L["usb_h"], xc + L["usb_w"] / 2, xt, 1.2, plane="xz")
+    done(sk)
+    y0 = xy - L["usb_out"]
+    made["XiaoUSBC"] = extrude(c, sk, y0, y0 + L["usb_l"], NEW, "XiaoUSBC", axis="y").bodies.item(0)
+    part("XiaoAntennaPlug", xc - 6.1, xy + 17.8, xt - 2.5, xc - 3.1, xy + 20.6, xt)
+    part("XiaoBoardSocket", xc - 1.7, xy + 17.9, xt - 1.2, xc + 6.2, xy + 20.6, xt)
+    for n, dx in (("XiaoReset", L["xiao_reset_x"]), ("XiaoBoot", L["xiao_boot_x"])):
+        by = xy + L["xiao_btn_y"]
+        part(n, xc + dx - 0.7, by - 1.0, xt - 1.5, xc + dx + 0.7, by + 1.0, xt)
+    part("XiaoBatteryWires", xc - 2.2, xy + L["xiao_bat_y"] - 1.5, L["xiao_back"], xc + 2.2,
+         xy + L["xiao_bat_y"] + 1.5, L["xiao_back"] + 1.8)
+    ztop = xt - L["xiao_shield"]
+    part("XiaoFoam", xc - 1.6, 9.8, ztop - L["xiao_foam"], xc + 1.6, 13.0, ztop)
     cx0, cy = L["cap_xy"]
     r = L["cap_d"] / 2
-    part("Cap470uF", cx0, cy - r, L["cap_floor"], cx0 + L["cap_l"], cy + r, L["cap_floor"] + L["cap_d"])
+    part("Cap470uF", cx0, cy - r, L["z_ch0"] - L["cap_d"], cx0 + L["cap_l"], cy + r, L["z_ch0"])
     bw, bh, bt = L["batt"]
     bx, by = L["batt_xy"]
     part("Battery", bx, by, L["z_ch0"] - bt, bx + bh, by + bw, L["z_ch0"])
     sx, sy = L["sd_xy"]
     part("SDBreakout", sx, sy, L["z_ch0"] - L["sd"][2], sx + L["sd"][0], sy + L["sd"][1], L["z_ch0"])
-    # switches
-    sw, sd, zm = L["sw"], L["sw_depth"], L["z_mid"]
-    act_x = L["in_x1"] - 0.2
-    for n, yc in [("SwitchNext", L["btn_next_y"]), ("SwitchPrev", L["btn_prev_y"])]:
-        part(n, act_x - sd, yc - sw / 2, zm - sw / 2, act_x, yc + sw / 2, zm + sw / 2)
-    act_y, xc = L["in_y1"] - 0.2, L["btn_menu_x"]
-    part("SwitchMenu", xc - sw / 2, act_y - sd, zm - sw / 2, xc + sw / 2, act_y, zm + sw / 2)
+    # switches: body, plunger, four legs
+    _, _, tip, sw_back = button_depths(L)
+    zm, half = L["z_btn"], L["sw"] / 2
+    body0 = sw_back - L["sw_body"]
+    for name, edge, centre in buttons(L):
+        def sw_part(n, d0, d1, a0, a1, z0, z1, name=name, edge=edge, centre=centre):
+            nm = f"Switch{name}{n}"
+            f = edge_box(c, L, nm, edge, centre, d0, d1, a0, a1, z0, z1, NEW, body_name=nm)
+            made[nm] = f.bodies.item(0)
+        sw_part("", body0, sw_back, -half, half, zm - half, zm + half)
+        sw_part("Plunger", tip, body0, -1.75, 1.75, zm - 1.75, zm + 1.75)
+        for i, (sa, sz) in enumerate(((-1, -1), (-1, 1), (1, -1), (1, 1))):
+            a = sorted((sa * (L["sw_legs"] / 2), sa * (half + 0.02)))
+            z = zm + sz * L["sw_leg_pitch"] / 2
+            sw_part(f"Leg{i}", sw_back - 1.5, sw_back + 3.0, a[0], a[1], z - 0.35, z + 0.35)
     # steel plates
     sxw, syw, st = L["steel"]
     x0 = (L["W"] - sxw) / 2
     for i in range(L["steel_n"]):
         part(f"Steel{i + 1}", x0, L["steel_y0"] + i * syw, L["z_back_in"] - st, x0 + sxw,
              L["steel_y0"] + (i + 1) * syw - 0.05, L["z_back_in"])
-    # Wi-Fi antenna sticker on the inside of the top wall, away from the steel (x fixed at 28-63)
-    part("Antenna", 28.0, L["in_y1"] - 0.2, L["z_back_in"] + 1.2, 63.0, L["in_y1"], L["z_pan0"] - 0.3)
+    part("Tape", x0, L["steel_y0"], L["z_back_in"], x0 + sxw, L["steel_y0"] + L["steel_n"] * syw, L["z_back_in"] + 0.3)
+    al, aw2 = L["antenna"]
+    nx, ny = L["antenna_xy"]
+    part("Antenna", nx, ny, L["z_back_in"] - 0.3, nx + aw2, ny + al, L["z_back_in"] + 0.3)
     return occ, made
 
 
@@ -559,13 +704,17 @@ def run(_context=None):
     front_occ, front = build_front(L)
     chassis_occ, chassis = build_chassis(L)
     back_occ, back, back_edges = build_back(L)
+    # a chamfer, not a fillet: this edge prints on the bed, and a fillet's first layers hang in the air
     try:
         if back_edges.count:
-            fi = back_occ.component.features.filletFeatures.createInput()
-            fi.addConstantRadiusEdgeSet(back_edges, VI.createByReal(cm(LAYOUT["back_fillet"])), True)
-            back_occ.component.features.filletFeatures.add(fi)
+            ch = back_occ.component.features.chamferFeatures
+            ci = ch.createInput2()
+            ci.chamferEdgeSets.addEqualDistanceChamferEdgeSet(back_edges, VI.createByReal(cm(L["back_chamfer"])), True)
+            ch.add(ci)
     except Exception:
-        print("back fillet skipped:", traceback.format_exc().splitlines()[-1])
+        print("back chamfer skipped:", traceback.format_exc().splitlines()[-1])
+    caps_occ, caps = build_caps(L)
+    strip_occ, strip = build_fit_strip(L)
     refs_occ, refs = build_refs(L)
-    lock_together([front_occ, chassis_occ, back_occ, refs_occ])
-    return L, dict(front=front, chassis=chassis, back=back, refs=refs)
+    lock_together([front_occ, chassis_occ, back_occ, caps_occ, refs_occ])
+    return L, dict(front=front, chassis=chassis, back=back, caps=caps, strip=strip, refs=refs)
